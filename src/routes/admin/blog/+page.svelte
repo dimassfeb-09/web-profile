@@ -105,7 +105,7 @@
 				</thead>
 				<tbody>
 					{#each blogs as blog (blog.id)}
-						<tr class="border-b border-outline-variant/10 hover:bg-white/5 transition-colors group">
+						<tr class="border-b border-outline-variant/10 hover:bg-white dark:bg-surface/5 transition-colors group">
 							<td class="p-6 font-body text-on-surface">
 								<div class="font-bold line-clamp-1">{blog.title}</div>
 								<div class="text-xs text-on-surface-variant line-clamp-1">/{blog.slug}</div>

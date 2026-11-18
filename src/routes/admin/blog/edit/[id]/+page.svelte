@@ -91,7 +91,7 @@
 {:else}
 	<div class="max-w-5xl mx-auto space-y-8">
 		<div class="flex items-center gap-4">
-			<a href="/admin/blog" class="p-2 rounded-xl bg-surface-container-high text-on-surface hover:bg-white/10 transition-all">
+			<a href="/admin/blog" class="p-2 rounded-xl bg-surface-container-high text-on-surface hover:bg-white dark:bg-surface/10 transition-all">
 				<ArrowLeft class="w-5 h-5" />
 			</a>
 			<div>

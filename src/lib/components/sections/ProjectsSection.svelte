@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reveal } from '$lib/actions/reveal';
 	import ProjectCard from '../ui/ProjectCard.svelte';
 	import { getProxiedImageUrl } from '$lib/utils/image-url';
 	import { PROJECT_CATEGORIES } from '$lib/project-categories';
@@ -28,22 +29,13 @@
 	let observerTarget = $state<HTMLDivElement | null>(null);
 	const PAGE_SIZE = 6;
 
-	// Curated category filter. One chip active at a time; a project with
-	// several categories shows up under each of them. Filtering is
-	// client-side over the loaded projects, which already covers the whole
-	// list (SSR loads all of them); load-more keeps appending underneath.
 	let selectedCategory = $state<string | null>(null);
-	const categoryCount = $derived(
-		(category: string) => projects.filter((p) => (p.categories || []).includes(category)).length
-	);
+	const categoryCount = $derived((category: string) => projects.filter((p) => (p.categories || []).includes(category)).length);
 	let filteredProjects = $derived.by(() => {
+		if (selectedCategory === null) return projects;
 		const category = selectedCategory;
-		if (category === null) return projects;
 		return projects.filter((p) => (p.categories || []).includes(category));
 	});
-
-	// ponytail: preload 2 hero project images so first paint not naked (828 avif)
-	const preloadUrls = $derived(projects.slice(0, 2).map((p) => getProxiedImageUrl(p.image_url, p.image_hash, 828)));
 
 	async function loadMoreProjects() {
 		if (isLoading || !hasMore) return;
@@ -53,9 +45,7 @@
 			const result = await response.json();
 			if (result.status === 200 && result.data) {
 				const newProjects = result.data;
-				if (newProjects.length < PAGE_SIZE) {
-					hasMore = false;
-				}
+				if (newProjects.length < PAGE_SIZE) hasMore = false;
 				projects = [...projects, ...newProjects];
 				offset += newProjects.length;
 			} else {
@@ -71,52 +61,37 @@
 
 	$effect(() => {
 		if (!observerTarget) return;
-		const observer = new IntersectionObserver(
-			(entries) => {
-				if (entries[0].isIntersecting && hasMore) {
-					loadMoreProjects();
-				}
-			},
-			{ threshold: 0.1 },
-		);
+		const observer = new IntersectionObserver((entries) => {
+			if (entries[0].isIntersecting && hasMore) loadMoreProjects();
+		}, { threshold: 0.1 });
 		observer.observe(observerTarget);
 		return () => observer.disconnect();
 	});
 </script>
 
 <svelte:head>
-	{#each preloadUrls as url}
+	{#each projects.slice(0, 2).map((p) => getProxiedImageUrl(p.image_url, p.image_hash, 828)) as url}
 		<link rel="preload" as="image" href={url} fetchpriority="high" />
 	{/each}
 </svelte:head>
 
-<section id="projects" class="pt-8 xs:pt-12 lg:pt-16 pb-12">
-	<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 xs:mb-16 gap-6">
-		<div class="max-w-2xl">
-			<h2 class="font-headline text-4xl xs:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1] text-pretty">
-				Projects
-			</h2>
-			<p class="font-body text-zinc-500 dark:text-zinc-400 text-base xs:text-lg leading-relaxed font-light mt-4">
-				A selection of my recent work and applications.
-			</p>
-		</div>
+<section id="projects" use:reveal class="py-16 sm:py-20 scroll-mt-24">
+	<div class="mb-10">
+		<h2 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-on-background">Projects</h2>
+		<p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-on-surface-variant">Selected work and applications I have built.</p>
 	</div>
 
-	<div class="flex flex-wrap gap-2 mb-8">
+	<div class="mb-8 flex flex-wrap gap-2">
 		<button
 			onclick={() => (selectedCategory = null)}
-			class="px-4 py-2 rounded-full text-sm font-medium border transition-all {selectedCategory === null
-				? 'bg-zinc-900 text-zinc-50 border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-				: 'bg-surface-container-high text-on-surface-variant border-outline-variant/20 hover:border-primary'}"
+			class="rounded-full border px-4 py-2 text-sm font-medium transition-colors {selectedCategory === null ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:border-slate-300 dark:border-outline'}"
 		>
 			All ({projects.length})
 		</button>
 		{#each PROJECT_CATEGORIES as category}
 			<button
 				onclick={() => (selectedCategory = selectedCategory === category ? null : category)}
-				class="px-4 py-2 rounded-full text-sm font-medium border transition-all {selectedCategory === category
-					? 'bg-zinc-900 text-zinc-50 border-zinc-900 dark:bg-zinc-100 dark:text-zinc-900 dark:border-zinc-100'
-					: 'bg-surface-container-high text-on-surface-variant border-outline-variant/20 hover:border-primary'}"
+				class="rounded-full border px-4 py-2 text-sm font-medium transition-colors {selectedCategory === category ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:border-slate-300 dark:border-outline'}"
 			>
 				{category} ({categoryCount(category)})
 			</button>
@@ -124,11 +99,9 @@
 	</div>
 
 	{#if filteredProjects.length === 0}
-		<p class="text-on-surface-variant font-body text-sm py-8 text-center">
-			No projects in this category yet.
-		</p>
+		<p class="py-10 text-center text-sm text-slate-500 dark:text-on-surface-variant">No projects in this category yet.</p>
 	{:else}
-		<div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 4xl:grid-cols-4 gap-6 xs:gap-8">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
 			{#each filteredProjects as project, i}
 				<ProjectCard
 					title={project.title}
@@ -147,22 +120,11 @@
 		</div>
 	{/if}
 
-	<div bind:this={observerTarget} class="h-20 flex items-center justify-center mt-8">
+	<div bind:this={observerTarget} class="mt-10 flex h-16 items-center justify-center">
 		{#if isLoading}
-			<div class="flex flex-col items-center gap-3">
-				<div class="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
-				<p class="text-xs font-medium text-zinc-400 dark:text-zinc-500 animate-pulse uppercase tracking-widest">
-					Loading More Projects
-				</p>
-			</div>
-		{/if}
-		{#if !hasMore && projects.length > 0}
-			<div class="flex flex-col items-center gap-2 py-8">
-				<div class="h-px w-12 bg-zinc-200 dark:bg-zinc-800"></div>
-				<p class="text-zinc-400 dark:text-zinc-500 text-sm font-medium">
-					You've reached the end
-				</p>
-			</div>
+			<div class="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 dark:border-outline-variant border-t-primary"></div>
+		{:else if !hasMore && projects.length > 0}
+			<p class="text-sm text-slate-500 dark:text-on-surface-variant">You have reached the end.</p>
 		{/if}
 	</div>
 </section>

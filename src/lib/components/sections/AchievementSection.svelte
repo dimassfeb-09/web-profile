@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reveal } from '$lib/actions/reveal';
 	import AchievementCard from '../ui/AchievementCard.svelte';
 
 	interface Achievement {
@@ -15,17 +16,12 @@
 </script>
 
 {#if achievements.length > 0}
-	<section class="pt-8 xs:pt-12 lg:pt-16 min-h-[400px]">
-		<div class="mb-12 xs:mb-16">
-			<h2 class="font-headline text-4xl xs:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1] text-pretty max-w-3xl">
-				Achievements
-			</h2>
-			<p class="font-body text-zinc-500 dark:text-zinc-400 text-base xs:text-lg leading-relaxed font-light mt-4 max-w-2xl">
-				Recognition and milestones attained throughout my journey.
-			</p>
+	<section use:reveal class="py-16 sm:py-20 scroll-mt-24">
+		<div class="mb-10 max-w-3xl">
+			<h2 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-on-background">Achievements</h2>
+			<p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-on-surface-variant">Recognition and milestones from competitions, community work, and delivery.</p>
 		</div>
-
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 			{#each achievements as achievement}
 				<AchievementCard
 					slug={achievement.slug}

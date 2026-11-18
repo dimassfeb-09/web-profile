@@ -1,21 +1,16 @@
 <script lang="ts">
+	import { reveal } from '$lib/actions/reveal';
 	let { data }: { data: { headline: string; paragraphs: string[] } } = $props();
 </script>
 
-<section class="pt-8 xs:pt-12 lg:pt-16">
+<section id="about" use:reveal class="py-16 sm:py-20 scroll-mt-24">
 	<div class="max-w-3xl">
-		<h2 class="font-headline text-4xl xs:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1] text-pretty">
+		<h2 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-on-background">
 			{data.headline}
 		</h2>
-
-		<div class="mt-10 xs:mt-12 space-y-6">
+		<div class="mt-6 space-y-5">
 			{#each data.paragraphs as para, index}
-				<p
-					class="font-body leading-relaxed text-pretty
-					{index === 0
-						? 'text-xl xs:text-2xl text-zinc-800 dark:text-zinc-200 font-normal'
-						: 'text-base xs:text-lg text-zinc-500 dark:text-zinc-400 font-light'}"
-				>
+				<p class="font-body leading-relaxed {index === 0 ? 'text-lg text-slate-800 dark:text-on-surface' : 'text-base text-slate-600 dark:text-on-surface-variant'}">
 					{para}
 				</p>
 			{/each}

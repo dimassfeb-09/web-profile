@@ -69,7 +69,7 @@
 
 <JsonLd schema={webPageSchema} />
 
-<main class="pt-20 xs:pt-24 lg:pt-32 px-6 xs:px-8 md:px-12 lg:px-16 2xl:px-24 max-w-[1920px] mx-auto flex flex-col gap-8 xs:gap-12 lg:gap-16 pb-20 xs:pb-32">
+<main class="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12 flex flex-col gap-20 sm:gap-24 lg:gap-32 pb-20">
 	<HeroSection data={data.homeData} />
 
 	{#each data.visibleSections as section}

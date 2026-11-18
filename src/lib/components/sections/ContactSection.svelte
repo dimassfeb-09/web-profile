@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reveal } from '$lib/actions/reveal';
 	import { ExternalLink, Mail } from 'lucide-svelte';
 	import SocialIcon from '../ui/SocialIcon.svelte';
 
@@ -15,87 +16,56 @@
 	let { data }: { data: ContactData } = $props();
 </script>
 
-<section class="pt-8 xs:pt-12 lg:pt-16 pb-12 text-center relative overflow-hidden">
-	<div class="max-w-3xl mx-auto px-6">
-		<h2 class="font-headline text-4xl xs:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1] mb-6">
+<section id="contact" use:reveal class="py-16 sm:py-20 scroll-mt-24">
+	<div class="mx-auto max-w-3xl text-center">
+		<h2 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-on-background">
 			{data.headline}
 		</h2>
-		<p class="font-body text-base xs:text-lg md:text-xl text-on-surface-variant mb-12 leading-relaxed font-light">
+		<p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-on-surface-variant leading-relaxed">
 			{data.description}
 		</p>
-		<div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12">
+
+		<div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
 			<a
-				class="w-full sm:w-auto px-8 py-4 rounded-full bg-primary text-white font-label font-medium tracking-wide transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,62,199,0.25)] hover:-translate-y-1 active:translate-y-0"
+				class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary/30"
 				href={`mailto:${data.email}`}
 			>
-				Send an Email
+				Send Email
 			</a>
 			<a
-				class="w-full sm:w-auto px-8 py-4 rounded-full bg-surface-container-highest text-on-surface font-label font-medium tracking-wide transition-all duration-300 hover:bg-surface-variant flex items-center justify-center gap-2"
+				class="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 dark:border-outline px-6 py-3 text-sm font-semibold text-slate-900 dark:text-on-background transition-colors hover:bg-slate-50 dark:bg-surface-container-low"
 				href={data.linkedin_url}
-				rel="noopener noreferrer me"
 				target="_blank"
-				aria-label="Dimas Febriyanto on LinkedIn"
+				rel="noopener noreferrer me"
 			>
-				LinkedIn Profile
-				<ExternalLink class="w-3.5 h-3.5" />
+				LinkedIn
+				<ExternalLink class="h-4 w-4" />
 			</a>
 		</div>
-		<div class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface-container-low border border-outline-variant/20 mb-12">
-			<Mail class="w-4 h-4 text-on-surface-variant" />
-			<span class="text-on-surface-variant font-label text-sm tracking-wide">
-				{data.email}
-			</span>
-		</div>
 
-		<!-- Social Links Row -->
-		<div class="flex items-center justify-center gap-6">
-			{#if data.linkedin_url}
-				<a
-					href={data.linkedin_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					class="p-3 rounded-2xl bg-surface-container-low border border-outline-variant/10 text-on-surface-variant hover:text-primary hover:border-primary/30 transition-all hover:-translate-y-1"
-					title="LinkedIn"
-					aria-label="Dimas Febriyanto on LinkedIn"
-				>
-					<SocialIcon platform="linkedin" className="w-6 h-6" />
+		<p class="mt-6 text-sm text-slate-500 dark:text-on-surface-variant">
+			{data.email}
+		</p>
+
+		<div class="mt-8 flex items-center justify-center gap-3">
+			{#if data.github_url}
+				<a class="rounded-lg border border-slate-200 dark:border-outline-variant p-3 text-slate-600 dark:text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40" href={data.github_url} target="_blank" rel="noopener noreferrer me" aria-label="GitHub">
+					<SocialIcon platform="github" className="h-5 w-5" />
 				</a>
 			{/if}
-			{#if data.github_url}
-				<a
-					href={data.github_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					class="p-3 rounded-2xl bg-surface-container-low border border-outline-variant/10 text-on-surface-variant hover:text-primary hover:border-primary/30 transition-all hover:-translate-y-1"
-					title="GitHub"
-					aria-label="Dimas Febriyanto on GitHub"
-				>
-					<SocialIcon platform="github" className="w-6 h-6" />
+			{#if data.linkedin_url}
+				<a class="rounded-lg border border-slate-200 dark:border-outline-variant p-3 text-slate-600 dark:text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40" href={data.linkedin_url} target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn">
+					<SocialIcon platform="linkedin" className="h-5 w-5" />
 				</a>
 			{/if}
 			{#if data.instagram_url}
-				<a
-					href={data.instagram_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					class="p-3 rounded-2xl bg-surface-container-low border border-outline-variant/10 text-on-surface-variant hover:text-primary hover:border-primary/30 transition-all hover:-translate-y-1"
-					title="Instagram"
-					aria-label="Dimas Febriyanto on Instagram"
-				>
-					<SocialIcon platform="instagram" className="w-6 h-6" />
+				<a class="rounded-lg border border-slate-200 dark:border-outline-variant p-3 text-slate-600 dark:text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40" href={data.instagram_url} target="_blank" rel="noopener noreferrer me" aria-label="Instagram">
+					<SocialIcon platform="instagram" className="h-5 w-5" />
 				</a>
 			{/if}
 			{#if data.twitter_url}
-				<a
-					href={data.twitter_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					class="p-3 rounded-2xl bg-surface-container-low border border-outline-variant/10 text-on-surface-variant hover:text-primary hover:border-primary/30 transition-all hover:-translate-y-1"
-					title="Twitter / X"
-					aria-label="Dimas Febriyanto on Twitter"
-				>
-					<SocialIcon platform="twitter" className="w-6 h-6" />
+				<a class="rounded-lg border border-slate-200 dark:border-outline-variant p-3 text-slate-600 dark:text-on-surface-variant transition-colors hover:text-primary hover:border-primary/40" href={data.twitter_url} target="_blank" rel="noopener noreferrer me" aria-label="Twitter">
+					<SocialIcon platform="twitter" className="h-5 w-5" />
 				</a>
 			{/if}
 		</div>

@@ -75,7 +75,7 @@
 	>
 		<button
 			onclick={onClose}
-			class="absolute top-4 right-4 md:top-6 md:right-6 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-[101]"
+			class="absolute top-4 right-4 md:top-6 md:right-6 p-2 rounded-full bg-white dark:bg-surface/10 hover:bg-white dark:bg-surface/20 text-white transition-colors z-[101]"
 			aria-label="Close image modal"
 		>
 			<X class="w-6 h-6" />
@@ -87,7 +87,7 @@
 					e.stopPropagation();
 					onPrev?.();
 				}}
-				class="absolute left-4 md:left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-[101]"
+				class="absolute left-4 md:left-8 p-3 rounded-full bg-white dark:bg-surface/10 hover:bg-white dark:bg-surface/20 text-white transition-colors z-[101]"
 				aria-label="Previous image"
 			>
 				<ChevronLeft class="w-8 h-8" />
@@ -97,7 +97,7 @@
 					e.stopPropagation();
 					onNext?.();
 				}}
-				class="absolute right-4 md:right-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-[101]"
+				class="absolute right-4 md:right-8 p-3 rounded-full bg-white dark:bg-surface/10 hover:bg-white dark:bg-surface/20 text-white transition-colors z-[101]"
 				aria-label="Next image"
 			>
 				<ChevronRight class="w-8 h-8" />

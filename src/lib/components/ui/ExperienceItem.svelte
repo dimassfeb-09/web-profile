@@ -22,82 +22,56 @@
 	}
 </script>
 
-<div class="bg-surface-container-lowest p-8 md:p-10 rounded-3xl border border-outline-variant/10 hover:border-primary/20 transition-colors duration-300 relative group">
-	<div class="mb-10">
-		<h3 class="font-headline text-3xl font-bold text-on-surface mb-2">
-			{company}
-		</h3>
-		<div class="h-1 w-12 bg-primary rounded-full"></div>
+<div class="rounded-2xl border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface p-6 sm:p-8">
+	<div class="mb-8 flex items-center gap-4">
+		<div class="h-10 w-1 rounded-full bg-primary"></div>
+		<h3 class="font-headline text-2xl font-semibold text-slate-900 dark:text-on-background">{company}</h3>
 	</div>
 
-	<div class="relative space-y-12">
-		{#if roles.length > 1}
-			<div class="absolute left-[11px] top-2 bottom-2 w-0.5 bg-outline-variant/30 hidden sm:block"></div>
-		{/if}
-
+	<div class="space-y-10">
 		{#each roles as item, idx}
 			{@const bullets = item.description.slice(1)}
 			{@const isExpanded = !!expandedRoles[idx]}
 			{@const visibleCount = 3}
 			{@const hasMoreBullets = bullets.length > visibleCount}
 			{@const renderedBullets = hasMoreBullets && !isExpanded ? bullets.slice(0, visibleCount) : bullets}
-			<div class="relative sm:pl-10">
+
+			<div class="relative pl-0 sm:pl-8">
 				{#if roles.length > 1}
-					<div class="absolute left-0 top-2 w-6 h-6 rounded-full border-4 border-surface-container-lowest bg-primary hidden sm:block z-10"></div>
+					<div class="absolute left-0 top-2 hidden h-full w-px bg-slate-200 dark:bg-surface-container-high sm:block"></div>
+					<div class="absolute left-[-4px] top-2 hidden h-2.5 w-2.5 rounded-full bg-primary sm:block"></div>
 				{/if}
 
-				<div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-4">
-					<div>
-						<h4 class="font-headline text-xl font-bold text-on-surface">
-							{item.role}
-						</h4>
-						<div class="mt-1 text-on-surface-variant font-label text-sm">
-							{formatDate(item.start_date)} — {formatDate(item.end_date)}
-						</div>
-					</div>
+				<div class="mb-4">
+					<h4 class="font-headline text-lg font-semibold text-slate-900 dark:text-on-background">{item.role}</h4>
+					<p class="mt-1 text-sm text-slate-500 dark:text-on-surface-variant">{formatDate(item.start_date)} - {formatDate(item.end_date)}</p>
 				</div>
 
-				<div class="space-y-4 mb-6">
-					{#if item.description.length > 0}
-						<p class="text-on-surface-variant font-body leading-relaxed">
-							{item.description[0]}
-						</p>
-					{/if}
+				{#if item.description.length > 0}
+					<p class="text-slate-600 dark:text-on-surface-variant leading-7">{item.description[0]}</p>
+				{/if}
 
-					{#if item.description.length > 1}
-						<ul class="list-disc list-outside ml-5 text-on-surface-variant font-body space-y-3">
-							{#each renderedBullets as point}
-								<li class="pl-2">{point}</li>
-							{/each}
-						</ul>
+				{#if item.description.length > 1}
+					<ul class="mt-4 space-y-2 text-slate-600 dark:text-on-surface-variant">
+						{#each renderedBullets as point}
+							<li class="flex gap-2">
+								<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
+								<span>{point}</span>
+							</li>
+						{/each}
+					</ul>
 
-						{#if hasMoreBullets}
-							<button
-								onclick={() => toggleExpand(idx)}
-								class="mt-3 flex items-center gap-1.5 text-xs xs:text-sm font-semibold text-primary hover:opacity-80 active:scale-95 transition-all focus:outline-none"
-							>
-								{#if isExpanded}
-									Show Less
-									<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
-									</svg>
-								{:else}
-									Show All ({bullets.length})
-									<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-										<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-									</svg>
-								{/if}
-							</button>
-						{/if}
+					{#if hasMoreBullets}
+						<button onclick={() => toggleExpand(idx)} class="mt-3 text-sm font-medium text-primary transition-colors hover:text-primary-container">
+							{isExpanded ? 'Show less' : `Show all (${bullets.length})`}
+						</button>
 					{/if}
-				</div>
+				{/if}
 
 				{#if item.tags && item.tags.length > 0}
-					<div class="flex flex-wrap gap-2">
+					<div class="mt-4 flex flex-wrap gap-2">
 						{#each item.tags as tag}
-							<span class="px-2 py-0.5 text-[10px] font-medium bg-surface-container-high text-on-surface-variant border border-outline-variant/10 rounded-md">
-								{tag}
-							</span>
+							<span class="rounded-md bg-slate-100 dark:bg-surface-container px-2 py-1 text-xs font-medium text-slate-600 dark:text-on-surface-variant">{tag}</span>
 						{/each}
 					</div>
 				{/if}

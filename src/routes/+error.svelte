@@ -19,14 +19,14 @@
 
 <main class="min-h-svh flex flex-col items-center justify-center px-6 text-center py-20">
 	<div
-		class="font-headline font-bold tracking-tight leading-none select-none text-[7rem] xs:text-[9rem] lg:text-[12rem] text-zinc-900"
+		class="font-headline font-bold tracking-tight leading-none select-none text-[7rem] xs:text-[9rem] lg:text-[12rem] text-slate-900 dark:text-on-background"
 	>
 		{status}
 	</div>
-	<h1 class="font-headline text-2xl xs:text-3xl font-bold text-zinc-900 mt-2">
+	<h1 class="font-headline text-2xl xs:text-3xl font-bold text-slate-900 dark:text-on-background mt-2">
 		{title}
 	</h1>
-	<p class="font-body text-zinc-500 text-base xs:text-lg leading-relaxed max-w-md mt-4">
+	<p class="font-body text-slate-500 dark:text-on-surface-variant text-base xs:text-lg leading-relaxed max-w-md mt-4">
 		{message}
 	</p>
 	<div class="flex flex-col sm:flex-row items-center gap-4 mt-10">
@@ -38,7 +38,7 @@
 		</a>
 		<a
 			href="/blog"
-			class="w-full sm:w-auto px-8 py-4 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-label font-bold text-center tracking-wide transition-all duration-300 hover:-translate-y-1 active:translate-y-0"
+			class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-100 dark:bg-surface-container hover:bg-slate-200 dark:bg-surface-container-high text-slate-800 dark:text-on-surface font-label font-bold text-center tracking-wide transition-all duration-300 hover:-translate-y-1 active:translate-y-0"
 		>
 			Browse Blog
 		</a>

@@ -2,12 +2,11 @@
 	import { CheckCircle2, Calendar } from 'lucide-svelte';
 	import CachedImage from './CachedImage.svelte';
 	import { preloadData } from '$app/navigation';
-	// ponytail: hover preload warms +page.server.ts for instant nav
+
 	function warm(href: string) {
 		preloadData(href).catch(() => {});
 	}
 
-	// Same format as the project detail page: "August 2026".
 	const formatDate = (d: string | Date | null | undefined) => {
 		if (!d) return '';
 		return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date(d));
@@ -46,38 +45,28 @@
 
 	$effect(() => {
 		if (!containerRef) return;
-
 		const calculateFit = () => {
 			const container = containerRef;
 			if (!container) return;
 			const children = Array.from(container.children) as HTMLElement[];
 			if (children.length === 0) return;
-
 			const containerWidth = container.offsetWidth;
 			let currentWidth = 0;
 			let count = 0;
 			const gap = 6;
-
 			const moreIndicator = children.find((child) => child.dataset.more === 'true');
 			const moreWidth = moreIndicator ? moreIndicator.offsetWidth + gap : 40;
-
 			for (let i = 0; i < children.length; i++) {
 				const child = children[i];
 				if (child.dataset.more === 'true') continue;
-
 				const childWidth = child.offsetWidth + gap;
-				if (currentWidth + childWidth > containerWidth - (i < techStack.length - 1 ? moreWidth : 0)) {
-					break;
-				}
-
+				if (currentWidth + childWidth > containerWidth - (i < techStack.length - 1 ? moreWidth : 0)) break;
 				currentWidth += childWidth;
 				count++;
 			}
-
 			visibleCount = count;
 			isCalculated = true;
 		};
-
 		calculateFit();
 		const observer = new ResizeObserver(calculateFit);
 		observer.observe(containerRef);
@@ -85,96 +74,56 @@
 	});
 </script>
 
-<div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/10 overflow-hidden group hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
-	<div class="aspect-[1024/500] w-full bg-surface-container-high relative overflow-hidden">
+<article class="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+	<div class="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-surface-container">
 		{#if slug}
-			<a
-				href={`/projects/${slug}`}
-				class="block w-full h-full relative"
-				data-sveltekit-preload-data="hover"
-				data-sveltekit-preload-code="viewport"
-				onmouseenter={() => warm(`/projects/${slug}`)}
-				onfocus={() => warm(`/projects/${slug}`)}
-			>
-				<CachedImage
-					src={imageUrl}
-					hash={imageHash}
-					alt={`${title} - App Project by Dimas Febriyanto`}
-					class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-					priority={priority}
-				/>
+			<a href={`/projects/${slug}`} class="block h-full w-full" data-sveltekit-preload-data="hover" onmouseenter={() => warm(`/projects/${slug}`)} onfocus={() => warm(`/projects/${slug}`)}>
+				<CachedImage src={imageUrl} hash={imageHash} alt={`${title} project by Dimas Febriyanto`} class="h-full w-full object-cover transition-transform duration-300 hover:scale-105" priority={priority} />
 			</a>
 		{:else}
-			<CachedImage
-				src={imageUrl}
-				hash={imageHash}
-				alt={`${title} - App Project by Dimas Febriyanto`}
-				class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-				priority={priority}
-			/>
+			<CachedImage src={imageUrl} hash={imageHash} alt={`${title} project by Dimas Febriyanto`} class="h-full w-full object-cover" priority={priority} />
 		{/if}
 	</div>
-	<div class="p-6 flex flex-col flex-grow">
-		<div
-			bind:this={containerRef}
-			class="flex items-center flex-nowrap gap-1.5 mb-4 overflow-hidden min-h-[26px] {isCalculated ? 'opacity-100 transition-opacity duration-300' : 'opacity-0'}"
-		>
+
+	<div class="flex flex-1 flex-col p-6">
+		<div bind:this={containerRef} class="mb-4 flex min-h-6 flex-nowrap gap-1.5 overflow-hidden {isCalculated ? 'opacity-100' : 'opacity-0'}">
 			{#each techStack.slice(0, isCalculated ? visibleCount : techStack.length) as tag}
-				<span
-					class="px-2 py-0.5 rounded-md bg-surface-container-high text-on-surface-variant text-[10px] font-medium border border-outline-variant/10 whitespace-nowrap flex-shrink-0"
-				>
+				<span class="shrink-0 whitespace-nowrap rounded-md border border-slate-200 dark:border-outline-variant bg-slate-50 dark:bg-surface-container-low px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-on-surface-variant">
 					{tag}
 				</span>
 			{/each}
 			{#if techStack.length > visibleCount}
-				<span data-more="true" class="text-[10px] text-on-surface-variant/40 whitespace-nowrap flex-shrink-0">
-					+{techStack.length - visibleCount}
-				</span>
+				<span data-more="true" class="shrink-0 whitespace-nowrap text-[11px] text-slate-400 dark:text-on-surface-variant">+{techStack.length - visibleCount}</span>
 			{/if}
 		</div>
-		<h3 class="font-headline text-xl font-bold text-on-surface mb-1">
-			{title}
-		</h3>
+
+		<h3 class="font-headline text-xl font-semibold text-slate-900 dark:text-on-background">{title}</h3>
 		{#if date}
-			<p class="flex items-center gap-1.5 text-xs font-medium text-on-surface-variant/70 mb-2">
-				<Calendar class="w-3.5 h-3.5" />
+			<p class="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-on-surface-variant">
+				<Calendar class="h-3.5 w-3.5" />
 				{formatDate(date)}
 			</p>
 		{/if}
-		<p class="text-on-surface-variant font-body text-sm mb-4 line-clamp-2">
-			{description}
-		</p>
-		<div class="mb-8 flex-grow">
-			<ul class="space-y-3">
-				{#each features.slice(0, 3) as feature}
-					<li class="flex items-start gap-3 group/feat">
-						<CheckCircle2 class="w-[18.5px] h-[18.5px] text-primary/60 mt-0.5 group-hover/feat:text-primary transition-colors shrink-0" />
-						<span class="text-sm font-body text-on-surface-variant leading-snug">
-							{feature}
-						</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-		<div class="mt-auto flex items-center justify-between gap-4">
+		<p class="mt-3 text-sm leading-6 text-slate-600 dark:text-on-surface-variant line-clamp-2">{description}</p>
+
+		<ul class="mt-5 space-y-2">
+			{#each features.slice(0, 3) as feature}
+				<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-on-surface-variant">
+					<CheckCircle2 class="mt-0.5 h-[16px] w-[16px] shrink-0 text-primary" />
+					<span>{feature}</span>
+				</li>
+			{/each}
+		</ul>
+
+		<div class="mt-auto flex items-center justify-between gap-4 pt-6">
 			{#if slug}
-				<a
-					href={`/projects/${slug}`}
-					class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors"
-					data-sveltekit-preload-data="hover"
-					onmouseenter={() => warm(`/projects/${slug}`)}
-				>
-					More Detail
+				<a href={`/projects/${slug}`} class="text-sm font-medium text-slate-600 dark:text-on-surface-variant transition-colors hover:text-primary" data-sveltekit-preload-data="hover" onmouseenter={() => warm(`/projects/${slug}`)}>
+					Details
 				</a>
 			{/if}
-			<a
-				class="inline-flex justify-center items-center py-2 px-5 rounded-full bg-on-surface text-surface font-label font-bold text-[10px] uppercase tracking-widest hover:opacity-90 transition-all duration-300"
-				href={linkUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
+			<a class="inline-flex items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700" href={linkUrl} target="_blank" rel="noopener noreferrer">
 				{linkText}
 			</a>
 		</div>
 	</div>
-</div>
+</article>

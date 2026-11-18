@@ -207,19 +207,19 @@
 
 <nav
 	bind:this={navEl}
-	class="fixed top-0 w-full z-50 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl border-b border-zinc-200/50 dark:border-zinc-800/60 {isVisible ? 'translate-y-0' : '-translate-y-full'}"
+	class="fixed top-0 w-full z-50 bg-white dark:bg-surface/95 backdrop-blur-xl border-b border-slate-200 dark:border-outline-variant/50 {isVisible ? 'translate-y-0' : '-translate-y-full'}"
 	style="transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1)"
 >
-	<div class="flex justify-between items-center px-4 xs:px-6 py-4 xs:py-5 max-w-screen-2xl mx-auto relative z-50">
+	<div class="flex justify-between items-center px-4 xs:px-6 py-4 xs:py-5 max-w-7xl mx-auto relative z-50">
 		<a
-			class="text-lg xs:text-xl font-black tracking-tighter text-zinc-900 dark:text-zinc-100 font-headline transition-all duration-300 ease-in-out hover:opacity-80 scale-95 active:scale-90 transition-transform"
+			class="text-lg xs:text-xl font-black tracking-tighter text-slate-900 dark:text-on-background font-headline transition-all duration-300 ease-in-out hover:opacity-80 scale-95 active:scale-90 transition-transform"
 			href="/"
 			onclick={() => (isMobileMenuOpen = false)}
 		>
 			{#if isHome && activeHash && activeHash !== '#hero'}
 				<span class="flex items-center gap-1.5">
-					<span class="text-zinc-400 dark:text-zinc-500 font-normal">Dimas</span>
-					<span class="text-zinc-300 dark:text-zinc-600 font-normal">/</span>
+					<span class="text-slate-400 dark:text-on-surface-variant font-normal">Dimas</span>
+					<span class="text-slate-300 font-normal">/</span>
 					<span class="text-primary font-black">
 						{navLinks.find((l) => l.href === activeHash)?.name || ''}
 					</span>
@@ -236,7 +236,7 @@
 				<a
 					class="transition-all duration-300 ease-in-out hover:opacity-80 border-b-2 py-1 {active
 						? 'text-primary border-primary'
-						: 'text-zinc-500 dark:text-zinc-400 border-transparent hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-primary/30'}"
+						: 'text-slate-500 dark:text-on-surface-variant border-transparent hover:text-slate-900 dark:text-on-background hover:border-primary/30'}"
 					href={getHref(link.href)}
 					onclick={(e) => onNavClick(e, link)}
 				>
@@ -263,13 +263,13 @@
 			<!-- Mobile Hamburger Button -->
 			<button
 				onclick={() => (isMobileMenuOpen = !isMobileMenuOpen)}
-				class="flex flex-col justify-center items-center w-10 h-10 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none relative z-50"
+				class="flex flex-col justify-center items-center w-10 h-10 rounded-full hover:bg-slate-100 dark:bg-surface-container transition-colors focus:outline-none relative z-50"
 				aria-label="Toggle Menu"
 			>
 				<div class="w-5 flex flex-col gap-1.5">
-					<span class="h-0.5 w-full bg-zinc-800 dark:bg-zinc-200 rounded transition-all duration-300 origin-center {isMobileMenuOpen ? 'rotate-45 translate-y-[8px]' : ''}"></span>
-					<span class="h-0.5 w-full bg-zinc-800 dark:bg-zinc-200 rounded transition-all duration-300 origin-center {isMobileMenuOpen ? 'w-0 opacity-0' : ''}"></span>
-					<span class="h-0.5 w-full bg-zinc-800 dark:bg-zinc-200 rounded transition-all duration-300 origin-center {isMobileMenuOpen ? '-rotate-45 -translate-y-[8px]' : ''}"></span>
+					<span class="h-0.5 w-full bg-slate-800 rounded transition-all duration-300 origin-center {isMobileMenuOpen ? 'rotate-45 translate-y-[8px]' : ''}"></span>
+					<span class="h-0.5 w-full bg-slate-800 rounded transition-all duration-300 origin-center {isMobileMenuOpen ? 'w-0 opacity-0' : ''}"></span>
+					<span class="h-0.5 w-full bg-slate-800 rounded transition-all duration-300 origin-center {isMobileMenuOpen ? '-rotate-45 -translate-y-[8px]' : ''}"></span>
 				</div>
 			</button>
 		</div>
@@ -282,7 +282,7 @@
 	style="top: {navH}px"
 >
 	<div
-		class="h-full overflow-y-auto overscroll-contain bg-white/98 dark:bg-zinc-950/98 backdrop-blur-3xl {isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}"
+		class="h-full overflow-y-auto overscroll-contain bg-white dark:bg-surface/98 backdrop-blur-3xl {isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}"
 		style="transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms cubic-bezier(0.16, 1, 0.3, 1)"
 	>
 		<div
@@ -296,7 +296,7 @@
 					<a
 						class="text-lg xs:text-xl font-bold font-headline tracking-tight transition-all duration-300 flex items-center gap-4 {active
 							? 'text-primary translate-x-2'
-							: 'text-zinc-400 dark:text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-50 hover:translate-x-1'}"
+							: 'text-slate-400 dark:text-on-surface-variant hover:text-slate-950 hover:translate-x-1'}"
 						href={getHref(link.href)}
 						onclick={(e) => {
 							isMobileMenuOpen = false;
@@ -312,10 +312,10 @@
 			</div>
 
 			<!-- Bottom Call-To-Action & Status -->
-			<div class="flex flex-col gap-4 border-t border-zinc-100 dark:border-zinc-800 pt-5 mt-3">
+			<div class="flex flex-col gap-4 border-t border-slate-100 pt-5 mt-3">
 				<div class="flex items-center gap-2 px-1">
 					<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-					<span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 tracking-wide">
+					<span class="text-xs font-semibold text-slate-500 dark:text-on-surface-variant tracking-wide">
 						Available for opportunities
 					</span>
 				</div>

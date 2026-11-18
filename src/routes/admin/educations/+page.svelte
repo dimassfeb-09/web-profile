@@ -300,7 +300,7 @@
 			>
 				<div class="flex items-start gap-4 mb-4">
 					{#if edu.logo_url}
-						<div class="w-12 h-12 rounded-lg overflow-hidden relative bg-white border border-outline-variant/10 flex-shrink-0">
+						<div class="w-12 h-12 rounded-lg overflow-hidden relative bg-white dark:bg-surface border border-outline-variant/10 flex-shrink-0">
 							<CachedImage src={edu.logo_url} alt={edu.institution} class="absolute inset-0 w-full h-full object-contain p-1.5" />
 						</div>
 					{:else}

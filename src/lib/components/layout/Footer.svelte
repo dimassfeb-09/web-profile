@@ -13,70 +13,38 @@
 	} = $props();
 </script>
 
-<footer class="w-full mt-12 xs:mt-16 lg:mt-24 bg-white dark:bg-zinc-900 border-t border-zinc-200/20 dark:border-zinc-700/20">
-	<div class="flex flex-col md:flex-row justify-between items-center px-8 xs:px-12 py-10 xs:py-12 lg:py-16 max-w-7xl mx-auto gap-8">
-		<div class="flex flex-col md:flex-row items-center gap-6 md:gap-12">
-			<p class="font-space-grotesk text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-300 duration-500">
-				© {new Date().getFullYear()} Dimas Febriyanto.
-			</p>
-			<nav aria-label="Footer navigation" class="flex gap-6 font-space-grotesk text-xs uppercase tracking-widest">
-				<a href="/blog" class="text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-500">
-					Blog
-				</a>
-				<a href="/#projects" class="text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-500">
-					Projects
-				</a>
-				<a href="/#contact" class="text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-500">
-					Contact
-				</a>
+<footer class="border-t border-slate-200 dark:border-outline-variant bg-white dark:bg-surface">
+	<div class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+		<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+			<p class="text-sm text-slate-500 dark:text-on-surface-variant">© {new Date().getFullYear()} Dimas Febriyanto.</p>
+			<nav aria-label="Footer navigation" class="flex flex-wrap gap-5 text-sm font-medium text-slate-600 dark:text-on-surface-variant">
+				<a class="transition-colors hover:text-primary" href="/blog">Blog</a>
+				<a class="transition-colors hover:text-primary" href="/#projects">Projects</a>
+				<a class="transition-colors hover:text-primary" href="/#contact">Contact</a>
 			</nav>
 		</div>
-		<nav aria-label="Social media links" class="flex gap-6 font-space-grotesk text-xs uppercase tracking-widest">
+		<nav aria-label="Social media links" class="flex flex-wrap gap-4 text-sm font-medium text-slate-600 dark:text-on-surface-variant">
 			{#if data?.github_url}
-				<a
-					class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-500"
-					href={data.github_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					aria-label="Dimas Febriyanto on GitHub"
-				>
-					<SocialIcon platform="github" className="w-3 h-3" />
+				<a class="inline-flex items-center gap-2 transition-colors hover:text-primary" href={data.github_url} target="_blank" rel="noopener noreferrer me" aria-label="GitHub">
+					<SocialIcon platform="github" className="h-4 w-4" />
 					GitHub
 				</a>
 			{/if}
 			{#if data?.linkedin_url}
-				<a
-					class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-500"
-					href={data.linkedin_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					aria-label="Dimas Febriyanto on LinkedIn"
-				>
-					<SocialIcon platform="linkedin" className="w-3 h-3" />
+				<a class="inline-flex items-center gap-2 transition-colors hover:text-primary" href={data.linkedin_url} target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn">
+					<SocialIcon platform="linkedin" className="h-4 w-4" />
 					LinkedIn
 				</a>
 			{/if}
 			{#if data?.instagram_url}
-				<a
-					class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-500"
-					href={data.instagram_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					aria-label="Dimas Febriyanto on Instagram"
-				>
-					<SocialIcon platform="instagram" className="w-3 h-3" />
+				<a class="inline-flex items-center gap-2 transition-colors hover:text-primary" href={data.instagram_url} target="_blank" rel="noopener noreferrer me" aria-label="Instagram">
+					<SocialIcon platform="instagram" className="h-4 w-4" />
 					Instagram
 				</a>
 			{/if}
 			{#if data?.twitter_url}
-				<a
-					class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-500"
-					href={data.twitter_url}
-					target="_blank"
-					rel="noopener noreferrer me"
-					aria-label="Dimas Febriyanto on Twitter"
-				>
-					<SocialIcon platform="twitter" className="w-3 h-3" />
+				<a class="inline-flex items-center gap-2 transition-colors hover:text-primary" href={data.twitter_url} target="_blank" rel="noopener noreferrer me" aria-label="Twitter">
+					<SocialIcon platform="twitter" className="h-4 w-4" />
 					Twitter
 				</a>
 			{/if}

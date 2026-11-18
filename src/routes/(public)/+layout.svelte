@@ -31,7 +31,7 @@
 
 {#if detailVariant}
 	<div class="fixed inset-0 z-50 overflow-y-auto bg-background">
-		<main class="pt-24 lg:pt-32 px-6 md:px-12 lg:px-16 2xl:px-24 max-w-[1920px] mx-auto pb-24">
+		<main class="pt-24 lg:pt-32 px-6 md:px-12 lg:px-16 2xl:px-24 max-w-7xl mx-auto pb-24">
 			<DetailSkeleton variant={detailVariant} />
 		</main>
 	</div>

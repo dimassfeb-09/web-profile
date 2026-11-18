@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { reveal } from '$lib/actions/reveal';
 	import ExperienceItem from '../ui/ExperienceItem.svelte';
 
 	interface Experience {
@@ -24,11 +25,8 @@
 	const groupedExperiences = $derived(
 		experiences.reduce<{ company: string; roles: Experience[] }[]>((groups, exp) => {
 			const existingGroup = groups.find((g) => g.company === exp.company);
-			if (existingGroup) {
-				existingGroup.roles.push(exp);
-			} else {
-				groups.push({ company: exp.company, roles: [exp] });
-			}
+			if (existingGroup) existingGroup.roles.push(exp);
+			else groups.push({ company: exp.company, roles: [exp] });
 			return groups;
 		}, []),
 	);
@@ -41,9 +39,7 @@
 			const result = await response.json();
 			if (result.status === 200 && result.data) {
 				const newExperiences = result.data;
-				if (newExperiences.length < PAGE_SIZE) {
-					hasMore = false;
-				}
+				if (newExperiences.length < PAGE_SIZE) hasMore = false;
 				experiences = [...experiences, ...newExperiences];
 				offset += newExperiences.length;
 			} else {
@@ -59,53 +55,31 @@
 
 	$effect(() => {
 		if (!observerTarget) return;
-		const observer = new IntersectionObserver(
-			(entries) => {
-				if (entries[0].isIntersecting && hasMore) {
-					loadMoreExperiences();
-				}
-			},
-			{ threshold: 0.1 },
-		);
+		const observer = new IntersectionObserver((entries) => {
+			if (entries[0].isIntersecting && hasMore) loadMoreExperiences();
+		}, { threshold: 0.1 });
 		observer.observe(observerTarget);
 		return () => observer.disconnect();
 	});
 </script>
 
-<section id="experience" class="pt-8 xs:pt-12 lg:pt-16 min-h-[400px]">
-	<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 xs:mb-16 gap-6">
-		<div class="max-w-2xl">
-			<h2 class="font-headline text-4xl xs:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 leading-[1.1] text-pretty">
-				Professional Journey
-			</h2>
-			<p class="font-body text-zinc-500 dark:text-zinc-400 text-base xs:text-lg leading-relaxed font-light mt-4">
-				Experience everything I've worked on throughout my career in software development.
-			</p>
-		</div>
+<section id="experience" use:reveal class="py-16 sm:py-20 scroll-mt-24">
+	<div class="mb-10 max-w-3xl">
+		<h2 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-on-background">Experience</h2>
+		<p class="mt-3 text-base sm:text-lg text-slate-600 dark:text-on-surface-variant">Professional roles and impact across product and platform teams.</p>
 	</div>
 
-	<div class="flex flex-col gap-12">
+	<div class="space-y-6">
 		{#each groupedExperiences as group}
 			<ExperienceItem company={group.company} roles={group.roles} />
 		{/each}
 	</div>
 
-	<div bind:this={observerTarget} class="h-20 flex items-center justify-center mt-12">
+	<div bind:this={observerTarget} class="mt-10 flex h-16 items-center justify-center">
 		{#if isLoading}
-			<div class="flex flex-col items-center gap-3">
-				<div class="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
-				<p class="text-xs font-medium text-zinc-400 dark:text-zinc-500 animate-pulse uppercase tracking-widest">
-					Loading More Experience
-				</p>
-			</div>
-		{/if}
-		{#if !hasMore && experiences.length > 0}
-			<div class="flex flex-col items-center gap-2 py-8">
-				<div class="h-px w-12 bg-zinc-200 dark:bg-zinc-800"></div>
-				<p class="text-zinc-400 dark:text-zinc-500 text-sm font-medium">
-					End of Professional Journey
-				</p>
-			</div>
+			<div class="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 dark:border-outline-variant border-t-primary"></div>
+		{:else if !hasMore && experiences.length > 0}
+			<p class="text-sm text-slate-500 dark:text-on-surface-variant">End of experience list.</p>
 		{/if}
 	</div>
 </section>
