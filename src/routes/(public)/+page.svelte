@@ -70,7 +70,7 @@
 <JsonLd schema={webPageSchema} />
 
 <main class="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12 flex flex-col gap-20 sm:gap-24 lg:gap-32 pb-20">
-	<HeroSection data={data.homeData} />
+	<HeroSection data={data.homeData} achievements={data.sections.achievements as any} />
 
 	{#each data.visibleSections as section}
 		{@const key = section.section_key}
