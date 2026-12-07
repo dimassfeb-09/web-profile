@@ -84,14 +84,14 @@
 	<div class="mb-8 flex flex-wrap gap-2">
 		<button
 			onclick={() => (selectedCategory = null)}
-			class="rounded-full border px-4 py-2 text-sm font-medium transition-colors {selectedCategory === null ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:border-slate-300 dark:border-outline'}"
+			class="rounded-full border px-4 py-2 text-sm font-medium transition-colors {selectedCategory === null ? 'border-on-background bg-on-background text-background' : 'border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:border-slate-300 dark:hover:border-outline'}"
 		>
 			All ({projects.length})
 		</button>
 		{#each PROJECT_CATEGORIES as category}
 			<button
 				onclick={() => (selectedCategory = selectedCategory === category ? null : category)}
-				class="rounded-full border px-4 py-2 text-sm font-medium transition-colors {selectedCategory === category ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:border-slate-300 dark:border-outline'}"
+				class="rounded-full border px-4 py-2 text-sm font-medium transition-colors {selectedCategory === category ? 'border-on-background bg-on-background text-background' : 'border-slate-200 dark:border-outline-variant bg-white dark:bg-surface text-slate-600 dark:text-on-surface-variant hover:border-slate-300 dark:hover:border-outline'}"
 			>
 				{category} ({categoryCount(category)})
 			</button>
@@ -102,19 +102,19 @@
 		<p class="py-10 text-center text-sm text-slate-500 dark:text-on-surface-variant">No projects in this category yet.</p>
 	{:else}
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-			{#each filteredProjects as project, i}
+			{#each filteredProjects as project, i (project.id || project.slug || project.title)}
 				<ProjectCard
 					title={project.title}
 					description={project.description}
 					imageUrl={project.image_url}
 					imageHash={project.image_hash}
-					features={project.features}
 					linkUrl={project.link_url}
 					linkText={project.link_text}
 					slug={project.slug}
 					techStack={project.tech_stack}
 					date={project.date}
 					priority={i < 2}
+					featured={i === 0 && filteredProjects.length >= 3}
 				/>
 			{/each}
 		</div>
