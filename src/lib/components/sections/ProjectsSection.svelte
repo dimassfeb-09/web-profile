@@ -114,7 +114,6 @@
 					techStack={project.tech_stack}
 					date={project.date}
 					priority={i < 2}
-					featured={i === 0 && filteredProjects.length >= 3}
 				/>
 			{/each}
 		</div>

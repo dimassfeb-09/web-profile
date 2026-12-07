@@ -22,8 +22,7 @@
 		slug,
 		techStack = [],
 		date = null,
-		priority = false,
-		featured = false
+		priority = false
 	}: {
 		title: string;
 		description: string;
@@ -35,7 +34,6 @@
 		techStack?: string[];
 		date?: string | Date | null;
 		priority?: boolean;
-		featured?: boolean;
 	} = $props();
 
 	let containerRef = $state<HTMLDivElement | null>(null);
@@ -74,16 +72,8 @@
 	});
 </script>
 
-<article
-	class="group flex h-full overflow-hidden rounded-2xl border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md {featured
-		? 'flex-col md:col-span-2 md:grid md:grid-cols-12'
-		: 'flex-col'}"
->
-	<div
-		class="overflow-hidden bg-slate-100 dark:bg-surface-container {featured
-			? 'aspect-[16/9] w-full md:col-span-7 md:aspect-auto md:h-full md:min-h-[280px]'
-			: 'aspect-[16/9] w-full'}"
-	>
+<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-outline-variant bg-white dark:bg-surface shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+	<div class="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-surface-container">
 		{#if slug}
 			<a
 				href={`/projects/${slug}`}
@@ -111,14 +101,8 @@
 		{/if}
 	</div>
 
-	<div class="flex flex-1 flex-col p-6 {featured ? 'md:col-span-5 md:justify-between md:p-7' : ''}">
+	<div class="flex flex-1 flex-col p-6">
 		<div>
-			{#if featured}
-				<span class="mb-3 inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 font-label text-[11px] font-semibold uppercase tracking-wider text-primary">
-					Featured
-				</span>
-			{/if}
-
 			{#if techStack.length > 0}
 				<div bind:this={containerRef} class="mb-4 flex min-h-6 flex-nowrap gap-1.5 overflow-hidden {isCalculated ? 'opacity-100' : 'opacity-0'}">
 					{#each techStack.slice(0, isCalculated ? visibleCount : techStack.length) as tag}
@@ -132,14 +116,14 @@
 				</div>
 			{/if}
 
-			<h3 class="font-headline font-semibold text-slate-900 dark:text-on-background {featured ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'}">{title}</h3>
+			<h3 class="font-headline text-lg sm:text-xl font-semibold text-slate-900 dark:text-on-background">{title}</h3>
 			{#if date}
 				<p class="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-on-surface-variant">
 					<Calendar class="h-3.5 w-3.5" />
 					{formatDate(date)}
 				</p>
 			{/if}
-			<p class="mt-3 text-sm leading-6 text-slate-600 dark:text-on-surface-variant {featured ? 'line-clamp-3' : 'line-clamp-2'}">{description}</p>
+			<p class="mt-3 text-sm leading-6 text-slate-600 dark:text-on-surface-variant line-clamp-2">{description}</p>
 		</div>
 
 		<div class="mt-auto flex items-center justify-between gap-4 pt-6">
