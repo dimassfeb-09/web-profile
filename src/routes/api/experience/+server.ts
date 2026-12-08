@@ -1,4 +1,4 @@
-import { ExperienceService } from '../../../services/experience.service';
+import { experienceService } from '$lib/server/services/experience.service';
 import { json } from '@sveltejs/kit';
 
 export async function GET({ url }) {
@@ -6,8 +6,8 @@ export async function GET({ url }) {
 	const offset = Number(url.searchParams.get('offset')) || 0;
 
 	try {
-		const result = await ExperienceService.getAllExperiences(false, limit, offset);
-		return json(result);
+		const data = await experienceService.getAllExperiences(false, limit, offset);
+		return json({ status: 200, message: 'Experiences retrieved successfully', data });
 	} catch (error) {
 		console.error('Error in GET /api/experience:', error);
 		return json({ status: 500, message: 'Failed to fetch experiences', data: null }, { status: 500 });

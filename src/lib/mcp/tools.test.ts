@@ -1,18 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import pool from '$lib/db';
-import { ProjectService } from '../../services/project.service';
-import { MediaService } from '../../services/media.service';
+import { NotFoundError } from '$lib/server/errors';
+import { projectService } from '$lib/server/services/project.service';
+import { MediaService } from '$lib/server/services/media.service';
 import { registerTools } from './tools';
 import type { McpAuth } from './auth';
 
 vi.mock('$lib/db', () => ({ default: { query: vi.fn().mockResolvedValue({ rows: [] }) } }));
-vi.mock('../../services/media.service', () => ({
+vi.mock('$lib/server/services/media.service', () => ({
 	MediaService: { uploadBuffer: vi.fn(), rehost: vi.fn() }
 }));
 
-vi.mock('../../services/project.service', () => ({
-	ProjectService: {
+vi.mock('$lib/server/services/project.service', () => ({
+	projectService: {
 		getAllProjects: vi.fn(),
 		getProjectById: vi.fn(),
 		getProjectBySlug: vi.fn(),
@@ -25,7 +26,7 @@ vi.mock('../../services/project.service', () => ({
 type ToolResult = { content: { type: 'text'; text: string }[]; isError?: boolean };
 type ToolHandler = (args: Record<string, unknown>) => Promise<ToolResult>;
 
-const service = ProjectService as unknown as {
+const service = projectService as unknown as {
 	getAllProjects: ReturnType<typeof vi.fn>;
 	getProjectById: ReturnType<typeof vi.fn>;
 	createProject: ReturnType<typeof vi.fn>;
@@ -81,10 +82,7 @@ describe('registerTools', () => {
 	});
 
 	it('lists projects with the requested limit', async () => {
-		service.getAllProjects.mockResolvedValue({
-			status: 200,
-			data: [{ id: '1' }, { id: '2' }, { id: '3' }]
-		});
+		service.getAllProjects.mockResolvedValue([{ id: '1' }, { id: '2' }, { id: '3' }]);
 		const result = await call(WRITE, 'get_content', { type: 'projects', limit: 2 });
 		expect(result.isError).toBeUndefined();
 		expect(JSON.parse(text(result))).toHaveLength(2);
@@ -99,7 +97,7 @@ describe('registerTools', () => {
 	});
 
 	it('creates through the service with validated data', async () => {
-		service.createProject.mockResolvedValue({ status: 201, data: { id: 'p1', ...validProject } });
+		service.createProject.mockResolvedValue({ id: 'p1', ...validProject });
 		const result = await call(WRITE, 'create_content', { type: 'projects', data: validProject });
 		expect(result.isError).toBeUndefined();
 		expect(JSON.parse(text(result)).id).toBe('p1');
@@ -137,13 +135,13 @@ describe('registerTools', () => {
 	});
 
 	it('rejects a read-scoped delete before reading the record', async () => {
-		service.getProjectById.mockResolvedValue({ status: 200, data: { id: 'p1' } });
+		service.getProjectById.mockResolvedValue({ id: 'p1' });
 		await call(READ, 'delete_content', { type: 'projects', id: 'p1' });
 		expect(service.getProjectById).not.toHaveBeenCalled();
 	});
 
 	it('reports a missing id as a not-found error without deleting anything', async () => {
-		service.getProjectById.mockResolvedValue({ status: 404, message: 'Project not found', data: null });
+		service.getProjectById.mockRejectedValue(new NotFoundError('Project not found'));
 		const result = await call(WRITE, 'delete_content', { type: 'projects', id: 'ghost' });
 		expect(result.isError).toBe(true);
 		expect(text(result)).toContain('No projects record with id "ghost"');
@@ -152,8 +150,8 @@ describe('registerTools', () => {
 
 	it('returns the deleted record so the caller can see what was removed', async () => {
 		const existing = { id: 'p1', title: 'Thesis' };
-		service.getProjectById.mockResolvedValue({ status: 200, data: existing });
-		service.deleteProject.mockResolvedValue({ status: 200, message: 'ok' });
+		service.getProjectById.mockResolvedValue(existing);
+		service.deleteProject.mockResolvedValue(undefined);
 
 		const result = await call(WRITE, 'delete_content', { type: 'projects', id: 'p1' });
 		expect(result.isError).toBeUndefined();

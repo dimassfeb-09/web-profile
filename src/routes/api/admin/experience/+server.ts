@@ -1,12 +1,13 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { ExperienceService } from '../../../../services/experience.service';
+import { AppError, toHttpStatus } from '$lib/server/errors';
+import { experienceService } from '$lib/server/services/experience.service';
 import { ExperienceSchema } from '$lib/schemas/admin.schemas';
 
 export async function GET() {
 	try {
-		const result = await ExperienceService.getAllExperiences(true);
-		return json(result, { status: result.status });
+		const data = await experienceService.getAllExperiences(true);
+		return json({ status: 200, message: 'Experiences retrieved successfully', data }, { status: 200 });
 	} catch (error) {
 		console.error('[Admin Experience GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
@@ -16,12 +17,16 @@ export async function GET() {
 export async function POST({ request }) {
 	try {
 		const body = await request.json();
-		const data = ExperienceSchema.parse(body);
-		const result = await ExperienceService.createExperience(data);
-		return json(result, { status: result.status });
+		const parsed = ExperienceSchema.parse(body);
+		const data = await experienceService.createExperience(parsed);
+		return json({ status: 201, message: 'Experience created successfully', data }, { status: 201 });
 	} catch (error) {
 		if (error instanceof z.ZodError) {
 			return json({ status: 400, message: error.issues[0].message }, { status: 400 });
+		}
+		if (error instanceof AppError) {
+			const status = toHttpStatus(error);
+			return json({ status, message: error.message }, { status });
 		}
 		console.error('[Admin Experience POST] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });

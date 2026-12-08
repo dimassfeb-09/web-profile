@@ -3,7 +3,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { REGISTRY, DOMAINS, SINGLETONS, isDomain, type McpData, type McpDomain } from './registry';
 import type { McpAuth } from './auth';
 import { ALLOWED_BUCKETS } from '$lib/upload';
-import { MediaService } from '../../services/media.service';
+import { MediaService } from '$lib/server/services/media.service';
 
 type ToolResult = {
 	content: { type: 'text'; text: string }[];

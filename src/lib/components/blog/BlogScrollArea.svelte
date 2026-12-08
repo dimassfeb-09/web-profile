@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Calendar, ChevronRight, Loader2 } from 'lucide-svelte';
-	import type { BlogData } from '../../../repositories/blog.repository';
+	import type { BlogData } from '$lib/server/repositories/blog.repository';
 
 	let { initialBlogs, initialNextCursor, initialHasMore, batchSize = 9 }: {
 		initialBlogs: BlogData[];

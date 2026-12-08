@@ -1,11 +1,11 @@
-import { CertificateService } from '../../../services/certificate.service';
+import { certificateService } from '$lib/server/services/certificate.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
 	const sort = url.searchParams.get('sort') === 'oldest' ? 'oldest' : 'newest';
-	const response = await CertificateService.getAllCertificates(true, sort);
+	const certificates = await certificateService.getAllCertificates(true, sort);
 
-	const mappedData = response.data.map((cert) => ({
+	const mappedData = certificates.map((cert) => ({
 		id: cert.id || '',
 		title: cert.title,
 		issuer: cert.issuer,

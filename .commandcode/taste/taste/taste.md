@@ -1,0 +1,10 @@
+# Taste
+- Communicates in Indonesian (Bahasa Indonesia); expects responses in Indonesian. Confidence: 0.9
+- Mixes Indonesian with English technical terms naturally (e.g., "auth", "sourcecode", "build", "trace", "CLI") — does not want technical terms translated. Confidence: 0.85
+- Requests performance/bundle analysis as a structured checklist (e.g., heaviest components, unused dependencies, code-splitting strategy) and expects findings backed by real measured data rather than speculation. Confidence: 0.7
+- Wants to understand tool internals (e.g., tracing auth flow, reverse-engineering CLI behavior, understanding request routing to backend) rather than just using tools at face value. Confidence: 0.8
+- Prefers hands-on experimentation over explanations — wants the assistant to test things immediately rather than just describe approaches (e.g., "test sekalian aja", "coba satu-satu aja, mana yang paling work"). Confidence: 0.8
+- When one approach fails, prefers systematically trying alternatives rather than stopping with a summary — expects the assistant to keep iterating (curl → source analysis → OmniRoute → mitmproxy). Confidence: 0.75
+- Comfortable with reverse-engineering and low-level network debugging tools (mitmproxy, curl, proxy interception, port forwarding) to understand how tools communicate with backends. Confidence: 0.75
+- Prefers claims and explanations to be verified against official documentation/sources rather than accepted at face value — will ask the assistant to check docs URLs to confirm information (e.g., pricing, plan features, API endpoints). Will directly challenge incorrect claims by providing documentation links. Confidence: 0.8
+- When dealing with complex/large data dumps (e.g., full API request/response specs), prefers getting a raw dump to process with other AI models later rather than requiring one assistant to fully analyze everything — uses multiple models as part of their workflow (e.g., "dump aja biar nanti saya coba extract pake model lain"). Confidence: 0.7

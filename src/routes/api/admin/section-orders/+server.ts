@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { SectionOrderService } from '../../../../services/section_order.service';
+import { sectionOrderService } from '$lib/server/services/section_order.service';
 
 export async function PUT({ request }) {
 	try {
@@ -23,8 +23,8 @@ export async function PUT({ request }) {
 			);
 		}
 
-		const result = await SectionOrderService.updateOrders(orders);
-		return json({ message: result.message }, { status: result.status });
+		await sectionOrderService.updateOrders(orders);
+		return json({ message: 'Section orders updated successfully' }, { status: 200 });
 	} catch (error: unknown) {
 		const message = error instanceof Error ? error.message : 'Failed to update section orders';
 		return json({ message }, { status: 500 });

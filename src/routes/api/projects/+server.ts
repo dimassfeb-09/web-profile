@@ -1,4 +1,4 @@
-import { ProjectService } from '../../../services/project.service';
+import { projectService } from '$lib/server/services/project.service';
 import { json } from '@sveltejs/kit';
 
 export async function GET({ url }) {
@@ -7,8 +7,8 @@ export async function GET({ url }) {
 	const bypassCache = url.searchParams.get('bypassCache') === 'true';
 
 	try {
-		const result = await ProjectService.getAllProjects(bypassCache, 'newest', limit, offset);
-		return json(result);
+		const data = await projectService.getAllProjects(bypassCache, 'newest', limit, offset);
+		return json({ status: 200, message: 'Projects retrieved successfully', data });
 	} catch (error) {
 		console.error('Error in GET /api/projects:', error);
 		return json({ status: 500, message: 'Failed to fetch projects', data: null }, { status: 500 });

@@ -1,14 +1,15 @@
 import { z } from 'zod';
-import { HomeService } from '../../services/home.service';
-import { AboutService } from '../../services/about.service';
-import { ContactService } from '../../services/contact.service';
-import { ProjectService } from '../../services/project.service';
-import { AchievementService } from '../../services/achievement.service';
-import { EducationService } from '../../services/education.service';
-import { ExperienceService } from '../../services/experience.service';
-import { SkillService } from '../../services/skill.service';
-import { CertificateService } from '../../services/certificate.service';
-import { BlogService } from '../../services/blog.service';
+import { homeService } from '$lib/server/services/home.service';
+import { aboutService } from '$lib/server/services/about.service';
+import { contactService } from '$lib/server/services/contact.service';
+import { NotFoundError } from '$lib/server/errors';
+import { projectService } from '$lib/server/services/project.service';
+import { achievementService } from '$lib/server/services/achievement.service';
+import { educationService } from '$lib/server/services/education.service';
+import { experienceService } from '$lib/server/services/experience.service';
+import { skillService } from '$lib/server/services/skill.service';
+import { certificateService } from '$lib/server/services/certificate.service';
+import { BlogService } from '$lib/server/services/blog.service';
 import {
 	HomeSchema,
 	ProjectSchema,
@@ -94,30 +95,40 @@ const single = (
 const resolveById = async (list: () => Promise<unknown[]>, id: string): Promise<unknown> =>
 	(await list()).find((row) => String((row as { id?: unknown } | null)?.id) === id) ?? null;
 
-const listProjects = async (): Promise<unknown[]> => rows(await ProjectService.getAllProjects());
-const listAchievements = async (): Promise<unknown[]> =>
-	rows(await AchievementService.getAllAchievements());
-const listEducations = async (): Promise<unknown[]> => rows(await EducationService.getAllEducations());
-const listExperience = async (): Promise<unknown[]> => rows(await ExperienceService.getAllExperiences());
-const listSkills = async (): Promise<unknown[]> => rows(await SkillService.getAllSkills());
-const listCertificates = async (): Promise<unknown[]> =>
-	rows(await CertificateService.getAllCertificates());
+const listProjects = async (): Promise<unknown[]> => projectService.getAllProjects();
+const listAchievements = async (): Promise<unknown[]> => achievementService.getAllAchievements();
+const listEducations = async (): Promise<unknown[]> => educationService.getAllEducations();
+const listExperience = async (): Promise<unknown[]> => experienceService.getAllExperiences();
+const listSkills = async (): Promise<unknown[]> => skillService.getAllSkills();
+const listCertificates = async (): Promise<unknown[]> => certificateService.getAllCertificates();
 
 export const REGISTRY = {
 	home: single(
 		HomeSchema,
-		async () => await HomeService.getHomeData(),
-		async (data) => await HomeService.updateHomeData(data as never)
+		async () =>
+			await homeService.getHomeData().catch((err) => {
+				if (err instanceof NotFoundError) return null;
+				throw err;
+			}),
+		async (data) => await homeService.updateHomeData(data as never)
 	),
 	about: single(
 		null,
-		async () => await AboutService.getAboutData(),
-		async (data) => await AboutService.updateAboutData(data as never)
+		async () =>
+			await aboutService.getAboutData().catch((err) => {
+				if (err instanceof NotFoundError) return null;
+				throw err;
+			}),
+		async (data) => await aboutService.updateAboutData(data as never)
 	),
 	contact: single(
 		null,
-		async () => await ContactService.getContactData(),
-		async (data) => await ContactService.updateContactData(data as never)
+		async () =>
+			await contactService.getContactData().catch((err) => {
+				if (err instanceof NotFoundError) return null;
+				throw err;
+			}),
+		async (data) => await contactService.updateContactData(data as never)
 	),
 
 	projects: {
@@ -125,11 +136,15 @@ export const REGISTRY = {
 		fields: describeShape(ProjectSchema),
 		schema: ProjectSchema,
 		list: async (limit) => cap(await listProjects(), limit),
-		get: async (id) => unwrap(await ProjectService.getProjectById(id)),
-		create: async (data) => unwrap(await ProjectService.createProject(data as never)),
-		update: async (id, data) => unwrap(await ProjectService.updateProject(id, data as never)),
+		get: async (id) =>
+			projectService.getProjectById(id).catch((err) => {
+				if (err instanceof NotFoundError) return null;
+				throw err;
+			}),
+		create: async (data) => projectService.createProject(data as never),
+		update: async (id, data) => projectService.updateProject(id, data as never),
 		remove: async (id) => {
-			await ProjectService.deleteProject(id);
+			await projectService.deleteProject(id);
 		}
 	},
 
@@ -138,11 +153,15 @@ export const REGISTRY = {
 		fields: describeShape(AchievementSchema),
 		schema: AchievementSchema,
 		list: async (limit) => cap(await listAchievements(), limit),
-		get: async (id) => unwrap(await AchievementService.getAchievementById(id)),
-		create: async (data) => unwrap(await AchievementService.createAchievement(data as never)),
-		update: async (id, data) => unwrap(await AchievementService.updateAchievement(id, data as never)),
+		get: async (id) =>
+			achievementService.getAchievementById(id).catch((err) => {
+				if (err instanceof NotFoundError) return null;
+				throw err;
+			}),
+		create: async (data) => achievementService.createAchievement(data as never),
+		update: async (id, data) => achievementService.updateAchievement(id, data as never),
 		remove: async (id) => {
-			await AchievementService.deleteAchievement(id);
+			await achievementService.deleteAchievement(id);
 		}
 	},
 
@@ -151,11 +170,15 @@ export const REGISTRY = {
 		fields: describeShape(EducationSchema),
 		schema: EducationSchema,
 		list: async (limit) => cap(await listEducations(), limit),
-		get: async (id) => unwrap(await EducationService.getEducationById(id)),
-		create: async (data) => unwrap(await EducationService.createEducation(data as never)),
-		update: async (id, data) => unwrap(await EducationService.updateEducation(id, data as never)),
+		get: async (id) =>
+			educationService.getEducationById(id).catch((err) => {
+				if (err instanceof NotFoundError) return null;
+				throw err;
+			}),
+		create: async (data) => educationService.createEducation(data as never),
+		update: async (id, data) => educationService.updateEducation(id, data as never),
 		remove: async (id) => {
-			await EducationService.deleteEducation(id);
+			await educationService.deleteEducation(id);
 		}
 	},
 
@@ -165,11 +188,11 @@ export const REGISTRY = {
 		schema: ExperienceSchema,
 		list: async (limit) => cap(await listExperience(), limit),
 		get: async (id) => await resolveById(listExperience, id),
-		create: async (data) => unwrap(await ExperienceService.createExperience(data as never)),
+		create: async (data) => experienceService.createExperience(data as never),
 		update: async (id, data) =>
-			unwrap(await ExperienceService.updateExperience(Number(id), data as never)),
+			experienceService.updateExperience(Number(id), data as never),
 		remove: async (id) => {
-			await ExperienceService.deleteExperience(Number(id));
+			await experienceService.deleteExperience(Number(id));
 		}
 	},
 
@@ -179,11 +202,11 @@ export const REGISTRY = {
 		schema: SkillSchema,
 		list: async (limit) => cap(await listSkills(), limit),
 		get: async (id) => await resolveById(listSkills, id),
-		create: async (data) => unwrap(await SkillService.createSkill(data as never)),
+		create: async (data) => skillService.createSkill(data as never),
 		update: async (id, data) =>
-			unwrap(await SkillService.updateSkill(Number(id), data as never)),
+			skillService.updateSkill(Number(id), data as never),
 		remove: async (id) => {
-			await SkillService.deleteSkill(Number(id));
+			await skillService.deleteSkill(Number(id));
 		}
 	},
 
@@ -192,12 +215,16 @@ export const REGISTRY = {
 		fields: describeShape(CertificateSchema),
 		schema: CertificateSchema,
 		list: async (limit) => cap(await listCertificates(), limit),
-		get: async (id) => unwrap(await CertificateService.getCertificateById(id)),
-		create: async (data) => unwrap(await CertificateService.createCertificate(data as never)),
+		get: async (id) =>
+			certificateService.getCertificateById(id).catch((err) => {
+				if (err instanceof NotFoundError) return null;
+				throw err;
+			}),
+		create: async (data) => certificateService.createCertificate(data as never),
 		update: async (id, data) =>
-			unwrap(await CertificateService.updateCertificate(id, data as never)),
+			certificateService.updateCertificate(id, data as never),
 		remove: async (id) => {
-			await CertificateService.deleteCertificate(id);
+			await certificateService.deleteCertificate(id);
 		}
 	},
 

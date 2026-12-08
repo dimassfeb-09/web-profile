@@ -1,38 +1,42 @@
 import { json } from '@sveltejs/kit';
-import { AboutService } from '../../../../services/about.service';
-import { SkillService } from '../../../../services/skill.service';
-import { ExperienceService } from '../../../../services/experience.service';
-import { ProjectService } from '../../../../services/project.service';
-import { EducationService } from '../../../../services/education.service';
-import { AchievementService } from '../../../../services/achievement.service';
-import { CertificateService } from '../../../../services/certificate.service';
-import { BlogService } from '../../../../services/blog.service';
+import { NotFoundError } from '$lib/server/errors';
+import { aboutService } from '$lib/server/services/about.service';
+import { skillService } from '$lib/server/services/skill.service';
+import { experienceService } from '$lib/server/services/experience.service';
+import { projectService } from '$lib/server/services/project.service';
+import { educationService } from '$lib/server/services/education.service';
+import { achievementService } from '$lib/server/services/achievement.service';
+import { certificateService } from '$lib/server/services/certificate.service';
+import { BlogService } from '$lib/server/services/blog.service';
 
 const sort = 'newest' as const;
 
 const handlers: Record<string, () => Promise<{ data: unknown }>> = {
 	about: async () => {
-		const r = await AboutService.getAboutData();
-		return { data: r.data };
+		const data = await aboutService.getAboutData().catch((err) => {
+			if (err instanceof NotFoundError) return null;
+			throw err;
+		});
+		return { data };
 	},
 	skills: async () => {
-		const r = await SkillService.getAllSkills();
-		return { data: r.data || [] };
+		const data = await skillService.getAllSkills();
+		return { data };
 	},
 	experience: async () => {
-		const r = await ExperienceService.getAllExperiences();
-		return { data: r.data || [] };
+		const data = await experienceService.getAllExperiences();
+		return { data };
 	},
 	projects: async () => {
-		const r = await ProjectService.getAllProjects(false, sort);
+		const projects = await projectService.getAllProjects(false, sort);
 		return {
-			data: (r.data || []).map((p) => ({ ...p, tech_stack: p.tech_stack || [], categories: p.categories || [] }))
+			data: projects.map((p) => ({ ...p, tech_stack: p.tech_stack || [], categories: p.categories || [] }))
 		};
 	},
 	education: async () => {
-		const r = await EducationService.getAllEducations(false, sort);
+		const items = await educationService.getAllEducations(false, sort);
 		return {
-			data: (r.data || []).map((edu) => ({
+			data: items.map((edu) => ({
 				...edu,
 				id: edu.id || '',
 				degree: edu.degree || null,
@@ -47,9 +51,9 @@ const handlers: Record<string, () => Promise<{ data: unknown }>> = {
 		};
 	},
 	achievements: async () => {
-		const r = await AchievementService.getAllAchievements(false, sort);
+		const items = await achievementService.getAllAchievements(false, sort);
 		return {
-			data: (r.data || []).map((ach) => ({
+			data: items.map((ach) => ({
 				...ach,
 				id: ach.id || '',
 				slug: ach.slug || '',
@@ -58,8 +62,8 @@ const handlers: Record<string, () => Promise<{ data: unknown }>> = {
 		};
 	},
 	certificates: async () => {
-		const r = await CertificateService.getAllCertificates(false, sort);
-		return { data: r.data || [] };
+		const data = await certificateService.getAllCertificates(false, sort);
+		return { data };
 	},
 	blog: async () => {
 		const r = await BlogService.getAllBlogs({ onlyPublished: true });

@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import { McpKeyRepository } from '../../repositories/mcp_key.repository';
+import { McpKeyRepository } from '$lib/server/repositories/mcp_key.repository';
 import { EXPECTED_PREFIX, PREFIX_LEN, sha256, type McpScope } from './keys';
 
 export type { McpScope } from './keys';

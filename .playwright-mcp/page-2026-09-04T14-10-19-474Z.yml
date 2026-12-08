@@ -1,0 +1,108 @@
+- generic [ref=f1e2]:
+  - navigation [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - link "Dimas Febriyanto" [ref=f1e5] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f1e6]:
+        - link "About" [ref=f1e7] [cursor=pointer]:
+          - /url: /#about
+        - link "Skills" [ref=f1e8] [cursor=pointer]:
+          - /url: /#skills
+        - link "Projects" [ref=f1e9] [cursor=pointer]:
+          - /url: /#projects
+        - link "Experience" [ref=f1e10] [cursor=pointer]:
+          - /url: /#experience
+        - link "Achievements" [ref=f1e11] [cursor=pointer]:
+          - /url: /#achievements
+        - link "Certificates" [ref=f1e12] [cursor=pointer]:
+          - /url: /#certificates
+        - link "Education" [ref=f1e13] [cursor=pointer]:
+          - /url: /#education
+        - link "Blog" [ref=f1e14] [cursor=pointer]:
+          - /url: /blog
+        - link "Contact" [ref=f1e15] [cursor=pointer]:
+          - /url: /#contact
+      - link "Resume" [ref=f1e16] [cursor=pointer]:
+        - /url: https://drive.google.com/file/d/10U2hqF-XSLqXqaKy9aG3frQ3h9LlneMu/view?usp=sharing
+  - main [ref=f1e18]:
+    - link [ref=f1e20] [cursor=pointer]:
+      - /url: /#blog
+    - generic [ref=f1e24]:
+      - heading "Blog & Insights" [level=1] [ref=f1e25]
+      - paragraph [ref=f1e26]: Exploring web technology, design patterns, and life as a developer.
+    - generic [ref=f1e28]:
+      - link [ref=f1e29] [cursor=pointer]:
+        - /url: /blog/pertama-kali-kerja-offline-join-proyek-yang-udah-jalan-nggak-ada-mapsnya
+        - generic [ref=f1e30]: June 10, 2026
+        - 'heading "Pertama Kali Kerja Offline: Join Proyek yang Udah Jalan, Nggak Ada Maps-nya" [level=2] [ref=f1e33]'
+        - paragraph [ref=f1e34]: Lost di hari pertama, stuck di macet tiap hari, tapi somehow... tetap mau balik lagi.
+        - generic [ref=f1e35]: Read Article
+      - link [ref=f1e38] [cursor=pointer]:
+        - /url: /blog/pengalaman-pertama-coding-test-offline-degdegan-dari-pagi-sampai-sore
+        - generic [ref=f1e39]: May 11, 2026
+        - 'heading "Pengalaman Pertama Coding Test Offline: Deg-degan Dari Pagi Sampai Sore" [level=2] [ref=f1e42]'
+        - paragraph [ref=f1e43]: Jujur... Panik
+        - generic [ref=f1e44]: Read Article
+      - link [ref=f1e47] [cursor=pointer]:
+        - /url: /blog/themely-cara-paling-clean-untuk-implementasi-dark-mode-di-flutter
+        - generic [ref=f1e48]: April 24, 2026
+        - 'heading "Themely: Cara Paling Clean untuk Implementasi Dark Mode di Flutter" [level=2] [ref=f1e51]'
+        - paragraph [ref=f1e52]: Implementasi dark mode di Flutter ternyata tidak sesimpel kelihatannya. Dari manage ThemeData, nyimpen preferensi user, bikin animasi transisi, sampai conditional rendering yang berserakan di mana-mana, semuanya bisa jadi berantakan kalau tidak punya sistem yang tepat. Artikel ini membahas bagaimana package Themely bisa menyelesaikan semua itu dengan setup minimal, API yang intuitif, dan tanpa perlu refactor struktur yang sudah ada.
+        - generic [ref=f1e53]: Read Article
+      - link [ref=f1e56] [cursor=pointer]:
+        - /url: /blog/flutter-untuk-mobile-web-sekaligus-satu-kode-untuk-semua-platform
+        - generic [ref=f1e57]: April 23, 2026
+        - 'heading "Flutter untuk Mobile & Web Sekaligus: Satu Kode untuk Semua Platform" [level=2] [ref=f1e60]'
+        - paragraph [ref=f1e61]: Flutter adalah framework open-source buatan Google yang memungkinkan developer membangun aplikasi mobile, web, dan desktop hanya dari satu codebase menggunakan bahasa Dart. Dengan fitur unggulan seperti hot reload, widget library yang kaya, dan performa setara native, Flutter menjadi pilihan utama bagi developer yang ingin efisien tanpa mengorbankan kualitas tampilan. Artikel ini membahas bagaimana Flutter menjembatani dunia mobile dan web sekaligus, beserta keunggulan, tantangan, dan rekomendasi platform belajar terbaik untuk memulai.
+        - generic [ref=f1e62]: Read Article
+      - link [ref=f1e65] [cursor=pointer]:
+        - /url: /blog/5-alasan-kenapa-flutter-cocok-untuk-startup
+        - generic [ref=f1e66]: April 19, 2026
+        - heading "5 Alasan Kenapa Flutter Cocok untuk Startup" [level=2] [ref=f1e69]
+        - paragraph [ref=f1e70]: Membangun produk digital dengan anggaran terbatas dan waktu yang sempit bukan hal mudah. Flutter hadir sebagai solusi yang bukan sekadar tren, tapi benar-benar menjawab kebutuhan nyata startup modern.
+        - generic [ref=f1e71]: Read Article
+      - link [ref=f1e74] [cursor=pointer]:
+        - /url: /blog/integrasi-firebase-auth-ke-aplikasi-flutter-panduan-lengkap-untuk-pemula
+        - generic [ref=f1e75]: April 19, 2026
+        - 'heading "Integrasi Firebase Auth ke Aplikasi Flutter: Panduan Lengkap untuk Pemula" [level=2] [ref=f1e78]'
+        - paragraph [ref=f1e79]: Belum punya backend? Tidak masalah. Firebase Authentication memungkinkan kamu menambahkan sistem login yang aman ke aplikasi Flutter tanpa perlu menyentuh server sama sekali. Panduan ini membawamu dari setup Firebase Console hingga tombol login Google yang benar-benar berfungsi, langkah demi langkah.
+        - generic [ref=f1e80]: Read Article
+      - link [ref=f1e83] [cursor=pointer]:
+        - /url: /blog/flutter-vs-react-native-2026-mana-yang-harus-kamu-pilih
+        - generic [ref=f1e84]: April 19, 2026
+        - 'heading "Flutter vs React Native 2026: Mana yang Harus Kamu Pilih?" [level=2] [ref=f1e87]'
+        - paragraph [ref=f1e88]: Bingung memilih antara Flutter dan React Native untuk proyek mobile app-mu di 2026? Artikel ini membedah keduanya secara jujur, dari performa, ekosistem, peluang kerja, hingga rekomendasi konkret berdasarkan kasusmu.
+        - generic [ref=f1e89]: Read Article
+      - link [ref=f1e92] [cursor=pointer]:
+        - /url: /blog/package-flutter-yang-wajib-ada-di-setiap-project-dari-state-management-sampai-testing
+        - generic [ref=f1e93]: April 19, 2026
+        - heading "Package Flutter yang Wajib Ada di Setiap Project, Dari State Management sampai Testing" [level=2] [ref=f1e96]
+        - paragraph [ref=f1e97]: Memilih package yang tepat bisa memangkas waktu pengembangan secara signifikan. Tapi dengan ribuan pilihan di pub.dev, tidak mudah menentukan mana yang benar-benar layak dipakai. Berikut daftar package yang sudah terbukti digunakan di production dan relevan di 2026.
+        - generic [ref=f1e98]: Read Article
+      - link [ref=f1e101] [cursor=pointer]:
+        - /url: /blog/flutter-versi-341-resmi-rilis-ini-yang-berubah-dan-perlu-kamu-tahu
+        - generic [ref=f1e102]: April 19, 2026
+        - heading "Flutter Versi 3.41 Resmi Rilis, Ini Yang Berubah dan Perlu Kamu Tahu" [level=2] [ref=f1e105]
+        - paragraph [ref=f1e106]: Sepanjang 2025 hingga awal 2026, Flutter merilis beberapa update signifikan. Mulai dari Hot Reload di web yang kini stabil, dukungan AI yang makin dalam, hingga perubahan lifecycle di iOS. Berikut rangkuman apa saja yang berubah dan apa artinya bagi developer.
+        - generic [ref=f1e107]: Read Article
+  - contentinfo [ref=f1e111]:
+    - generic [ref=f1e112]:
+      - generic [ref=f1e113]:
+        - paragraph [ref=f1e114]: © 2026 Dimas Febriyanto.
+        - navigation "Footer navigation" [ref=f1e115]:
+          - link "Blog" [ref=f1e116] [cursor=pointer]:
+            - /url: /blog
+          - link "Projects" [ref=f1e117] [cursor=pointer]:
+            - /url: /#projects
+          - link "Contact" [ref=f1e118] [cursor=pointer]:
+            - /url: /#contact
+      - navigation "Social media links" [ref=f1e119]:
+        - link "Dimas Febriyanto on GitHub" [ref=f1e120] [cursor=pointer]:
+          - /url: https://github.com/dimassfeb-09/
+          - text: GitHub
+        - link "Dimas Febriyanto on LinkedIn" [ref=f1e123] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/dimassfeb/
+          - text: LinkedIn
+        - link "Dimas Febriyanto on Instagram" [ref=f1e126] [cursor=pointer]:
+          - /url: https://instagram.com/dimassfeb.id
+          - text: Instagram

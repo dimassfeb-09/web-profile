@@ -1,6 +1,6 @@
-import { BlogService } from '../../services/blog.service';
-import { ProjectService } from '../../services/project.service';
-import { AchievementService } from '../../services/achievement.service';
+import { BlogService } from '$lib/server/services/blog.service';
+import { projectService } from '$lib/server/services/project.service';
+import { achievementService } from '$lib/server/services/achievement.service';
 
 const BASE_URL = 'https://www.dimassfeb.com';
 
@@ -49,8 +49,8 @@ export async function GET() {
 	}
 
 	try {
-		const projectsRes = await ProjectService.getAllProjects(true);
-		(projectsRes.data || []).forEach((project) => {
+		const projects = await projectService.getAllProjects(true);
+		projects.forEach((project) => {
 			if (!project.slug) return;
 			const updatedAt = project.created_at ? new Date(project.created_at) : new Date();
 			if (updatedAt > latestPostDate) latestPostDate = updatedAt;
@@ -68,8 +68,8 @@ export async function GET() {
 	}
 
 	try {
-		const achievementsRes = await AchievementService.getAllAchievements(true);
-		(achievementsRes.data || []).forEach((achievement) => {
+		const achievements = await achievementService.getAllAchievements(true);
+		achievements.forEach((achievement) => {
 			if (!achievement.slug) return;
 			const updatedAt = achievement.created_at ? new Date(achievement.created_at) : new Date();
 

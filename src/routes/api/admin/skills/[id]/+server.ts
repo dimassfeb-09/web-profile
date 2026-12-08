@@ -1,17 +1,22 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { SkillService } from '../../../../../services/skill.service';
+import { AppError, toHttpStatus } from '$lib/server/errors';
+import { skillService } from '$lib/server/services/skill.service';
 import { SkillSchema } from '$lib/schemas/admin.schemas';
 
 export async function PUT({ params, request }) {
 	try {
 		const body = await request.json();
-		const data = SkillSchema.partial().parse(body);
-		const result = await SkillService.updateSkill(parseInt(params.id), data);
-		return json(result, { status: result.status });
+		const parsed = SkillSchema.partial().parse(body);
+		const data = await skillService.updateSkill(parseInt(params.id), parsed);
+		return json({ status: 200, message: 'Skill category updated successfully', data }, { status: 200 });
 	} catch (error) {
 		if (error instanceof z.ZodError) {
 			return json({ status: 400, message: error.issues[0].message }, { status: 400 });
+		}
+		if (error instanceof AppError) {
+			const status = toHttpStatus(error);
+			return json({ status, message: error.message }, { status });
 		}
 		console.error('[Admin Skill PUT] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
@@ -20,9 +25,13 @@ export async function PUT({ params, request }) {
 
 export async function DELETE({ params }) {
 	try {
-		const result = await SkillService.deleteSkill(parseInt(params.id));
-		return json(result, { status: result.status });
+		await skillService.deleteSkill(parseInt(params.id));
+		return json({ status: 200, message: 'Skill category deleted successfully' }, { status: 200 });
 	} catch (error) {
+		if (error instanceof AppError) {
+			const status = toHttpStatus(error);
+			return json({ status, message: error.message }, { status });
+		}
 		console.error('[Admin Skill DELETE] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}

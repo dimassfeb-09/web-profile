@@ -1,15 +1,15 @@
-import { EducationService } from '../../../services/education.service';
-import { ProjectService } from '../../../services/project.service';
-import { CertificateService } from '../../../services/certificate.service';
-import { AchievementService } from '../../../services/achievement.service';
+import { educationService } from '$lib/server/services/education.service';
+import { projectService } from '$lib/server/services/project.service';
+import { certificateService } from '$lib/server/services/certificate.service';
+import { achievementService } from '$lib/server/services/achievement.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	const [educationsRes, projectsRes, certificatesRes, achievementsRes] = await Promise.all([
-		EducationService.getAllEducations(true),
-		ProjectService.getAllProjects(true),
-		CertificateService.getAllCertificates(true),
-		AchievementService.getAllAchievements(true)
+	const [educations, projects, certificatesRes, achievementsRes] = await Promise.all([
+		educationService.getAllEducations(true),
+		projectService.getAllProjects(true),
+		certificateService.getAllCertificates(true),
+		achievementService.getAllAchievements(true)
 	]);
 
 	const formatDate = (date: string | Date | null | undefined) => {
@@ -17,7 +17,7 @@ export const load: PageServerLoad = async () => {
 		return date instanceof Date ? date.toISOString() : date;
 	};
 
-	const mappedData = educationsRes.data.map((edu) => ({
+	const mappedData = educations.map((edu) => ({
 		id: edu.id || '',
 		slug: edu.slug || '',
 		institution: edu.institution,
@@ -39,8 +39,8 @@ export const load: PageServerLoad = async () => {
 
 	return {
 		educations: mappedData,
-		projects: projectsRes.data.map((p) => ({ id: String(p.id), title: p.title })),
-		certificates: certificatesRes.data.map((c) => ({ id: String(c.id), title: c.title })),
-		achievements: achievementsRes.data.map((a) => ({ id: String(a.id), title: a.title }))
+		projects: projects.map((p) => ({ id: String(p.id), title: p.title })),
+		certificates: certificatesRes.map((c) => ({ id: String(c.id), title: c.title })),
+		achievements: achievementsRes.map((a) => ({ id: String(a.id), title: a.title }))
 	};
 };

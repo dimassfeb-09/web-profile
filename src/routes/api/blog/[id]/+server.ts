@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { requireAuth, getSession } from '$lib/auth';
-import { BlogService } from '../../../../services/blog.service';
+import { BlogService } from '$lib/server/services/blog.service';
 
 export async function GET({ params, cookies }) {
 	try {

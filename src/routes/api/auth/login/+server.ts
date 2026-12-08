@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import bcrypt from 'bcryptjs';
-import { AdminRepository } from '../../../../repositories/admin.repository';
+import { AdminRepository } from '$lib/server/repositories/admin.repository';
 import { login } from '$lib/auth';
 import { checkRateLimit } from '$lib/rateLimit';
 

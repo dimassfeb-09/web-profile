@@ -1,4 +1,4 @@
-import { DashboardService } from '../../../services/dashboard.service';
+import { DashboardService } from '$lib/server/services/dashboard.service';
 
 export async function load() {
 	return {

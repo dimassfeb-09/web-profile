@@ -1,4 +1,4 @@
-import { BlogService } from '../../../services/blog.service';
+import { BlogService } from '$lib/server/services/blog.service';
 import { requireAuth, getSession } from '$lib/auth';
 import { json } from '@sveltejs/kit';
 

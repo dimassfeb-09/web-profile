@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { MediaService } from '../../../../services/media.service';
+import { MediaService } from '$lib/server/services/media.service';
 import { requireAuth } from '$lib/auth';
 
 export async function POST({ request, url, cookies }) {

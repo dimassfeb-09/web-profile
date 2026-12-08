@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
-import { ImageService } from '../../../../services/image.service';
+import { ImageService } from '$lib/server/services/image.service';
 
 async function handleCleanup(request: Request) {
 	try {

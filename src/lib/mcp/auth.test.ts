@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { McpKeyRepository } from '../../repositories/mcp_key.repository';
+import { McpKeyRepository } from '$lib/server/repositories/mcp_key.repository';
 import { authenticateMcp } from './auth';
 import { EXPECTED_PREFIX, PREFIX_LEN, sha256 } from './keys';
 
-vi.mock('../../repositories/mcp_key.repository', () => ({
+vi.mock('$lib/server/repositories/mcp_key.repository', () => ({
 	McpKeyRepository: {
 		findActiveByPrefix: vi.fn(),
 		touch: vi.fn().mockResolvedValue(undefined)

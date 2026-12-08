@@ -1,11 +1,11 @@
-import { AchievementService } from '../../../services/achievement.service';
+import { achievementService } from '$lib/server/services/achievement.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
 	const sort = url.searchParams.get('sort') === 'oldest' ? 'oldest' : 'newest';
-	const response = await AchievementService.getAllAchievements(true, sort);
+	const achievements = await achievementService.getAllAchievements(true, sort);
 
-	const mappedData = response.data.map((a) => ({
+	const mappedData = achievements.map((a) => ({
 		id: a.id || '',
 		slug: a.slug || '',
 		title: a.title,

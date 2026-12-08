@@ -1,6 +1,6 @@
-import { BlogRepository } from '../repositories/blog.repository';
-import type { BlogData } from '../repositories/blog.repository';
-import { ImageService } from './image.service';
+import { BlogRepository } from '$lib/server/repositories/blog.repository';
+import type { BlogData } from '$lib/server/repositories/blog.repository';
+import { ImageService } from '$lib/server/services/image.service';
 import type { JSONContent } from '@tiptap/core';
 import { cached, revalidateTag } from '$lib/cache';
 

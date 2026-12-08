@@ -1,12 +1,12 @@
 import { json } from '@sveltejs/kit';
-import { McpKeyService } from '../../../../services/mcp_key.service';
+import { mcpKeyService } from '$lib/server/services/mcp_key.service';
 import { PREFIX_LEN, EXPECTED_PREFIX } from '$lib/mcp/keys';
 
 // Auth is free here: hooks.server.ts already guards every /api/admin path with the admin cookie.
 
 export async function GET() {
 	try {
-		return json({ status: 200, message: 'Keys retrieved successfully', data: await McpKeyService.listKeys() });
+		return json({ status: 200, message: 'Keys retrieved successfully', data: await mcpKeyService.listKeys() });
 	} catch (error) {
 		console.error('[Admin MCP Key GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
@@ -16,8 +16,8 @@ export async function GET() {
 export async function POST({ request }) {
 	try {
 		const body = await request.json();
-		const { name, scope } = McpKeyService.validate(body.name, body.scope);
-		const key = await McpKeyService.mintKey(name, scope);
+		const { name, scope } = mcpKeyService.validate(body.name, body.scope);
+		const key = await mcpKeyService.mintKey(name, scope);
 
 		// The raw key is in this response and nowhere else. Deliberately not logged.
 		return json(
@@ -40,7 +40,7 @@ export async function DELETE({ request }) {
 			return json({ status: 400, message: 'A valid key prefix is required' }, { status: 400 });
 		}
 
-		const revoked = await McpKeyService.revokeKey(prefix);
+		const revoked = await mcpKeyService.revokeKey(prefix);
 		if (!revoked) {
 			return json({ status: 404, message: 'No active key with that prefix' }, { status: 404 });
 		}

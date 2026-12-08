@@ -1,10 +1,10 @@
-import { SectionOrderService } from '../../../services/section_order.service';
+import { sectionOrderService } from '$lib/server/services/section_order.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	const result = await SectionOrderService.getAllSections(true);
+	const sections = await sectionOrderService.getAllSections(true);
 
 	return {
-		sections: result.data ?? []
+		sections
 	};
 };

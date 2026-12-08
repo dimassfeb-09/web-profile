@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { BlogService } from '../../../../services/blog.service';
+import { BlogService } from '$lib/server/services/blog.service';
 import { renderBlogContent } from '$lib/tiptap';
 import type { JSONContent } from '@tiptap/core';
 import type { PageServerLoad } from './$types';

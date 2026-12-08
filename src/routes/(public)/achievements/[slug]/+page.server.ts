@@ -1,15 +1,17 @@
 import { error, redirect } from '@sveltejs/kit';
-import { AchievementService } from '../../../../services/achievement.service';
+import { NotFoundError } from '$lib/server/errors';
+import { achievementService } from '$lib/server/services/achievement.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {
-	const result = await AchievementService.getAchievementBySlug(params.slug);
-
-	if (result.status === 301 && typeof result.data === 'string') {
-		redirect(301, `/achievements/${result.data}`);
+	try {
+		const resolution = await achievementService.resolveAchievementBySlug(params.slug);
+		if (resolution.kind === 'redirect') {
+			redirect(301, `/achievements/${resolution.slug}`);
+		}
+		return { achievement: resolution.achievement };
+	} catch (err) {
+		if (err instanceof NotFoundError) error(404, 'Achievement not found');
+		throw err;
 	}
-
-	if (!result.data || typeof result.data === 'string') error(404, 'Achievement not found');
-
-	return { achievement: result.data };
 };

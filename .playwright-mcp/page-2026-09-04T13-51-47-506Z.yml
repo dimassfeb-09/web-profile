@@ -1,0 +1,116 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - link "Dimas Febriyanto" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e6]:
+        - link "About" [ref=e7] [cursor=pointer]:
+          - /url: "#about"
+        - link "Skills" [ref=e8] [cursor=pointer]:
+          - /url: "#skills"
+        - link "Projects" [ref=e9] [cursor=pointer]:
+          - /url: "#projects"
+        - link "Experience" [ref=e10] [cursor=pointer]:
+          - /url: "#experience"
+        - link "Achievements" [ref=e11] [cursor=pointer]:
+          - /url: "#achievements"
+        - link "Certificates" [ref=e12] [cursor=pointer]:
+          - /url: "#certificates"
+        - link "Education" [ref=e13] [cursor=pointer]:
+          - /url: "#education"
+        - link "Blog" [ref=e14] [cursor=pointer]:
+          - /url: /blog
+        - link "Contact" [ref=e15] [cursor=pointer]:
+          - /url: "#contact"
+      - link "Resume" [ref=e16] [cursor=pointer]:
+        - /url: https://drive.google.com/file/d/10U2hqF-XSLqXqaKy9aG3frQ3h9LlneMu/view?usp=sharing
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]: Fullstack & Mobile Developer
+        - heading "Hi, I'm Dimas Febriyanto" [level=1] [ref=e23]
+        - paragraph [ref=e24]: Building scalable APIs with Golang and cross-platform mobile apps with Flutter.
+        - generic [ref=e25]:
+          - link "View My Work" [ref=e26] [cursor=pointer]:
+            - /url: "#projects"
+          - link "Resume" [ref=e27] [cursor=pointer]:
+            - /url: https://drive.google.com/file/d/10U2hqF-XSLqXqaKy9aG3frQ3h9LlneMu/view?usp=sharing
+      - generic [ref=e29]:
+        - generic:
+          - generic: Delivered
+          - heading "5+" [level=4]
+          - paragraph: Production-ready digital projects completed.
+        - generic:
+          - generic: Available
+          - paragraph: Full-time, Freelance
+          - paragraph: Ready for opportunities.
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - generic [ref=e32]: DF
+            - generic [ref=e33]:
+              - heading "Dimas Febriyanto" [level=4] [ref=e34]
+              - text: Software Engineer
+          - generic [ref=e35]:
+            - generic [ref=e36]: Flutter Mobile Apps
+            - generic [ref=e39]: Backend Golang & PostgreSQL
+            - generic [ref=e42]: ReactJS & NextJS
+          - generic [ref=e45]:
+            - generic [ref=e46]: Flutter
+            - generic [ref=e47]: Go
+            - generic [ref=e48]: NextJS
+            - generic [ref=e49]: PostgreSQL
+    - generic [ref=e52]:
+      - heading "About." [level=2] [ref=e53]
+      - paragraph [ref=e55]: I'm a FullStack & Mobile Developer based in Bekasi, Indonesia, specializing in Golang for backend systems and Flutter for cross-platform mobile apps. I've shipped apps to Google Play, built REST APIs used in production, and mentored students in mobile development. I care about writing clean code that's easy to maintain, not just code that works.
+    - generic [ref=e57]:
+      - generic [ref=e58]:
+        - heading "Tech Stack" [level=2] [ref=e59]
+        - paragraph [ref=e60]: A curated set of tools, frameworks, and technologies I use to build high-performance digital experiences.
+      - generic [ref=e61]:
+        - generic [ref=e62]:
+          - heading "Programming & Development" [level=3] [ref=e63]
+          - paragraph [ref=e64]: Golang · Flutter · Dart · REST API · Microservices
+        - generic [ref=e65]:
+          - heading "Database & Tools" [level=3] [ref=e66]
+          - paragraph [ref=e67]: PostgreSQL · MySQL · Redis · Git · Docker
+        - generic [ref=e68]:
+          - heading "Soft Skills" [level=3] [ref=e69]
+          - paragraph [ref=e70]: Problem Solving · Team Collaboration · Adaptability · Communication
+    - generic [ref=e471]:
+      - heading "Open to full-time roles, freelance projects, or remote opportunities. Let's talk." [level=2] [ref=e472]
+      - paragraph [ref=e473]: I am always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+      - generic [ref=e474]:
+        - link "Send an Email" [ref=e475] [cursor=pointer]:
+          - /url: mailto:dimassfeb@gmail.com
+        - link "Dimas Febriyanto on LinkedIn" [ref=e476] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/dimassfeb/
+          - text: LinkedIn Profile
+      - generic [ref=e481]: dimassfeb@gmail.com
+      - generic [ref=e486]:
+        - link "Dimas Febriyanto on LinkedIn" [ref=e487] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/dimassfeb/
+        - link "Dimas Febriyanto on GitHub" [ref=e490] [cursor=pointer]:
+          - /url: http://github.com/dimassfeb-09/
+        - link "Dimas Febriyanto on Instagram" [ref=e493] [cursor=pointer]:
+          - /url: https://instagram.com/dimassfeb.id
+  - contentinfo [ref=e497]:
+    - generic [ref=e498]:
+      - generic [ref=e499]:
+        - paragraph [ref=e500]: © 2026 Dimas Febriyanto.
+        - navigation "Footer navigation" [ref=e501]:
+          - link "Blog" [ref=e502] [cursor=pointer]:
+            - /url: /blog
+          - link "Projects" [ref=e503] [cursor=pointer]:
+            - /url: /#projects
+          - link "Contact" [ref=e504] [cursor=pointer]:
+            - /url: /#contact
+      - navigation "Social media links" [ref=e505]:
+        - link "Dimas Febriyanto on GitHub" [ref=e506] [cursor=pointer]:
+          - /url: http://github.com/dimassfeb-09/
+          - text: GitHub
+        - link "Dimas Febriyanto on LinkedIn" [ref=e509] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/dimassfeb/
+          - text: LinkedIn
+        - link "Dimas Febriyanto on Instagram" [ref=e512] [cursor=pointer]:
+          - /url: https://instagram.com/dimassfeb.id
+          - text: Instagram

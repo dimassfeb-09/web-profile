@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Calendar } from 'lucide-svelte';
-	import type { BlogData } from '../../../repositories/blog.repository';
+	import type { BlogData } from '$lib/server/repositories/blog.repository';
 
 	let { related }: { related: BlogData[] } = $props();
 </script>

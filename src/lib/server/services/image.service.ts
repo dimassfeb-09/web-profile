@@ -1,5 +1,5 @@
-import { BlogImageRepository } from '../repositories/blog_image.repository';
-import { StorageService } from './storage.service';
+import { BlogImageRepository } from '$lib/server/repositories/blog_image.repository';
+import { StorageService } from '$lib/server/services/storage.service';
 
 export class ImageService {
   /**

@@ -1,0 +1,142 @@
+- generic [ref=f2e2]:
+  - navigation [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - link "Dimas Febriyanto" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f2e6]:
+        - link "About" [ref=f2e7] [cursor=pointer]:
+          - /url: /#about
+        - link "Skills" [ref=f2e8] [cursor=pointer]:
+          - /url: /#skills
+        - link "Projects" [ref=f2e9] [cursor=pointer]:
+          - /url: /#projects
+        - link "Experience" [ref=f2e10] [cursor=pointer]:
+          - /url: /#experience
+        - link "Achievements" [ref=f2e11] [cursor=pointer]:
+          - /url: /#achievements
+        - link "Certificates" [ref=f2e12] [cursor=pointer]:
+          - /url: /#certificates
+        - link "Education" [ref=f2e13] [cursor=pointer]:
+          - /url: /#education
+        - link "Blog" [ref=f2e14] [cursor=pointer]:
+          - /url: /blog
+        - link "Contact" [ref=f2e15] [cursor=pointer]:
+          - /url: /#contact
+      - link "Resume" [ref=f2e16] [cursor=pointer]:
+        - /url: https://drive.google.com/file/d/10U2hqF-XSLqXqaKy9aG3frQ3h9LlneMu/view?usp=sharing
+  - article [ref=f2e18]:
+    - generic [ref=f2e19]:
+      - link [ref=f2e21] [cursor=pointer]:
+        - /url: /blog
+      - navigation "Breadcrumb" [ref=f2e25]:
+        - link "Home" [ref=f2e27] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f2e28]:
+          - generic [aria-hidden] [ref=f2e29]: /
+          - link "Blog" [ref=f2e30] [cursor=pointer]:
+            - /url: /blog
+        - generic [ref=f2e31]:
+          - generic [aria-hidden] [ref=f2e32]: /
+          - generic [ref=f2e33]: "Flutter vs React Native 2026: Mana yang Harus Kamu Pilih?"
+      - generic [ref=f2e34]:
+        - generic [ref=f2e35]:
+          - link "By Dimas Febriyanto" [ref=f2e36] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f2e37]: April 19, 2026
+          - generic [ref=f2e40]:
+            - generic [ref=f2e41]: "Updated:"
+            - time [ref=f2e42]: Apr 20, 2026
+          - generic [ref=f2e43]: 10 min read
+        - 'heading "Flutter vs React Native 2026: Mana yang Harus Kamu Pilih?" [level=1] [ref=f2e47]'
+        - paragraph [ref=f2e48]: Bingung memilih antara Flutter dan React Native untuk proyek mobile app-mu di 2026? Artikel ini membedah keduanya secara jujur, dari performa, ekosistem, peluang kerja, hingga rekomendasi konkret berdasarkan kasusmu.
+      - generic [ref=f2e49]:
+        - paragraph [ref=f2e50]:
+          - strong [ref=f2e51]: Pendahuluan
+        - paragraph [ref=f2e52]: "Di dunia mobile development, dua nama ini selalu muncul dalam setiap diskusi: Flutter dan React Native. Keduanya memungkinkan kamu membangun aplikasi iOS dan Android dari satu codebase, yang tentu saja menghemat waktu dan tenaga secara signifikan. Tapi di 2026, lanskap sudah berubah cukup jauh. Masing-masing framework sudah berkembang, komunitas semakin besar, dan persaingan semakin ketat. Jadi wajar kalau kamu masih bingung harus mulai dari mana."
+        - paragraph [ref=f2e53]: Artikel ini tidak akan bilang salah satu lebih baik secara mutlak, karena kenyataannya konteks sangat menentukan pilihan. Yang akan kita lakukan adalah membedah keduanya secara jujur supaya kamu bisa mengambil keputusan yang tepat sesuai situasimu.
+        - paragraph [ref=f2e54]:
+          - strong [ref=f2e55]: Sekitas Tentang Keduanya
+        - paragraph [ref=f2e56]: "Flutter adalah framework besutan Google yang menggunakan bahasa Dart. Hal yang membedakan Flutter dari framework lain adalah cara ia merender tampilan: Flutter tidak menggunakan komponen native UI bawaan platform, melainkan menggambar sendiri setiap piksel menggunakan rendering engine miliknya sendiri yang disebut Impeller. Hasilnya adalah tampilan yang konsisten di semua platform tanpa perlu khawatir perbedaan antar sistem operasi."
+        - paragraph [ref=f2e57]: React Native, di sisi lain, adalah framework dari Meta yang berbasis JavaScript dan TypeScript. Sejak peluncuran arsitektur barunya yang menggantikan JavaScript Bridge lama dengan JSI (JavaScript Interface), performa React Native meningkat drastis. Ini membuat banyak developer yang sempat meragukan React Native kini kembali meliriknya sebagai pilihan serius.
+        - paragraph [ref=f2e58]:
+          - strong [ref=f2e59]: Performa
+        - paragraph [ref=f2e60]: Flutter unggul cukup jelas di aspek ini. Karena tidak bergantung pada bridge ke komponen native, proses rendering berjalan lebih mulus dan konsisten, terutama untuk animasi kompleks dan tampilan yang berat secara grafis. Pengalaman pengguna yang dihasilkan terasa lebih halus dan responsif.
+        - paragraph [ref=f2e61]: React Native dengan arsitektur barunya memang sudah jauh lebih baik dibanding versi lama, tapi untuk use case yang sangat intensif secara visual, masih ada gap performa dibanding Flutter. Untuk aplikasi dengan UI standar, perbedaan ini mungkin tidak terlalu terasa, tapi tetap perlu dipertimbangkan jika proyekmu mengandalkan animasi atau grafis berat.
+        - paragraph [ref=f2e62]:
+          - strong [ref=f2e63]: Ekosistem dan Library
+        - paragraph [ref=f2e64]: Di sini React Native yang lebih unggul. Karena berbasis JavaScript, kamu bisa memanfaatkan jutaan package yang tersedia di ekosistem NPM. Komunitas JavaScript yang sangat besar berarti lebih banyak solusi siap pakai, dokumentasi pihak ketiga yang lebih lengkap, dan forum diskusi yang lebih ramai.
+        - paragraph [ref=f2e65]: Flutter punya pub.dev sebagai repositori package-nya yang terus berkembang pesat. Namun untuk beberapa kebutuhan spesifik, library Flutter masih belum sematang ekuivalennya di JavaScript. Ini bisa jadi kendala jika proyekmu butuh integrasi dengan layanan atau SDK tertentu.
+        - paragraph [ref=f2e66]:
+          - strong [ref=f2e67]: Kurva Belajar
+        - paragraph [ref=f2e68]: Jawabannya sangat tergantung dari latar belakangmu. Jika kamu sudah familiar dengan JavaScript atau React, React Native adalah jalur tercepat masuk ke mobile development tanpa harus belajar bahasa baru. Kamu bisa langsung fokus pada logika mobile dan perbedaan paradigmanya.
+        - paragraph [ref=f2e69]: Sebaliknya, Flutter mengharuskan kamu belajar Dart dari nol. Kabar baiknya, Dart adalah bahasa yang sangat ramah pemula, terutama jika kamu sudah pernah menyentuh Java, Kotlin, atau bahasa berbasis C. Banyak developer melaporkan bisa nyaman dengan Dart hanya dalam beberapa minggu. Jadi jika kamu benar-benar memulai dari nol tanpa bias bahasa tertentu, Flutter bukan pilihan yang menakutkan sama sekali.
+        - paragraph [ref=f2e70]:
+          - strong [ref=f2e71]: UI dan Desain
+        - paragraph [ref=f2e72]: Flutter memberikan kebebasan desain yang sangat tinggi. Sistem widget-nya memungkinkan kamu membangun tampilan kustom yang benar-benar sesuai dengan desain tanpa khawatir inkonsistensi antar platform. Ini sangat berguna untuk produk yang punya identitas visual kuat.
+        - paragraph [ref=f2e73]: React Native menggunakan komponen native dari masing-masing platform, sehingga tampilan terasa lebih "asli" secara default di iOS maupun Android. Namun konsekuensinya, ada kalanya tampilan antara dua platform sedikit berbeda dan membutuhkan penyesuaian tambahan. Jika fidelitas desain adalah prioritas utama, Flutter lebih bisa diandalkan.
+        - paragraph [ref=f2e74]:
+          - strong [ref=f2e75]: Peluang Kerja di Indonesia
+        - paragraph [ref=f2e76]: Berdasarkan tren job listing di Jobstreet, Glints, dan LinkedIn Indonesia sepanjang 2025 hingga awal 2026, Flutter mendominasi lowongan mobile developer di startup lokal. Banyak perusahaan fintech dan e-commerce Indonesia memilih Flutter karena tim kecil bisa menangani iOS dan Android sekaligus dengan satu codebase yang efisien.
+        - paragraph [ref=f2e77]: React Native tetap dicari, khususnya di perusahaan yang tim web-nya sudah berbasis React dan ingin ekspansi ke mobile tanpa menambah stack baru. Tapi secara volume, Flutter lebih banyak muncul di deskripsi pekerjaan untuk posisi mobile developer di pasar Indonesia saat ini.
+        - paragraph [ref=f2e78]:
+          - strong [ref=f2e79]: Kapan Harus Pilih Flutter
+        - paragraph [ref=f2e80]: Flutter adalah pilihan tepat jika kamu membangun aplikasi dari nol dan menginginkan tampilan yang konsisten di semua platform. Framework ini juga sangat cocok untuk tim kecil yang perlu me-maintain satu codebase untuk iOS, Android, bahkan desktop sekaligus. Proyek di sektor fintech, e-commerce, atau aplikasi yang butuh animasi dan UI kustom juga akan sangat diuntungkan dengan ekosistem Flutter. Terakhir, jika kamu belum punya background JavaScript yang kuat, Flutter adalah titik masuk yang solid tanpa banyak beban ekosistem.
+        - paragraph [ref=f2e81]:
+          - strong [ref=f2e82]: Kapan Harus Pilih React Native
+        - paragraph [ref=f2e83]: React Native lebih masuk akal jika kamu atau tim sudah sangat familiar dengan React dan JavaScript, karena transisi ke mobile akan jauh lebih mulus. Framework ini juga ideal untuk proyek yang butuh integrasi erat dengan ekosistem web yang sudah ada, atau ketika perusahaan ingin menjaga stack tetap homogen berbasis JavaScript dari frontend hingga mobile.
+        - paragraph [ref=f2e84]:
+          - strong [ref=f2e85]: Kesimpulan
+        - paragraph [ref=f2e86]: Tidak ada jawaban mutlak karena keduanya adalah pilihan yang solid di 2026. Tapi jika kamu harus memilih satu untuk dipelajari sekarang, khususnya di konteks pasar Indonesia, Flutter adalah pilihan yang lebih strategis untuk developer yang baru masuk ke mobile. Peluang kerjanya lebih banyak, performanya lebih stabil, dan ekosistemnya terus tumbuh pesat.
+        - paragraph [ref=f2e87]: Namun jika kamu sudah jago JavaScript dan ingin masuk ke mobile secepat mungkin tanpa belajar bahasa baru, React Native tetap pilihan yang sangat layak dan tidak perlu diragukan.
+        - paragraph [ref=f2e88]: "Yang paling penting untuk diingat: pilih satu, kuasai sepenuhnya, dan bangun portofolio nyata. Banyak developer gagal bukan karena salah pilih framework, tapi karena terlalu lama banding-banding tanpa pernah benar-benar mulai membangun sesuatu."
+      - generic [ref=f2e89]:
+        - img "Dimas Febriyanto - Fullstack Developer" [ref=f2e91]
+        - generic [ref=f2e92]:
+          - heading "Dimas Febriyanto" [level=3] [ref=f2e93]
+          - paragraph [ref=f2e94]: Fullstack & Mobile Developer specializing in Golang & Flutter. Aktif sebagai Junior Mobile Developer di Sagara Technology & asisten lab di Universitas Gunadarma. Passionate about building scalable algorithms & high-impact applications.
+          - link "Lihat Portofolio" [ref=f2e95] [cursor=pointer]:
+            - /url: /
+      - complementary [ref=f2e98]:
+        - heading "Related Articles" [level=2] [ref=f2e99]
+        - generic [ref=f2e100]:
+          - link [ref=f2e101] [cursor=pointer]:
+            - /url: /blog/pertama-kali-kerja-offline-join-proyek-yang-udah-jalan-nggak-ada-mapsnya
+            - paragraph [ref=f2e102]: "Pertama Kali Kerja Offline: Join Proyek yang Udah Jalan, Nggak Ada Maps-nya"
+            - paragraph [ref=f2e103]: Lost di hari pertama, stuck di macet tiap hari, tapi somehow... tetap mau balik lagi.
+            - generic [ref=f2e104]: Jun 10, 2026
+          - link [ref=f2e107] [cursor=pointer]:
+            - /url: /blog/pengalaman-pertama-coding-test-offline-degdegan-dari-pagi-sampai-sore
+            - paragraph [ref=f2e108]: "Pengalaman Pertama Coding Test Offline: Deg-degan Dari Pagi Sampai Sore"
+            - paragraph [ref=f2e109]: Jujur... Panik
+            - generic [ref=f2e110]: May 12, 2026
+          - link [ref=f2e113] [cursor=pointer]:
+            - /url: /blog/themely-cara-paling-clean-untuk-implementasi-dark-mode-di-flutter
+            - paragraph [ref=f2e114]: "Themely: Cara Paling Clean untuk Implementasi Dark Mode di Flutter"
+            - paragraph [ref=f2e115]: Implementasi dark mode di Flutter ternyata tidak sesimpel kelihatannya. Dari manage ThemeData, nyimpen preferensi user, bikin animasi transisi, sampai conditional rendering yang berserakan di mana-mana, semuanya bisa jadi berantakan kalau tidak punya sistem yang tepat. Artikel ini membahas bagaimana package Themely bisa menyelesaikan semua itu dengan setup minimal, API yang intuitif, dan tanpa perlu refactor struktur yang sudah ada.
+            - generic [ref=f2e116]: Apr 25, 2026
+      - generic [ref=f2e120]:
+        - heading "Liked this article?" [level=3] [ref=f2e121]
+        - paragraph [ref=f2e122]: Feel free to share it with your network or reach out if you have any questions!
+        - link "Get in Touch" [ref=f2e124] [cursor=pointer]:
+          - /url: /#contact
+  - contentinfo [ref=f2e125]:
+    - generic [ref=f2e126]:
+      - generic [ref=f2e127]:
+        - paragraph [ref=f2e128]: © 2026 Dimas Febriyanto.
+        - navigation "Footer navigation" [ref=f2e129]:
+          - link "Blog" [ref=f2e130] [cursor=pointer]:
+            - /url: /blog
+          - link "Projects" [ref=f2e131] [cursor=pointer]:
+            - /url: /#projects
+          - link "Contact" [ref=f2e132] [cursor=pointer]:
+            - /url: /#contact
+      - navigation "Social media links" [ref=f2e133]:
+        - link "Dimas Febriyanto on GitHub" [ref=f2e134] [cursor=pointer]:
+          - /url: https://github.com/dimassfeb-09/
+          - text: GitHub
+        - link "Dimas Febriyanto on LinkedIn" [ref=f2e137] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/dimassfeb/
+          - text: LinkedIn
+        - link "Dimas Febriyanto on Instagram" [ref=f2e140] [cursor=pointer]:
+          - /url: https://instagram.com/dimassfeb.id
+          - text: Instagram

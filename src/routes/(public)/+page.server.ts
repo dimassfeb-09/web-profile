@@ -1,14 +1,15 @@
-import { HomeService } from '../../services/home.service';
-import { SectionOrderService } from '../../services/section_order.service';
-import { AboutService } from '../../services/about.service';
-import { ContactService } from '../../services/contact.service';
-import { SkillService } from '../../services/skill.service';
-import { ExperienceService } from '../../services/experience.service';
-import { ProjectService } from '../../services/project.service';
-import { EducationService } from '../../services/education.service';
-import { AchievementService } from '../../services/achievement.service';
-import { CertificateService } from '../../services/certificate.service';
-import { BlogService } from '../../services/blog.service';
+import { homeService } from '$lib/server/services/home.service';
+import { sectionOrderService } from '$lib/server/services/section_order.service';
+import { NotFoundError } from '$lib/server/errors';
+import { aboutService } from '$lib/server/services/about.service';
+import { contactService } from '$lib/server/services/contact.service';
+import { skillService } from '$lib/server/services/skill.service';
+import { experienceService } from '$lib/server/services/experience.service';
+import { projectService } from '$lib/server/services/project.service';
+import { educationService } from '$lib/server/services/education.service';
+import { achievementService } from '$lib/server/services/achievement.service';
+import { certificateService } from '$lib/server/services/certificate.service';
+import { BlogService } from '$lib/server/services/blog.service';
 
 export const config = {
 	isr: {
@@ -25,18 +26,27 @@ const sort = 'newest' as const;
 
 export async function load() {
 	const [homeData, sectionOrderResult, aboutData, contactResult, skillsResult] = await Promise.all([
-		HomeService.getHomeData(),
-		SectionOrderService.getAllSections(),
-		AboutService.getAboutData(),
-		ContactService.getContactData(),
-		SkillService.getAllSkills(),
+		homeService.getHomeData().catch((err) => {
+			if (err instanceof NotFoundError) return null;
+			throw err;
+		}),
+		sectionOrderService.getAllSections(),
+		aboutService.getAboutData().catch((err) => {
+			if (err instanceof NotFoundError) return null;
+			throw err;
+		}),
+		contactService.getContactData().catch((err) => {
+			if (err instanceof NotFoundError) return null;
+			throw err;
+		}),
+		skillService.getAllSkills(),
 	]);
 
-	if (!homeData.data) {
+	if (!homeData) {
 		throw new Error('Home data not found');
 	}
 
-	const visibleSections = (sectionOrderResult.data || [])
+	const visibleSections = (sectionOrderResult || [])
 		.filter((s) => s.is_visible)
 		.sort((a, b) => a.order_index - b.order_index);
 
@@ -44,12 +54,12 @@ export async function load() {
 	// renders the same "failed to load" fallback the client loader used to show.
 	const [experience, projects, education, achievements, certificates, blog] =
 		await Promise.allSettled([
-			ExperienceService.getAllExperiences().then((r) => r.data || []),
-			ProjectService.getAllProjects(false, sort).then((r) =>
-				(r.data || []).map((p) => ({ ...p, tech_stack: p.tech_stack || [], categories: p.categories || [] }))
+			experienceService.getAllExperiences(),
+			projectService.getAllProjects(false, sort).then((items) =>
+				items.map((p) => ({ ...p, tech_stack: p.tech_stack || [], categories: p.categories || [] }))
 			),
-			EducationService.getAllEducations(false, sort).then((r) =>
-				(r.data || []).map((edu) => ({
+			educationService.getAllEducations(false, sort).then((items) =>
+				items.map((edu) => ({
 					...edu,
 					id: edu.id || '',
 					degree: edu.degree || null,
@@ -62,15 +72,15 @@ export async function load() {
 					certificates: edu.certificates || []
 				}))
 			),
-			AchievementService.getAllAchievements(false, sort).then((r) =>
-				(r.data || []).map((ach) => ({
+			achievementService.getAllAchievements(false, sort).then((items) =>
+				items.map((ach) => ({
 					...ach,
 					id: ach.id || '',
 					slug: ach.slug || '',
 					image_hash: ach.image_hash || null
 				}))
 			),
-			CertificateService.getAllCertificates(false, sort).then((r) => r.data || []),
+			certificateService.getAllCertificates(false, sort),
 			BlogService.getAllBlogs({ onlyPublished: true }).then((r) => r.blogs || [])
 		]);
 
@@ -99,11 +109,11 @@ export async function load() {
 	}
 
 	return {
-		homeData: homeData.data,
+		homeData,
 		visibleSections,
-		aboutData: aboutData.data,
-		contactData: contactResult.data,
-		skillsData: skillsResult.data || [],
+		aboutData,
+		contactData: contactResult,
+		skillsData: skillsResult || [],
 		sections,
 		failedSections
 	};

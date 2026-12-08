@@ -1,4 +1,4 @@
-import { BlogService } from '../../../services/blog.service';
+import { BlogService } from '$lib/server/services/blog.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ request }) => {

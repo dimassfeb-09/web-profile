@@ -1,11 +1,16 @@
 import { json } from '@sveltejs/kit';
-import { ContactService } from '../../../../services/contact.service';
+import { AppError, toHttpStatus } from '$lib/server/errors';
+import { contactService } from '$lib/server/services/contact.service';
 
 export async function GET() {
 	try {
-		const result = await ContactService.getContactData(true);
-		return json(result, { status: result.status });
+		const data = await contactService.getContactData(true);
+		return json({ status: 200, message: 'Contact data retrieved successfully', data }, { status: 200 });
 	} catch (error) {
+		if (error instanceof AppError) {
+			const status = toHttpStatus(error);
+			return json({ status, message: error.message, data: null }, { status });
+		}
 		console.error('[Admin Contact GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
@@ -13,10 +18,14 @@ export async function GET() {
 
 export async function PUT({ request }) {
 	try {
-		const data = await request.json();
-		const result = await ContactService.updateContactData(data);
-		return json(result, { status: result.status });
+		const body = await request.json();
+		const data = await contactService.updateContactData(body);
+		return json({ status: 200, message: 'Contact data updated successfully', data }, { status: 200 });
 	} catch (error) {
+		if (error instanceof AppError) {
+			const status = toHttpStatus(error);
+			return json({ status, message: error.message }, { status });
+		}
 		console.error('[Admin Contact PUT] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}

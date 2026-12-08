@@ -1,18 +1,18 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { McpKeyRepository } from '../../repositories/mcp_key.repository';
-import { ProjectService } from '../../services/project.service';
+import { McpKeyRepository } from '$lib/server/repositories/mcp_key.repository';
+import { projectService } from '$lib/server/services/project.service';
 import { POST, GET, DELETE } from './+server';
 import { sha256, EXPECTED_PREFIX } from '$lib/mcp/keys';
 
-vi.mock('../../repositories/mcp_key.repository', () => ({
+vi.mock('$lib/server/repositories/mcp_key.repository', () => ({
 	McpKeyRepository: {
 		findActiveByPrefix: vi.fn(),
 		touch: vi.fn().mockResolvedValue(undefined)
 	}
 }));
 
-vi.mock('../../services/project.service', () => ({
-	ProjectService: {
+vi.mock('$lib/server/services/project.service', () => ({
+	projectService: {
 		getAllProjects: vi.fn(),
 		getProjectById: vi.fn(),
 		getProjectBySlug: vi.fn(),
@@ -25,7 +25,7 @@ vi.mock('../../services/project.service', () => ({
 const repo = McpKeyRepository as unknown as {
 	findActiveByPrefix: ReturnType<typeof vi.fn>;
 };
-const service = ProjectService as unknown as {
+const service = projectService as unknown as {
 	getAllProjects: ReturnType<typeof vi.fn>;
 	createProject: ReturnType<typeof vi.fn>;
 };

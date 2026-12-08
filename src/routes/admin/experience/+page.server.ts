@@ -1,10 +1,10 @@
-import { ExperienceService } from '../../../services/experience.service';
+import { experienceService } from '$lib/server/services/experience.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	const response = await ExperienceService.getAllExperiences(true);
+	const experiences = await experienceService.getAllExperiences(true);
 
-	const mappedData = response.data.map((exp) => ({
+	const mappedData = experiences.map((exp) => ({
 		id: exp.id || 0,
 		role: exp.role,
 		company: exp.company,

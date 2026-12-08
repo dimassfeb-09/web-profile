@@ -1,10 +1,10 @@
-import { SkillService } from '../../../services/skill.service';
+import { skillService } from '$lib/server/services/skill.service';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async () => {
-	const response = await SkillService.getAllSkills(true);
+	const skills = await skillService.getAllSkills(true);
 
-	const mappedData = response.data.map((skill) => ({
+	const mappedData = skills.map((skill) => ({
 		id: skill.id || 0,
 		icon: skill.icon,
 		title: skill.title,
