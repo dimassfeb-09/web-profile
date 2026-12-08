@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import { requireAuth } from '$lib/auth';
 import { StorageService } from '$lib/server/services/storage.service';
 import { BlogImageRepository } from '$lib/server/repositories/blog_image.repository';
-import { BlogRepository } from '../../../../repositories/blog.repository';
+import { BlogRepository } from '$lib/server/repositories/blog.repository';
 import { v4 as uuidv4 } from 'uuid';
 import sharp from 'sharp';
 
