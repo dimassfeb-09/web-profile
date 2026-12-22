@@ -86,7 +86,7 @@
 		{/each}
 
 		{#if isLoading}
-			{#each Array(3) as _, i}
+			{#each Array(3) as _}
 				<div
 					class="flex flex-col bg-surface-container-low/50 border border-outline-variant/10 rounded-[2.5rem] p-8 animate-pulse"
 				>

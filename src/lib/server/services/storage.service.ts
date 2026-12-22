@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL } from '$app/env/private';
 
 // Credentials will be read inside methods to allow for dynamic environment variable updates (useful for testing)
 
@@ -10,8 +10,8 @@ export class StorageService {
    * Path format: blogs/{blogId}/{imageId}.webp
    */
   static async uploadFile(filePath: string, fileBuffer: Buffer, contentType: string): Promise<string> {
-    const SUPABASE_URL = env.SUPABASE_URL;
-    const SUPABASE_SERVICE_ROLE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
+    
+    
 
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
       throw new Error('Supabase credentials not configured');
@@ -43,8 +43,8 @@ export class StorageService {
    * Delete single file from Supabase Storage
    */
   static async deleteFile(filePath: string): Promise<boolean> {
-    const SUPABASE_URL = env.SUPABASE_URL;
-    const SUPABASE_SERVICE_ROLE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
+    
+    
 
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
       throw new Error('Supabase credentials not configured');
@@ -69,8 +69,8 @@ export class StorageService {
    * we must list files then delete them.
    */
   static async deleteFolder(folderPath: string): Promise<void> {
-    const SUPABASE_URL = env.SUPABASE_URL;
-    const SUPABASE_SERVICE_ROLE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
+    
+    
 
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
       throw new Error('Supabase credentials not configured');

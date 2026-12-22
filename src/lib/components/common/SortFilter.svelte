@@ -8,6 +8,7 @@
 
 	async function handleSortChange(e: Event) {
 		const newSort = (e.currentTarget as HTMLSelectElement).value;
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity -- local copy, mutated then discarded
 		const params = new URLSearchParams(page.url.searchParams.toString());
 		if (newSort === 'newest') {
 			params.delete('sort');

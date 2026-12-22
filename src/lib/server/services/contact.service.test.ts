@@ -10,10 +10,11 @@ vi.mock('$lib/cache', () => ({
 }));
 
 const sampleContact: ContactData = {
-	id: 1,
+	headline: 'Get in touch',
+	description: 'Hello',
 	email: 'hello@example.com',
-	github: 'https://github.com/example',
-	linkedin: 'https://linkedin.com/in/example',
+	github_url: 'https://github.com/example',
+	linkedin_url: 'https://linkedin.com/in/example',
 };
 
 function makeMockRepo(overrides: Partial<ContactRepositoryPort> = {}): ContactRepositoryPort {

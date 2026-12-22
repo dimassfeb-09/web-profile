@@ -1,19 +1,20 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { mcpKeyService } from '$lib/server/services/mcp_key.service';
 import { PREFIX_LEN, EXPECTED_PREFIX } from '$lib/mcp/keys';
 
 // Auth is free here: hooks.server.ts already guards every /api/admin path with the admin cookie.
 
-export async function GET() {
+export const GET: RequestHandler = async () => {
 	try {
 		return json({ status: 200, message: 'Keys retrieved successfully', data: await mcpKeyService.listKeys() });
 	} catch (error) {
 		console.error('[Admin MCP Key GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};
 
-export async function POST({ request }) {
+export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json();
 		const { name, scope } = mcpKeyService.validate(body.name, body.scope);
@@ -28,9 +29,9 @@ export async function POST({ request }) {
 		const message = error instanceof Error ? error.message : 'Internal Server Error';
 		return json({ status: 400, message }, { status: 400 });
 	}
-}
+};
 
-export async function DELETE({ request }) {
+export const DELETE: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json();
 		const prefix = typeof body.prefix === 'string' ? body.prefix : '';
@@ -49,4 +50,4 @@ export async function DELETE({ request }) {
 		console.error('[Admin MCP Key DELETE] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

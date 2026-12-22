@@ -1,8 +1,9 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { MediaService } from '$lib/server/services/media.service';
 import { requireAuth } from '$lib/auth';
 
-export async function POST({ request, url, cookies }) {
+export const POST: RequestHandler = async ({ request, url, cookies }) => {
 	try {
 		try {
 			await requireAuth(cookies);
@@ -42,4 +43,4 @@ export async function POST({ request, url, cookies }) {
 		console.error('[Admin Upload] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

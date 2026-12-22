@@ -12,9 +12,10 @@ vi.mock('$lib/cache', () => ({
 const sampleAchievement: AchievementData = {
 	id: 'a1',
 	title: '1st Place Hackathon',
-	issuer: 'TechConf',
+	event_organizer: 'TechConf',
 	date: '2025-01-01',
 	description: 'Won 1st place',
+	image_url: null,
 	slug: '1st-place-hackathon',
 };
 

@@ -1,9 +1,10 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { certificateService } from '$lib/server/services/certificate.service';
 import { CertificateSchema } from '$lib/schemas/admin.schemas';
 
-export async function GET({ url }) {
+export const GET: RequestHandler = async ({ url }) => {
 	try {
 		const sort = url.searchParams.get('sort') === 'oldest' ? 'oldest' : 'newest';
 		const data = await certificateService.getAllCertificates(true, sort);
@@ -12,9 +13,9 @@ export async function GET({ url }) {
 		console.error('[Admin Certificate GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};
 
-export async function POST({ request }) {
+export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json();
 		const parsed = CertificateSchema.parse(body);
@@ -27,4 +28,4 @@ export async function POST({ request }) {
 		console.error('[Admin Certificate POST] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

@@ -15,6 +15,7 @@ const sampleCertificate: CertificateData = {
 	issuer: 'Amazon',
 	issue_date: '2025-01-01',
 	credential_url: 'https://example.com/cert',
+	image_url: null,
 };
 
 function makeMockRepo(overrides: Partial<CertificateRepositoryPort> = {}): CertificateRepositoryPort {

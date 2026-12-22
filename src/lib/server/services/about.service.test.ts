@@ -10,10 +10,8 @@ vi.mock('$lib/cache', () => ({
 }));
 
 const sampleAbout: AboutData = {
-	id: 1,
-	title: 'About Me',
-	description: 'Hello world',
-	highlights: ['TypeScript'],
+	headline: 'About Me',
+	paragraphs: ['Hello world'],
 };
 
 function makeMockRepo(overrides: Partial<AboutRepositoryPort> = {}): AboutRepositoryPort {

@@ -1,9 +1,10 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { skillService } from '$lib/server/services/skill.service';
 import { SkillSchema } from '$lib/schemas/admin.schemas';
 
-export async function GET() {
+export const GET: RequestHandler = async () => {
 	try {
 		const data = await skillService.getAllSkills(true);
 		return json({ status: 200, message: 'Skills retrieved successfully', data }, { status: 200 });
@@ -11,9 +12,9 @@ export async function GET() {
 		console.error('[Admin Skill GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};
 
-export async function POST({ request }) {
+export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json();
 		const parsed = SkillSchema.parse(body);
@@ -26,4 +27,4 @@ export async function POST({ request }) {
 		console.error('[Admin Skill POST] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

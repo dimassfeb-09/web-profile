@@ -11,8 +11,11 @@ vi.mock('$lib/cache', () => ({
 
 const sampleSkill: SkillCategoryData = {
 	id: 1,
-	category: 'Backend',
-	items: ['TypeScript', 'PostgreSQL'],
+	icon: 'code',
+	title: 'Backend',
+	skills: ['TypeScript', 'PostgreSQL'],
+	color_class: 'text-primary',
+	delay_class: 'mt-0',
 };
 
 function makeMockRepo(overrides: Partial<SkillRepositoryPort> = {}): SkillRepositoryPort {
@@ -51,7 +54,7 @@ describe('skillService', () => {
 		const repo = makeMockRepo({ update: vi.fn().mockResolvedValue(null) });
 		const service = createSkillService(repo);
 
-		await expect(service.updateSkill(999, { category: 'Other' })).rejects.toThrow(NotFoundError);
+		await expect(service.updateSkill(999, { title: 'Other' })).rejects.toThrow(NotFoundError);
 	});
 
 	it('throws NotFoundError when deleting missing skill category', async () => {

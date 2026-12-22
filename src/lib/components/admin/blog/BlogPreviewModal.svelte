@@ -110,7 +110,8 @@
 						</div>
 					{:else}
 						<div class="tiptap-content w-full max-w-none focus:outline-none">
-							{@html html}
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -- admin preview of own Tiptap content, rendered server-side through the schema -->
+						{@html html}
 						</div>
 					{/if}
 

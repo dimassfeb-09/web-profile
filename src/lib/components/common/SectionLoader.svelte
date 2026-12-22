@@ -3,7 +3,9 @@
 	import type { Snippet } from 'svelte';
 
 	// ponytail: module cache + inflight for the next-section warmup below.
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- module cache, not reactive state
 	const inflight = new Map<string, Promise<unknown>>();
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- module cache, not reactive state
 	const sectionCache = new Map<string, unknown>();
 
 	// ponytail: prefetch is deferred to browser idle so the chained request never competes

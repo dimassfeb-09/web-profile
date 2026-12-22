@@ -1,3 +1,4 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { requireAuth } from '$lib/auth';
 import { StorageService } from '$lib/server/services/storage.service';
@@ -10,7 +11,7 @@ const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const AVIF_QUALITY = 65;
 
-export async function POST({ request, cookies }) {
+export const POST: RequestHandler = async ({ request, cookies }) => {
 	try {
 		await requireAuth(cookies);
 
@@ -93,4 +94,4 @@ export async function POST({ request, cookies }) {
 			{ status: 500 }
 		);
 	}
-}
+};

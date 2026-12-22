@@ -67,7 +67,7 @@
 			} else {
 				throw new Error('Clipboard API not available');
 			}
-		} catch (err) {
+		} catch {
 			const textArea = document.createElement('textarea');
 			textArea.value = quote;
 			textArea.style.position = 'fixed';

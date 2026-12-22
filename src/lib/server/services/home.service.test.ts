@@ -10,10 +10,11 @@ vi.mock('$lib/cache', () => ({
 }));
 
 const sampleHome: HomeData = {
-	id: 1,
-	name: 'Dimas',
-	role: 'Software Engineer',
-	tagline: 'Building clean systems',
+	badge_text: 'Based in Bekasi, Indonesia',
+	headline: 'Dimas Febriyanto',
+	subheadline: 'Software Engineer',
+	description: 'Building clean systems',
+	cv_url: 'https://example.com/cv.pdf',
 };
 
 function makeMockRepo(overrides: Partial<HomeRepositoryPort> = {}): HomeRepositoryPort {

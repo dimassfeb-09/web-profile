@@ -1,10 +1,11 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { AppError, toHttpStatus } from '$lib/server/errors';
 import { skillService } from '$lib/server/services/skill.service';
 import { SkillSchema } from '$lib/schemas/admin.schemas';
 
-export async function PUT({ params, request }) {
+export const PUT: RequestHandler = async ({ params, request }) => {
 	try {
 		const body = await request.json();
 		const parsed = SkillSchema.partial().parse(body);
@@ -21,9 +22,9 @@ export async function PUT({ params, request }) {
 		console.error('[Admin Skill PUT] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};
 
-export async function DELETE({ params }) {
+export const DELETE: RequestHandler = async ({ params }) => {
 	try {
 		await skillService.deleteSkill(parseInt(params.id));
 		return json({ status: 200, message: 'Skill category deleted successfully' }, { status: 200 });
@@ -35,4 +36,4 @@ export async function DELETE({ params }) {
 		console.error('[Admin Skill DELETE] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

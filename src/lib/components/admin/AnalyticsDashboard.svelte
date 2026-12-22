@@ -5,7 +5,7 @@
 		refreshKey: number;
 	}
 
-	let { refreshKey }: Props = $props();
+	let { refreshKey: _refreshKey }: Props = $props();
 
 	let data = $state<AnalyticsData | null>(null);
 	let loading = $state(true);
@@ -147,12 +147,12 @@
 		</div>
 		<h3 class="font-headline text-xl font-bold text-on-surface">Analytics Belum Dikonfigurasi</h3>
 		<p class="font-body text-sm text-on-surface-variant max-w-md mx-auto leading-relaxed">
-			Google Analytics 4 credentials tidak ditemukan di environment variables. Tambahkan{' '}
-			<code class="bg-surface-container-high px-2 py-1 rounded text-primary text-xs font-mono">GA_PROPERTY_ID</code>{' '}
-			dan{' '}
-			<code class="bg-surface-container-high px-2 py-1 rounded text-primary text-xs font-mono">GA_SERVICE_ACCOUNT_CREDENTIALS</code>{' '}
-			ke file{' '}
-			<code class="bg-surface-container-high px-2 py-1 rounded text-xs font-mono">.env</code>{' '}
+			Google Analytics 4 credentials tidak ditemukan di environment variables. Tambahkan
+			<code class="bg-surface-container-high px-2 py-1 rounded text-primary text-xs font-mono">GA_PROPERTY_ID</code>
+			dan
+			<code class="bg-surface-container-high px-2 py-1 rounded text-primary text-xs font-mono">GA_SERVICE_ACCOUNT_CREDENTIALS</code>
+			ke file
+			<code class="bg-surface-container-high px-2 py-1 rounded text-xs font-mono">.env</code>
 			Anda.
 		</p>
 	</div>

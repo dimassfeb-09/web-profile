@@ -21,7 +21,6 @@
 			if (window.dataLayer) return;
 			window.dataLayer = window.dataLayer || [];
 			window.gtag = function gtag() {
-				// @ts-ignore
 				window.dataLayer!.push(arguments);
 			};
 			const s = document.createElement('script');

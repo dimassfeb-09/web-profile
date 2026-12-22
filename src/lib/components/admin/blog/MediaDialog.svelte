@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { env } from '$env/dynamic/public';
+	import { PUBLIC_GIPHY_API_KEY } from '$app/env/public';
 	import { X, Upload, Link as LinkIcon, ImagePlay, Loader2, Search } from 'lucide-svelte';
 
 	interface Props {
@@ -75,7 +75,7 @@
 		apiKeyMissing = false;
 		errorMsg = '';
 
-		if (!env.PUBLIC_GIPHY_API_KEY) {
+		if (!PUBLIC_GIPHY_API_KEY) {
 			isSearching = false;
 			apiKeyMissing = true;
 			return;
@@ -83,7 +83,7 @@
 
 		try {
 			const res = await fetch(
-				`https://api.giphy.com/v1/gifs/search?api_key=${env.PUBLIC_GIPHY_API_KEY}&q=${encodeURIComponent(searchQuery)}&limit=20&rating=g`
+				`https://api.giphy.com/v1/gifs/search?api_key=${PUBLIC_GIPHY_API_KEY}&q=${encodeURIComponent(searchQuery)}&limit=20&rating=g`
 			);
 			const data = await res.json();
 			if (res.ok && data.data) {
@@ -102,7 +102,7 @@
 	const getTrendingGifs = async () => {
 		isSearching = true;
 		errorMsg = '';
-		if (!env.PUBLIC_GIPHY_API_KEY) {
+		if (!PUBLIC_GIPHY_API_KEY) {
 			isSearching = false;
 			apiKeyMissing = true;
 			return;
@@ -110,7 +110,7 @@
 
 		try {
 			const res = await fetch(
-				`https://api.giphy.com/v1/gifs/trending?api_key=${env.PUBLIC_GIPHY_API_KEY}&limit=20&rating=g`
+				`https://api.giphy.com/v1/gifs/trending?api_key=${PUBLIC_GIPHY_API_KEY}&limit=20&rating=g`
 			);
 			const data = await res.json();
 			if (res.ok && data.data) {

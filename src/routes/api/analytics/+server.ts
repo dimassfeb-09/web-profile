@@ -1,17 +1,18 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { GA_PROPERTY_ID, GA_SERVICE_ACCOUNT_CREDENTIALS } from '$app/env/private';
 import { requireAuth } from '$lib/auth';
 import { fetchAnalyticsData } from '$lib/analyticsClient';
 
-export async function GET({ url, cookies }) {
+export const GET: RequestHandler = async ({ url, cookies }) => {
 	try {
 		await requireAuth(cookies);
 	} catch {
 		return json({ error: 'unauthorized', message: 'Unauthorized access' }, { status: 401 });
 	}
 
-	const propertyId = env.GA_PROPERTY_ID;
-	const credentialsJson = env.GA_SERVICE_ACCOUNT_CREDENTIALS;
+	const propertyId = GA_PROPERTY_ID;
+	const credentialsJson = GA_SERVICE_ACCOUNT_CREDENTIALS;
 
 	if (!propertyId || !credentialsJson || propertyId.trim() === '' || credentialsJson.trim() === '') {
 		return json({ error: 'analytics_not_configured' }, { status: 503 });
@@ -45,4 +46,4 @@ export async function GET({ url, cookies }) {
 			{ status: 502 }
 		);
 	}
-}
+};

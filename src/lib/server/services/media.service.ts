@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
 import sharp from 'sharp';
-import { env } from '$env/dynamic/private';
+import { SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL } from '$app/env/private';
 import { ALLOWED_BUCKETS, validateUploadFile, isValidBucket } from '$lib/upload';
 
 const AVIF_QUALITY = 65;
@@ -69,8 +69,8 @@ export class MediaService {
 		const validationError = validateUploadFile(buffer, mimeType, buffer.length);
 		if (validationError) throw new Error(validationError);
 
-		const SUPABASE_URL = env.SUPABASE_URL;
-		const SUPABASE_SERVICE_ROLE_KEY = env.SUPABASE_SERVICE_ROLE_KEY;
+		
+		
 		if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) throw new Error('Supabase credentials not configured');
 
 		const cleanUrl = SUPABASE_URL.trim().replace(/\/$/, '');

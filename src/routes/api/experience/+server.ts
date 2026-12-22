@@ -1,7 +1,8 @@
+import type { RequestHandler } from './$types';
 import { experienceService } from '$lib/server/services/experience.service';
 import { json } from '@sveltejs/kit';
 
-export async function GET({ url }) {
+export const GET: RequestHandler = async ({ url }) => {
 	const limit = Number(url.searchParams.get('limit')) || 4;
 	const offset = Number(url.searchParams.get('offset')) || 0;
 
@@ -12,4 +13,4 @@ export async function GET({ url }) {
 		console.error('Error in GET /api/experience:', error);
 		return json({ status: 500, message: 'Failed to fetch experiences', data: null }, { status: 500 });
 	}
-}
+};

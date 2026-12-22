@@ -1,8 +1,9 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { requireAuth, getSession } from '$lib/auth';
 import { BlogService } from '$lib/server/services/blog.service';
 
-export async function GET({ params, cookies }) {
+export const GET: RequestHandler = async ({ params, cookies }) => {
 	try {
 		const blog = await BlogService.getBlogById(params.id, true);
 
@@ -20,9 +21,9 @@ export async function GET({ params, cookies }) {
 		console.error('[Blog GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error', data: null }, { status: 500 });
 	}
-}
+};
 
-export async function PUT({ params, request, cookies }) {
+export const PUT: RequestHandler = async ({ params, request, cookies }) => {
 	try {
 		await requireAuth(cookies);
 
@@ -42,9 +43,9 @@ export async function PUT({ params, request, cookies }) {
 			{ status: 500 }
 		);
 	}
-}
+};
 
-export async function DELETE({ params, cookies }) {
+export const DELETE: RequestHandler = async ({ params, cookies }) => {
 	try {
 		await requireAuth(cookies);
 
@@ -62,4 +63,4 @@ export async function DELETE({ params, cookies }) {
 			{ status: 500 }
 		);
 	}
-}
+};

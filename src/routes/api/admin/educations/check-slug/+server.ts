@@ -1,7 +1,8 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import pool from '../../../../../lib/db';
 
-export async function GET({ url }) {
+export const GET: RequestHandler = async ({ url }) => {
 	try {
 		const slug = url.searchParams.get('slug');
 		const excludeId = url.searchParams.get('excludeId');
@@ -24,4 +25,4 @@ export async function GET({ url }) {
 		console.error('[Admin Education Check-Slug] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

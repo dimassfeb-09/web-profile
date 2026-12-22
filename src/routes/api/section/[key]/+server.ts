@@ -1,3 +1,4 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { NotFoundError } from '$lib/server/errors';
 import { aboutService } from '$lib/server/services/about.service';
@@ -71,7 +72,7 @@ const handlers: Record<string, () => Promise<{ data: unknown }>> = {
 	}
 };
 
-export async function GET({ params, setHeaders }) {
+export const GET: RequestHandler = async ({ params, setHeaders }) => {
 	const handler = handlers[params.key];
 	if (!handler) {
 		return json({ status: 404, message: 'Unknown section', data: null }, { status: 404 });
@@ -86,4 +87,4 @@ export async function GET({ params, setHeaders }) {
 		console.error(`Error loading section "${params.key}":`, err);
 		return json({ status: 500, message: 'Failed to load section', data: null }, { status: 500 });
 	}
-}
+};

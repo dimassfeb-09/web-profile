@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { env } from '$env/dynamic/private';
+import { dev } from '$app/env';
 
 export type McpScope = 'read' | 'read_write';
 
@@ -9,7 +9,7 @@ export const SCOPES: readonly McpScope[] = ['read', 'read_write'];
  * The wp_ prefix binds a key to an environment, so a key minted in dev can never
  * authenticate against production. auth.ts rejects the wrong one.
  */
-export const EXPECTED_PREFIX = env.NODE_ENV === 'production' ? 'wp_live_' : 'wp_test_';
+export const EXPECTED_PREFIX = dev ? 'wp_test_' : 'wp_live_';
 
 export const PREFIX_LEN = 12;
 

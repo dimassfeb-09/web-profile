@@ -1,10 +1,11 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { AppError, toHttpStatus } from '$lib/server/errors';
 import { certificateService } from '$lib/server/services/certificate.service';
 import { CertificateSchema } from '$lib/schemas/admin.schemas';
 
-export async function PUT({ params, request }) {
+export const PUT: RequestHandler = async ({ params, request }) => {
 	try {
 		const body = await request.json();
 		const parsed = CertificateSchema.partial().parse(body);
@@ -21,9 +22,9 @@ export async function PUT({ params, request }) {
 		console.error('[Admin Certificate PUT] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};
 
-export async function DELETE({ params }) {
+export const DELETE: RequestHandler = async ({ params }) => {
 	try {
 		await certificateService.deleteCertificate(params.id);
 		return json({ status: 200, message: 'Certificate deleted successfully' }, { status: 200 });
@@ -35,4 +36,4 @@ export async function DELETE({ params }) {
 		console.error('[Admin Certificate DELETE] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

@@ -4,5 +4,6 @@
 </script>
 
 {#if html}
-	<div class={className}>{@html html}</div>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- admin-authored content rendered through the Tiptap schema (link protocols allowlisted) -->
+<div class={className}>{@html html}</div>
 {/if}

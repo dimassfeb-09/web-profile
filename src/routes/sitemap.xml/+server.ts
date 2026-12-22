@@ -1,15 +1,16 @@
+import type { RequestHandler } from './$types';
 import { BlogService } from '$lib/server/services/blog.service';
 import { projectService } from '$lib/server/services/project.service';
 import { achievementService } from '$lib/server/services/achievement.service';
 
 const BASE_URL = 'https://www.dimassfeb.com';
 
-const changeFreq = (updatedAt: Date, latestPostDate: Date): string => {
+const changeFreq = (updatedAt: Date, _latestPostDate: Date): string => {
 	const daysSinceUpdate = (Date.now() - updatedAt.getTime()) / (1000 * 60 * 60 * 24);
 	return daysSinceUpdate < 30 ? 'daily' : 'weekly';
 };
 
-export async function GET() {
+export const GET: RequestHandler = async () => {
 	const now = new Date();
 	let latestPostDate = new Date(0);
 
@@ -116,4 +117,4 @@ ${urlset.join('\n')}
 			'Cache-Control': 'max-age=3600, s-maxage=3600'
 		}
 	});
-}
+};

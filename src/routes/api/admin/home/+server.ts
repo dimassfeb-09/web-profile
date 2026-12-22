@@ -1,10 +1,11 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import { AppError, toHttpStatus } from '$lib/server/errors';
 import { homeService } from '$lib/server/services/home.service';
 import { HomeSchema } from '$lib/schemas/admin.schemas';
 
-export async function GET() {
+export const GET: RequestHandler = async () => {
 	try {
 		const data = await homeService.getHomeData(true);
 		return json({ status: 200, message: 'Home data retrieved successfully', data }, { status: 200 });
@@ -16,9 +17,9 @@ export async function GET() {
 		console.error('[Admin Home GET] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};
 
-export async function PUT({ request }) {
+export const PUT: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json();
 		const parsed = HomeSchema.parse(body);
@@ -35,4 +36,4 @@ export async function PUT({ request }) {
 		console.error('[Admin Home PUT] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
-}
+};

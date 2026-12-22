@@ -1,6 +1,7 @@
+import type { RequestHandler } from './$types';
 const BASE_URL = 'https://www.dimassfeb.com';
 
-export async function GET() {
+export const GET: RequestHandler = async () => {
 	const body = `User-agent: *
 Allow: /
 Disallow: /admin/
@@ -22,4 +23,4 @@ Sitemap: ${BASE_URL}/sitemap.xml
 			'Cache-Control': 'max-age=3600, s-maxage=3600'
 		}
 	});
-}
+};

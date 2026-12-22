@@ -54,12 +54,6 @@ const unwrap = (result: unknown): unknown =>
 		? (result as { data: unknown }).data
 		: result;
 
-/** Pull just the rows out of whichever shape a service returns. */
-const rows = async (result: unknown): Promise<unknown[]> => {
-	const value = unwrap(result);
-	return Array.isArray(value) ? value : [];
-};
-
 const cap = (list: unknown[], limit?: number): unknown[] =>
 	limit === undefined ? list : list.slice(0, limit);
 

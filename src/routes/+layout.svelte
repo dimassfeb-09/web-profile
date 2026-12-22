@@ -132,7 +132,7 @@
 		}
 	};
 
-	const jsonLd = JSON.stringify([personSchema, websiteSchema]);
+	const jsonLd = JSON.stringify([personSchema, websiteSchema]).replace(/</g, '\\u003c');
 </script>
 
 <svelte:head>
@@ -174,6 +174,7 @@
 	<meta name="twitter:description" content="Dimas Febriyanto is a Full-Stack Developer and Mobile Engineer from Indonesia specializing in Golang, Laravel, Flutter, React.js, and backend development." />
 	<meta name="twitter:image" content={`${BASE_URL}/og-image.png`} />
 
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD, '<' escaped above -->
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 

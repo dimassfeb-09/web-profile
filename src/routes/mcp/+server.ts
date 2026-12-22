@@ -1,3 +1,4 @@
+import type { RequestHandler } from './$types';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { authenticateMcp } from '$lib/mcp/auth';
@@ -13,7 +14,7 @@ const methodNotAllowed = () =>
 // no instance to reuse and session state cannot survive between requests: sessionIdGenerator
 // undefined. If you ever need long-lived SSE or resumable streams, that is the one reason to
 // move this endpoint off serverless.
-export async function POST({ request }) {
+export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const result = await authenticateMcp(request);
 		if ('response' in result) return result.response;
@@ -35,7 +36,7 @@ export async function POST({ request }) {
 			headers: { 'content-type': 'application/json', 'retry-after': '5' }
 		});
 	}
-}
+};
 
 export const GET = methodNotAllowed;
 export const DELETE = methodNotAllowed;

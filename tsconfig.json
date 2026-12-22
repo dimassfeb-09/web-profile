@@ -3,6 +3,18 @@
 	"compilerOptions": {
 		"rewriteRelativeImportExtensions": true
 	},
-	"include": ["src", "test", "*"],
-	"exclude": ["src/service-worker", "src/service-worker.ts"]
+	"include": [
+		"src",
+		"test",
+		"*"
+	],
+	"exclude": [
+		"src/service-worker",
+		"src/service-worker.ts"
+	],
+	"contentMappers": [
+		{
+			"package": "@sveltejs/ts-content-mapper"
+		}
+	]
 }

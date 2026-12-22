@@ -1,7 +1,8 @@
+import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { sectionOrderService } from '$lib/server/services/section_order.service';
 
-export async function PUT({ request }) {
+export const PUT: RequestHandler = async ({ request }) => {
 	try {
 		const body = await request.json();
 		const orders = body.orders;
@@ -29,4 +30,4 @@ export async function PUT({ request }) {
 		const message = error instanceof Error ? error.message : 'Failed to update section orders';
 		return json({ message }, { status: 500 });
 	}
-}
+};

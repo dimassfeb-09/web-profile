@@ -1,24 +1,32 @@
-import { env } from '$env/dynamic/private';
+import { dev } from '$app/env';
+import { JWT_SECRET } from '$app/env/private';
 import { SignJWT, jwtVerify } from 'jose';
 import type { Cookies } from '@sveltejs/kit';
 
 export const COOKIE_NAME = 'admin-token';
 
+const ISSUER = 'dimassfeb.com';
+const AUDIENCE = 'dimassfeb-admin';
+const SESSION_SECONDS = 24 * 60 * 60;
+
 export interface AuthPayload {
 	id: string;
 	email: string;
 	role?: string;
-	[key: string]: any;
+	[key: string]: unknown;
 }
 
-// JWT_SECRET is required in ALL environments (including development)
-// Read lazily so the module loads during builds where the env var isn't set
+// JWT_SECRET is required in ALL environments (including development).
+// Read lazily so the module loads during builds where the env var isn't set.
 function getSecret(): Uint8Array {
-	const jwtSecretValue = env.JWT_SECRET;
-	if (!jwtSecretValue) {
+	const jwtSecretValue = JWT_SECRET;
+	if (!jwtSecretValue || jwtSecretValue.length < 16) {
 		throw new Error(
-			'FATAL: JWT_SECRET environment variable is not set. Please add JWT_SECRET to your .env file.'
+			'FATAL: JWT_SECRET environment variable is not set or too short (minimum 16 characters, 32+ recommended).'
 		);
+	}
+	if (jwtSecretValue.length < 32) {
+		console.error('[auth] JWT_SECRET is shorter than 32 characters; rotate to a longer secret.');
 	}
 	return new TextEncoder().encode(jwtSecretValue);
 }
@@ -26,33 +34,42 @@ function getSecret(): Uint8Array {
 export async function encrypt(payload: AuthPayload) {
 	return await new SignJWT(payload)
 		.setProtectedHeader({ alg: 'HS256' })
+		.setIssuer(ISSUER)
+		.setAudience(AUDIENCE)
+		.setSubject(payload.id)
 		.setIssuedAt()
-		.setExpirationTime('24h') // Token valid for 24 hours
+		.setExpirationTime(`${SESSION_SECONDS}s`)
 		.sign(getSecret());
 }
 
 export async function decrypt(input: string): Promise<AuthPayload> {
 	const { payload } = await jwtVerify(input, getSecret(), {
 		algorithms: ['HS256'],
+		issuer: ISSUER,
+		audience: AUDIENCE
 	});
-	return payload as unknown as AuthPayload;
+	const auth = payload as unknown as AuthPayload;
+	if (!auth.id || !auth.email || (auth.role !== undefined && auth.role !== 'admin')) {
+		throw new Error('Invalid session payload');
+	}
+	return auth;
 }
 
 const baseCookieOptions = {
 	httpOnly: true,
-	secure: env.NODE_ENV === 'production',
+	// `dev` is compile-time truth, unlike a host-injected NODE_ENV.
+	secure: !dev,
 	sameSite: 'strict' as const,
-	path: '/',
+	path: '/'
 };
 
 export async function login(cookies: Cookies, payload: AuthPayload) {
-	const expires = new Date(Date.now() + 24 * 60 * 60 * 1000);
 	const session = await encrypt(payload);
-	cookies.set(COOKIE_NAME, session, { ...baseCookieOptions, expires });
+	cookies.set(COOKIE_NAME, session, { ...baseCookieOptions, maxAge: SESSION_SECONDS });
 }
 
 export async function logout(cookies: Cookies) {
-	cookies.delete(COOKIE_NAME, { path: '/' });
+	cookies.delete(COOKIE_NAME, baseCookieOptions);
 }
 
 export async function getSession(cookies: Cookies): Promise<AuthPayload | null> {

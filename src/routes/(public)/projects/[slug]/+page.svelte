@@ -143,7 +143,7 @@
 						Key Features
 					</h2>
 					<ul class="grid gap-3">
-						{#each project.features as feature, i}
+						{#each project.features as feature}
 							<li class="flex items-start gap-3 font-body text-on-surface-variant">
 								<span class="material-symbols-outlined text-primary text-xl flex-shrink-0 mt-0.5">check_circle</span>
 								<span>{feature}</span>

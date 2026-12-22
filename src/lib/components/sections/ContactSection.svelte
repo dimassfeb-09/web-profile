@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { reveal } from '$lib/actions/reveal';
-	import { ExternalLink, Mail } from 'lucide-svelte';
+	import { ExternalLink } from 'lucide-svelte';
 	import SocialIcon from '../ui/SocialIcon.svelte';
 
 	interface ContactData {

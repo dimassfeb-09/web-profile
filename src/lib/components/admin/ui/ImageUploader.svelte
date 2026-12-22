@@ -23,7 +23,6 @@
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let previewUrl = $state<string | null>(null);
-	let selectedFile = $state<File | null>(null);
 
 	$effect(() => {
 		if (value) previewUrl = value;
@@ -41,14 +40,12 @@
 			return;
 		}
 
-		selectedFile = file;
 		onChange(file);
 		previewUrl = URL.createObjectURL(file);
 	}
 
 	function handleClear(e: MouseEvent) {
 		e.stopPropagation();
-		selectedFile = null;
 		previewUrl = null;
 		onChange(null);
 		onClear();

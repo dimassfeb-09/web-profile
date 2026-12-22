@@ -13,7 +13,8 @@ async function openCache() {
 }
 
 async function cachePut(cache: Cache, request: Request, response: Response) {
-	if (response.ok && !response.headers.get('cache-control')?.includes('no-store')) {
+	const cacheControl = response.headers.get('cache-control') ?? '';
+	if (response.ok && !cacheControl.includes('no-store') && !cacheControl.includes('private')) {
 		cache.put(request, response.clone());
 	}
 }
@@ -76,8 +77,18 @@ worker.addEventListener('fetch', (event) => {
 
 	const url = new URL(request.url);
 
-	// admin routes: network only, never cached
-	if (url.pathname.startsWith('/admin')) return;
+	// Admin/auth/analytics/MCP: network only, never cached. (Admin *pages*
+	// were already excluded; admin API GETs were not, so CMS data could
+	// linger in the SW cache after logout.)
+	if (
+		url.pathname.startsWith('/admin') ||
+		url.pathname.startsWith('/api/admin') ||
+		url.pathname.startsWith('/api/auth') ||
+		url.pathname === '/api/analytics' ||
+		url.pathname === '/mcp'
+	) {
+		return;
+	}
 
 	// cross-origin images & stylesheets (Supabase) — cache first, offline fallback
 	// note: fonts are self-hosted now (same-origin, precached in ASSETS via `files`)
@@ -94,6 +105,12 @@ worker.addEventListener('fetch', (event) => {
 		return;
 	}
 
-	// API responses + page navigations: network first, cached copy offline
+	// Public API responses are only cached for the explicitly public,
+	// CDN-cacheable section endpoint; other APIs go straight to network.
+	if (url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/section/')) {
+		return;
+	}
+
+	// Page navigations: network first, cached copy offline
 	event.respondWith(networkFirst(request));
 });

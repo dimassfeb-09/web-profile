@@ -1,4 +1,5 @@
-import { env } from '$env/dynamic/private';
+import { dev } from '$app/env';
+import { DATABASE_URL } from '$app/env/private';
 import { Pool } from 'pg';
 
 declare global {
@@ -6,7 +7,7 @@ declare global {
 }
 
 function createPool(): Pool {
-  if (!env.DATABASE_URL) {
+  if (!DATABASE_URL) {
     // Return a dummy pool that will throw when query is called
     return {
       query: () => {
@@ -16,7 +17,7 @@ function createPool(): Pool {
   }
 
   return new Pool({
-    connectionString: env.DATABASE_URL,
+    connectionString: DATABASE_URL,
     max: 10,
     idleTimeoutMillis: 30000,
   });
@@ -24,7 +25,7 @@ function createPool(): Pool {
 
 let pool: Pool;
 
-if (env.NODE_ENV === 'production') {
+if (!dev) {
   pool = createPool();
 } else {
   // Prevent multiple pools during hot-reload in development

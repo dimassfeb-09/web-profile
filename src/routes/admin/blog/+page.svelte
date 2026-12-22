@@ -17,7 +17,8 @@
 	const debouncedSearch = (value: string) => {
 		clearTimeout(searchTimeout);
 		searchTimeout = setTimeout(() => {
-			const params = new URLSearchParams(page.url.searchParams.toString());
+			// eslint-disable-next-line svelte/prefer-svelte-reactivity -- local copy, mutated then discarded
+		const params = new URLSearchParams(page.url.searchParams.toString());
 			if (value) {
 				params.set('search', value);
 			} else {
