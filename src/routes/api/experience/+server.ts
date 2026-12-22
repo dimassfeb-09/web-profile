@@ -4,7 +4,7 @@ import { json } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const limit = Math.min(50, Math.max(1, Math.floor(Number(url.searchParams.get('limit'))) || 4));
-	const offset = Number(url.searchParams.get('offset')) || 0;
+	const offset = Math.min(10_000, Math.max(0, Math.floor(Number(url.searchParams.get('offset'))) || 0));
 
 	try {
 		const data = await experienceService.getAllExperiences(false, limit, offset);

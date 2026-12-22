@@ -32,7 +32,7 @@ export const experienceRepository: ExperienceRepositoryPort = {
 		}
 		if (offset !== undefined) {
 			query += ` OFFSET $${values.length + 1}`;
-			values.push(offset);
+			values.push(Math.min(10_000, Math.max(0, Math.floor(offset) || 0)));
 		}
 
 		const { rows } = await pool.query(query, values);

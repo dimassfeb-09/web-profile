@@ -1,6 +1,7 @@
 import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { mcpKeyService } from '$lib/server/services/mcp_key.service';
+import { AppError, toPublicMessage } from '$lib/server/errors';
 import { PREFIX_LEN, EXPECTED_PREFIX } from '$lib/mcp/keys';
 
 // Auth is free here: hooks.server.ts already guards every /api/admin path with the admin cookie.
@@ -26,15 +27,13 @@ export const POST: RequestHandler = async ({ request }) => {
 			{ status: 201 }
 		);
 	} catch (error) {
-		// Validation copy from validate() is user-facing; anything that looks
-		// like a driver/internal failure collapses to a generic message.
-		const raw = error instanceof Error ? error.message : '';
-		const isValidation = /required|must be|invalid|too long/i.test(raw);
-		if (!isValidation) console.error('[Admin MCP Key POST] Error:', error);
-		return json(
-			{ status: isValidation ? 400 : 500, message: isValidation ? raw : 'Internal Server Error' },
-			{ status: isValidation ? 400 : 500 }
-		);
+		// Only typed domain errors carry client-safe copy; driver/internal
+		// failures collapse to a generic 500 (never matched by message text).
+		if (error instanceof AppError && error.code === 'VALIDATION_ERROR') {
+			return json({ status: 400, message: toPublicMessage(error) }, { status: 400 });
+		}
+		console.error('[Admin MCP Key POST] Error:', error);
+		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
 	}
 };
 

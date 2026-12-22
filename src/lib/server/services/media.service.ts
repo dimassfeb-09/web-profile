@@ -68,14 +68,14 @@ export class MediaService {
 
 		// Log BEFORE the encode: on a timeout Vercel kills the function with no
 		// further output, so without this line the logs show nothing at all.
-		const meta = await sharp(Buffer.from(buffer)).metadata().catch(() => null);
+		const meta = await sharp(Buffer.from(buffer), { limitInputPixels: 25_000_000 }).metadata().catch(() => null);
 		console.log(
 			`[MediaService] upload start: ${mimeType}, ${(buffer.length / 1024).toFixed(0)}KB, ${meta?.width ?? '?'}x${meta?.height ?? '?'}px, bucket=${bucket}`
 		);
 
 		let avifBuffer: Buffer;
 		try {
-			avifBuffer = await sharp(Buffer.from(buffer))
+			avifBuffer = await sharp(Buffer.from(buffer), { limitInputPixels: 25_000_000 })
 				.resize(MAX_DIMENSION, MAX_DIMENSION, { fit: 'inside', withoutEnlargement: true })
 				.avif({ quality: AVIF_QUALITY, effort: AVIF_EFFORT, chromaSubsampling: '4:2:0' })
 				.toBuffer();

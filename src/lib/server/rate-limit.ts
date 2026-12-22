@@ -82,6 +82,9 @@ if (redisConfigured) {
 				redis,
 				limiter: Ratelimit.slidingWindow(cfg.limit, windowLabel(cfg.windowMs)),
 				prefix: `rl:${name}`,
+				// Bound the Redis wait; on timeout the library resolves
+				// success:true (reason 'timeout'), handled explicitly below.
+				timeout: 2_000,
 				// Blocked identifiers are remembered per-instance so a flood
 				// does not turn into a Redis bill.
 				ephemeralCache: new Map()
@@ -153,6 +156,16 @@ export async function checkRateLimit(
 	if (limiter) {
 		try {
 			const result = await limiter.limit(identifier);
+			if (result.reason === 'timeout') {
+				// @upstash/ratelimit fails OPEN on timeout (success: true).
+				// Treat it exactly like a Redis exception.
+				if (shouldFailClosed(name, !dev)) {
+					console.error(`[rate-limit] Redis timeout for ${name}; failing closed`);
+					return failClosedResult(name);
+				}
+				console.error(`[rate-limit] Redis timeout for ${name}, using in-memory fallback`);
+				return memoryCheck(name, identifier);
+			}
 			return {
 				success: result.success,
 				limit: result.limit,

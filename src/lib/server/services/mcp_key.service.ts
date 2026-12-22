@@ -1,4 +1,5 @@
 import { McpKeyRepository } from '$lib/server/repositories/mcp_key.repository';
+import { AppError } from '$lib/server/errors';
 import { generateKey, isScope, prefixOf, sha256, type McpScope } from '$lib/mcp/keys';
 
 export interface McpKeyView {
@@ -54,13 +55,13 @@ export const mcpKeyService = {
 	/** Name is the client identity, so last_used_at is attributable; keep it short and unique-ish. */
 	validate(name: unknown, scope: unknown): { name: string; scope: McpScope } {
 		if (typeof name !== 'string' || name.trim().length === 0) {
-			throw new Error('Name is required');
+			throw new AppError('VALIDATION_ERROR', 'Name is required');
 		}
 		if (name.length > 60) {
-			throw new Error('Name must be 60 characters or fewer');
+			throw new AppError('VALIDATION_ERROR', 'Name must be 60 characters or fewer');
 		}
 		if (!isScope(scope)) {
-			throw new Error('Scope must be "read" or "write"');
+			throw new AppError('VALIDATION_ERROR', 'Scope must be "read" or "write"');
 		}
 		return { name: name.trim(), scope };
 	},

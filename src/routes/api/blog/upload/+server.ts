@@ -42,7 +42,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 		// not a valid image and must not reach storage.
 		let avifBuffer: Buffer;
 		try {
-			avifBuffer = await sharp(buffer)
+			avifBuffer = await sharp(buffer, { limitInputPixels: 25_000_000 })
 				.resize(MAX_DIMENSION, MAX_DIMENSION, { fit: 'inside', withoutEnlargement: true })
 				.avif({ quality: AVIF_QUALITY, effort: 2, chromaSubsampling: '4:2:0' })
 				.toBuffer();
