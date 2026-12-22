@@ -28,6 +28,28 @@ export const RATE_LIMITS = {
 
 export type RateLimitName = keyof typeof RATE_LIMITS;
 
+/**
+ * Buckets that must fail CLOSED in production when Redis is unavailable:
+ * silently degrading login/MCP limiting to per-instance memory would reopen
+ * brute force across serverless instances. Lower-stakes buckets keep the
+ * in-memory fallback for availability.
+ */
+const FAIL_CLOSED: ReadonlySet<RateLimitName> = new Set(['loginIpEmail', 'loginIp', 'loginEmail', 'mcp']);
+
+export function shouldFailClosed(name: RateLimitName, isProduction: boolean): boolean {
+	return isProduction && FAIL_CLOSED.has(name);
+}
+
+function failClosedResult(name: RateLimitName): RateLimitResult {
+	return {
+		success: false,
+		limit: RATE_LIMITS[name].limit,
+		remaining: 0,
+		resetAt: Date.now() + 60_000,
+		retryAfterSeconds: 60
+	};
+}
+
 export interface RateLimitResult {
 	success: boolean;
 	limit: number;
@@ -141,8 +163,17 @@ export async function checkRateLimit(
 					: Math.max(1, Math.ceil((result.reset - Date.now()) / 1000))
 			};
 		} catch (error) {
+			if (shouldFailClosed(name, !dev)) {
+				console.error(`[rate-limit] Redis check failed for ${name}; failing closed:`, error);
+				return failClosedResult(name);
+			}
 			console.error(`[rate-limit] Redis check failed for ${name}, using in-memory fallback:`, error);
 		}
+	} else if (shouldFailClosed(name, !dev)) {
+		// Redis not configured in production: never run login/MCP limiting on
+		// per-instance memory.
+		console.error(`[rate-limit] Redis not configured; failing closed for ${name}`);
+		return failClosedResult(name);
 	}
 	return memoryCheck(name, identifier);
 }

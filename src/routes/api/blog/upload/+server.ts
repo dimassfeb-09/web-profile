@@ -6,10 +6,10 @@ import { BlogImageRepository } from '$lib/server/repositories/blog_image.reposit
 import { BlogRepository } from '$lib/server/repositories/blog.repository';
 import { v4 as uuidv4 } from 'uuid';
 import sharp from 'sharp';
+import { validateUploadFile } from '$lib/upload';
 
-const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const AVIF_QUALITY = 65;
+const MAX_DIMENSION = 1920;
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
 	try {
@@ -23,39 +23,35 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 			return json({ message: 'Missing file or blogId' }, { status: 400 });
 		}
 
-		if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-			return json({ message: 'Invalid file type' }, { status: 400 });
-		}
-
-		if (file.size > MAX_FILE_SIZE) {
-			return json({ message: 'File too large (max 5MB)' }, { status: 400 });
+		// blogId becomes a storage path prefix; keep it to a safe slug/uuid shape.
+		if (!/^[A-Za-z0-9_-]{1,64}$/.test(blogId)) {
+			return json({ message: 'Invalid blogId' }, { status: 400 });
 		}
 
 		const buffer = Buffer.from(await file.arrayBuffer());
+
+		// MIME allowlist + size + magic bytes (client-declared type alone is not trusted).
+		const validationError = validateUploadFile(buffer, file.type, file.size);
+		if (validationError) {
+			return json({ message: validationError }, { status: 400 });
+		}
 		const imageId = uuidv4();
 
 		// ── Convert to AVIF ──────────────────────────────────────
+		// No fallback to the original bytes: if sharp cannot decode it, it is
+		// not a valid image and must not reach storage.
 		let avifBuffer: Buffer;
-		let extension = 'avif';
-		let contentType = 'image/avif';
-
 		try {
 			avifBuffer = await sharp(buffer)
-				.avif({ quality: AVIF_QUALITY, effort: 6, chromaSubsampling: '4:2:0' })
+				.resize(MAX_DIMENSION, MAX_DIMENSION, { fit: 'inside', withoutEnlargement: true })
+				.avif({ quality: AVIF_QUALITY, effort: 2, chromaSubsampling: '4:2:0' })
 				.toBuffer();
 		} catch (err) {
-			console.error('[Blog Upload] AVIF conversion failed, using original:', err);
-			avifBuffer = buffer;
-			const MIME_TO_EXT: Record<string, string> = {
-				'image/jpeg': 'jpg',
-				'image/png': 'png',
-				'image/webp': 'webp',
-				'image/gif': 'gif',
-				'image/avif': 'avif'
-			};
-			extension = MIME_TO_EXT[file.type] || 'webp';
-			contentType = file.type || 'image/webp';
+			console.error('[Blog Upload] Image decode/AVIF conversion failed:', err);
+			return json({ message: 'Invalid image file' }, { status: 400 });
 		}
+		const extension = 'avif';
+		const contentType = 'image/avif';
 
 		const filePath = `${blogId}/${imageId}.${extension}`;
 		const publicUrl = await StorageService.uploadFile(filePath, avifBuffer, contentType);
@@ -89,9 +85,6 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 			return json({ message: 'Unauthorized' }, { status: 401 });
 		}
 		console.error('Blog Upload Error:', error);
-		return json(
-			{ message: error instanceof Error ? error.message : 'Internal Server Error' },
-			{ status: 500 }
-		);
+		return json({ message: 'Internal Server Error' }, { status: 500 });
 	}
 };

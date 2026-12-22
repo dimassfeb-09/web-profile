@@ -30,3 +30,13 @@ export function toHttpStatus(err: unknown): number {
 	}
 	return 500;
 }
+
+/**
+ * Message safe to return to clients: domain errors (not-found/validation)
+ * carry intentional copy; anything else collapses to a generic string so
+ * driver/internal details never leak in API responses.
+ */
+export function toPublicMessage(err: unknown, fallback = 'Internal Server Error'): string {
+	if (err instanceof AppError && err.code !== 'INTERNAL_ERROR') return err.message;
+	return fallback;
+}

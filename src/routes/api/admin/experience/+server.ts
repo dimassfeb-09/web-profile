@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { AppError, toHttpStatus } from '$lib/server/errors';
+import { AppError, toHttpStatus, toPublicMessage } from '$lib/server/errors';
 import { experienceService } from '$lib/server/services/experience.service';
 import { ExperienceSchema } from '$lib/schemas/admin.schemas';
 
@@ -27,7 +27,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		}
 		if (error instanceof AppError) {
 			const status = toHttpStatus(error);
-			return json({ status, message: error.message }, { status });
+			return json({ status, message: toPublicMessage(error) }, { status });
 		}
 		console.error('[Admin Experience POST] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });

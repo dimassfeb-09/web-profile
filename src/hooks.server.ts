@@ -27,28 +27,12 @@ const SECURITY_HEADERS: Record<string, string> = {
 	'Referrer-Policy': 'strict-origin-when-cross-origin',
 	'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
 	'Cross-Origin-Opener-Policy': 'same-origin',
-	'Content-Security-Policy': [
-		"default-src 'self'",
-		// 'unsafe-inline' is required by SvelteKit hydration/JSON-LD inline
-		// scripts; everything else is locked down around it.
-		"script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
-		...(import.meta.env.DEV ? ["worker-src 'self' blob:"] : []),
-		"style-src 'self' 'unsafe-inline'",
-		"font-src 'self'",
-		"img-src 'self' data: blob: https://atgnqunmelvquqdwkmnq.supabase.co https://*.supabase.co https://*.supabase.in https://lh3.googleusercontent.com https://*.giphy.com",
-		"connect-src 'self' https://atgnqunmelvquqdwkmnq.supabase.co https://*.supabase.co https://www.google-analytics.com https://*.giphy.com",
-		"object-src 'none'",
-		"base-uri 'self'",
-		"form-action 'self'",
-		"frame-ancestors 'none'"
-	].join('; ')
 };
 
 function withSecurityHeaders(response: Response, path: string): Response {
+	// CSP itself is owned by the kit.csp nonce config in vite.config.ts;
+	// routes may still set a stricter one (image proxy sandbox).
 	for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
-		// A route may set a stricter CSP than the site default (image proxy
-		// sandboxes its responses); never loosen it back.
-		if (key === 'Content-Security-Policy' && response.headers.has(key)) continue;
 		response.headers.set(key, value);
 	}
 	if (isSensitivePath(path)) {

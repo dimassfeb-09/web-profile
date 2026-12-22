@@ -42,7 +42,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 		}
 
 		return json(
-			{ error: 'analytics_api_error', message: err.message || 'Internal connection failure' },
+			{ error: 'analytics_api_error', message: 'Internal connection failure' },
 			{ status: 502 }
 		);
 	}

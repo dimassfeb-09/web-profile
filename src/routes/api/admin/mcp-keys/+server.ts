@@ -26,8 +26,15 @@ export const POST: RequestHandler = async ({ request }) => {
 			{ status: 201 }
 		);
 	} catch (error) {
-		const message = error instanceof Error ? error.message : 'Internal Server Error';
-		return json({ status: 400, message }, { status: 400 });
+		// Validation copy from validate() is user-facing; anything that looks
+		// like a driver/internal failure collapses to a generic message.
+		const raw = error instanceof Error ? error.message : '';
+		const isValidation = /required|must be|invalid|too long/i.test(raw);
+		if (!isValidation) console.error('[Admin MCP Key POST] Error:', error);
+		return json(
+			{ status: isValidation ? 400 : 500, message: isValidation ? raw : 'Internal Server Error' },
+			{ status: isValidation ? 400 : 500 }
+		);
 	}
 };
 

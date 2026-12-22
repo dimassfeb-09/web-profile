@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	checkRateLimit,
+	shouldFailClosed,
 	clientIp,
 	emailIdentifier,
 	resetRateLimit
@@ -77,5 +78,17 @@ describe('clientIp', () => {
 				throw new Error('no adapter');
 			})
 		).toBe('1.2.3.4');
+	});
+});
+
+describe('shouldFailClosed', () => {
+	it('fails closed for login and MCP buckets in production only', () => {
+		for (const name of ['loginIpEmail', 'loginIp', 'loginEmail', 'mcp'] as const) {
+			expect(shouldFailClosed(name, true)).toBe(true);
+			expect(shouldFailClosed(name, false)).toBe(false);
+		}
+		for (const name of ['render', 'publicApi', 'adminApi'] as const) {
+			expect(shouldFailClosed(name, true)).toBe(false);
+		}
 	});
 });

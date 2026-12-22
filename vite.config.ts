@@ -22,6 +22,41 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
+			// Nonce-based CSP: SvelteKit stamps its inline scripts/styles with a
+			// per-request nonce, so script-src needs no 'unsafe-inline'.
+			// (JSON-LD blocks are data, not executable script.)
+			csp: {
+				mode: 'nonce',
+				directives: {
+					'default-src': ['self'],
+					'script-src': ['self', 'https://www.googletagmanager.com'],
+					'style-src': ['self', 'unsafe-inline'],
+					'font-src': ['self'],
+					'img-src': [
+						'self',
+						'data:',
+						'blob:',
+						'https://atgnqunmelvquqdwkmnq.supabase.co',
+						'https://*.supabase.co',
+						'https://*.supabase.in',
+						'https://lh3.googleusercontent.com',
+						'https://*.giphy.com'
+					],
+					'connect-src': [
+						'self',
+						'https://atgnqunmelvquqdwkmnq.supabase.co',
+						'https://*.supabase.co',
+						'https://www.google-analytics.com',
+						'https://*.giphy.com'
+					],
+					'worker-src': ['self', 'blob:'],
+					'object-src': ['none'],
+					'base-uri': ['self'],
+					'form-action': ['self'],
+					'frame-ancestors': ['none']
+				}
+			},
+
 			adapter: adapter({
 				images: {
 					sizes: [640, 828, 1200, 1920, 3840],

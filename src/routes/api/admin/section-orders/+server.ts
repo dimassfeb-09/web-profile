@@ -27,7 +27,7 @@ export const PUT: RequestHandler = async ({ request }) => {
 		await sectionOrderService.updateOrders(orders);
 		return json({ message: 'Section orders updated successfully' }, { status: 200 });
 	} catch (error: unknown) {
-		const message = error instanceof Error ? error.message : 'Failed to update section orders';
-		return json({ message }, { status: 500 });
+		console.error('[Admin Section Orders PUT] Error:', error);
+		return json({ message: 'Failed to update section orders' }, { status: 500 });
 	}
 };

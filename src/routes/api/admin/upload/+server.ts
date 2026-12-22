@@ -22,10 +22,9 @@ export const POST: RequestHandler = async ({ request, url, cookies }) => {
 
 		try {
 			const result = await MediaService.uploadBuffer(buffer, file.type, bucketName);
-			const isAvif = result.format === 'avif';
 			return json({
 				status: 200,
-				message: isAvif ? 'Upload successful (AVIF)' : 'Upload successful (original format, AVIF conversion failed)',
+				message: 'Upload successful (AVIF)',
 				data: { url: result.url, hash: result.hash, format: result.format }
 			});
 		} catch (err) {

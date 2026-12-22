@@ -17,17 +17,6 @@ const AVIF_EFFORT = 2;
 // at ~1-2s. withoutEnlargement leaves small images untouched.
 const MAX_DIMENSION = 1920;
 
-function getOriginalExt(mimeType: string): string {
-	const MIME_TO_EXT: Record<string, string> = {
-		'image/jpeg': 'jpg',
-		'image/png': 'png',
-		'image/webp': 'webp',
-		'image/gif': 'gif',
-		'image/avif': 'avif'
-	};
-	return MIME_TO_EXT[mimeType] || 'webp';
-}
-
 async function uploadToSupabase(
 	cleanUrl: string,
 	cleanKey: string,
@@ -91,11 +80,9 @@ export class MediaService {
 				.avif({ quality: AVIF_QUALITY, effort: AVIF_EFFORT, chromaSubsampling: '4:2:0' })
 				.toBuffer();
 		} catch (err) {
-			console.error('[MediaService] AVIF conversion failed, falling back to original:', err);
-			const ext = getOriginalExt(mimeType);
-			const fileName = `${Date.now()}.${ext}`;
-			const publicUrl = await uploadToSupabase(cleanUrl, cleanKey, bucket, fileName, buffer, mimeType);
-			return { url: publicUrl, hash, format: ext };
+			// No fallback to original bytes: undecodable input never reaches storage.
+			console.error('[MediaService] Image decode/AVIF conversion failed:', err);
+			throw new Error('Invalid file content - image could not be decoded');
 		}
 
 		const avifFileName = `${Date.now()}.avif`;

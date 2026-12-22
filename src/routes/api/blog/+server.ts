@@ -8,7 +8,7 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 		const session = await getSession(cookies);
 		const onlyPublished = session ? url.searchParams.get('published') === 'true' : true;
 		const cursor = url.searchParams.get('cursor');
-		const limit = Number(url.searchParams.get('limit')) || 9;
+		const limit = Math.min(50, Math.max(1, Math.floor(Number(url.searchParams.get('limit'))) || 9));
 
 		const result = await BlogService.getAllBlogs({ onlyPublished, cursor, limit });
 		return json({ status: 200, message: 'Success', data: result });
@@ -33,7 +33,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 	} catch (error) {
 		console.error('Create Blog Error:', error);
 		return json(
-			{ status: 500, message: error instanceof Error ? error.message : 'Internal Server Error', data: null },
+			{ status: 500, message: 'Internal Server Error', data: null },
 			{ status: 500 }
 		);
 	}

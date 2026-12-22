@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { AppError, toHttpStatus } from '$lib/server/errors';
+import { AppError, toHttpStatus, toPublicMessage } from '$lib/server/errors';
 import { certificateService } from '$lib/server/services/certificate.service';
 import { CertificateSchema } from '$lib/schemas/admin.schemas';
 
@@ -17,7 +17,7 @@ export const PUT: RequestHandler = async ({ params, request }) => {
 		}
 		if (error instanceof AppError) {
 			const status = toHttpStatus(error);
-			return json({ status, message: error.message }, { status });
+			return json({ status, message: toPublicMessage(error) }, { status });
 		}
 		console.error('[Admin Certificate PUT] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });
@@ -31,7 +31,7 @@ export const DELETE: RequestHandler = async ({ params }) => {
 	} catch (error) {
 		if (error instanceof AppError) {
 			const status = toHttpStatus(error);
-			return json({ status, message: error.message }, { status });
+			return json({ status, message: toPublicMessage(error) }, { status });
 		}
 		console.error('[Admin Certificate DELETE] Error:', error);
 		return json({ status: 500, message: 'Internal Server Error' }, { status: 500 });

@@ -39,7 +39,7 @@ export const PUT: RequestHandler = async ({ params, request, cookies }) => {
 	} catch (error) {
 		console.error('[Blog PUT] Error:', error);
 		return json(
-			{ status: 500, message: error instanceof Error ? error.message : 'Internal Server Error', data: null },
+			{ status: 500, message: 'Internal Server Error', data: null },
 			{ status: 500 }
 		);
 	}
@@ -59,7 +59,7 @@ export const DELETE: RequestHandler = async ({ params, cookies }) => {
 	} catch (error) {
 		console.error('[Blog DELETE] Error:', error);
 		return json(
-			{ status: 500, message: error instanceof Error ? error.message : 'Internal Server Error', data: null },
+			{ status: 500, message: 'Internal Server Error', data: null },
 			{ status: 500 }
 		);
 	}

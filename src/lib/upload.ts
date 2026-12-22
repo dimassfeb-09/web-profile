@@ -6,15 +6,24 @@ const MAGIC_BYTES: Record<string, number[][]> = {
 	'image/jpeg': [[0xff, 0xd8, 0xff]],
 	'image/png': [[0x89, 0x50, 0x4e, 0x47]],
 	'image/gif': [[0x47, 0x49, 0x46, 0x38]],
-	'image/webp': [
-		[0x52, 0x49, 0x46, 0x46],
-		[0x57, 0x45, 0x42, 0x50],
-	],
 };
 
+const ascii = (buffer: Uint8Array, start: number, end: number) =>
+	String.fromCharCode(...buffer.slice(start, end));
+
 export function validateMagicBytes(buffer: Uint8Array, mimeType: string): boolean {
-	// ponytail: AVIF magic is ftypavif/fr-box — skip strict check, trust sharp to validate
-	if (mimeType === 'image/avif') return true;
+	if (mimeType === 'image/webp') {
+		// RIFF container with WEBP form type at offset 8.
+		return buffer.length >= 12 && ascii(buffer, 0, 4) === 'RIFF' && ascii(buffer, 8, 12) === 'WEBP';
+	}
+	if (mimeType === 'image/avif') {
+		// ISO-BMFF ftyp box with an AVIF brand.
+		return (
+			buffer.length >= 12 &&
+			ascii(buffer, 4, 8) === 'ftyp' &&
+			['avif', 'avis', 'mif1', 'msf1'].includes(ascii(buffer, 8, 12))
+		);
+	}
 	const signatures = MAGIC_BYTES[mimeType];
 	if (!signatures) return false;
 

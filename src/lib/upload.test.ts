@@ -18,6 +18,18 @@ describe('validateMagicBytes', () => {
 		expect(validateMagicBytes(pngHeader, 'image/png')).toBe(true);
 	});
 
+	it('checks the WEBP form type and AVIF ftyp brand, not just the container', () => {
+		const webp = new Uint8Array([...'RIFF\x24\x00\x00\x00WEBP'].map((c) => c.charCodeAt(0)));
+		const riffWave = new Uint8Array([...'RIFF\x24\x00\x00\x00WAVE'].map((c) => c.charCodeAt(0)));
+		expect(validateMagicBytes(webp, 'image/webp')).toBe(true);
+		expect(validateMagicBytes(riffWave, 'image/webp')).toBe(false);
+
+		const avif = new Uint8Array([...'\x00\x00\x00\x18ftypavif'].map((c) => c.charCodeAt(0)));
+		const mp4 = new Uint8Array([...'\x00\x00\x00\x18ftypisom'].map((c) => c.charCodeAt(0)));
+		expect(validateMagicBytes(avif, 'image/avif')).toBe(true);
+		expect(validateMagicBytes(mp4, 'image/avif')).toBe(false);
+	});
+
 	it('rejects content that does not match the declared mime', () => {
 		expect(validateMagicBytes(fakePng, 'image/png')).toBe(false);
 		expect(validateMagicBytes(jpegHeader, 'image/png')).toBe(false);

@@ -3,7 +3,7 @@ import { experienceService } from '$lib/server/services/experience.service';
 import { json } from '@sveltejs/kit';
 
 export const GET: RequestHandler = async ({ url }) => {
-	const limit = Number(url.searchParams.get('limit')) || 4;
+	const limit = Math.min(50, Math.max(1, Math.floor(Number(url.searchParams.get('limit'))) || 4));
 	const offset = Number(url.searchParams.get('offset')) || 0;
 
 	try {

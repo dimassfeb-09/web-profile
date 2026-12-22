@@ -59,7 +59,8 @@ export class BlogRepository {
     const orderBy = `ORDER BY ${timestampColumn} ${sort === 'oldest' ? 'ASC' : 'DESC'}, id ${sort === 'oldest' ? 'ASC' : 'DESC'}`;
     
     const limitPlaceholder = `$${i++}`;
-    values.push(limit);
+    // Hard cap regardless of caller: a huge limit must never reach SQL.
+    values.push(Math.min(50, Math.max(1, Math.floor(limit) || 9)));
     
     const query = `
       SELECT * FROM blogs 
