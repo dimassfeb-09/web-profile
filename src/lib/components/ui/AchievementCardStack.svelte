@@ -137,8 +137,10 @@
 							alt={`${item.title} achievement by Dimas Febriyanto`}
 							class="h-full w-full object-cover pointer-events-none"
 							priority={i === 0}
-							loading="eager"
-							fallback="/placeholder.jpg"
+							loading={isFront ? "eager" : "lazy"}
+							width={640}
+							height={480}
+							sizes="(min-width: 640px) 448px, min(384px, calc(100vw - 96px))"
 						/>
 
 						<!-- Subtle bottom gradient for legibility -->

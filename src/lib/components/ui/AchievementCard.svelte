@@ -34,7 +34,7 @@
 	onfocus={() => preloadData(`/achievements/${slug}`).catch(() => {})}
 >
 	<div class="aspect-[16/9] w-full overflow-hidden bg-slate-100 dark:bg-surface-container">
-		<CachedImage src={imageUrl} hash={imageHash} alt={`${title} achievement by Dimas Febriyanto`} class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" fallback="/placeholder.jpg" />
+		<CachedImage src={imageUrl} hash={imageHash} alt={`${title} achievement by Dimas Febriyanto`} class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" width={640} height={360} sizes="(min-width: 768px) 46vw, calc(100vw - 48px)" />
 	</div>
 	<div class="flex flex-1 flex-col p-6">
 		<div class="mb-3 flex items-start justify-between gap-3">

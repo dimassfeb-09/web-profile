@@ -19,13 +19,12 @@ export const config = {
 
 // SSR homepage: every section is rendered server-side so crawlers / agents that
 // don't run JS (curl, search indexers, AI fetchers) get the full content in the
-// initial HTML instead of shimmer placeholders. Payloads mirror
-// src/routes/api/section/[key]/+server.ts exactly, so the rendered output is
-// identical to what SectionLoader used to fetch client-side.
+// initial HTML instead of shimmer placeholders. Blog teasers intentionally
+// contain only the summary fields rendered on this page.
 const sort = 'newest' as const;
 
 export async function load() {
-	const [homeData, sectionOrderResult, aboutData, contactResult, skillsResult] = await Promise.all([
+	const core = Promise.all([
 		homeService.getHomeData().catch((err) => {
 			if (err instanceof NotFoundError) return null;
 			throw err;
@@ -42,6 +41,43 @@ export async function load() {
 		skillService.getAllSkills(),
 	]);
 
+	// allSettled: one failing section must not 500 the whole homepage — it
+	// renders the same "failed to load" fallback the client loader used to show.
+	const optional = Promise.allSettled([
+		experienceService.getAllExperiences(),
+		projectService.getAllProjects(false, sort).then((items) =>
+			items.map((p) => ({ ...p, tech_stack: p.tech_stack || [], categories: p.categories || [] }))
+		),
+		educationService.getAllEducations(false, sort).then((items) =>
+			items.map((edu) => ({
+				...edu,
+				id: edu.id || '',
+				degree: edu.degree || null,
+				major: edu.major || null,
+				description: edu.description || null,
+				logo_url: edu.logo_url || null,
+				location: edu.location || null,
+				gpa: edu.gpa || null,
+				projects: edu.projects || [],
+				certificates: edu.certificates || []
+			}))
+		),
+		achievementService.getAllAchievements(false, sort).then((items) =>
+			items.map((ach) => ({
+				...ach,
+				id: ach.id || '',
+				slug: ach.slug || '',
+				image_hash: ach.image_hash || null
+			}))
+		),
+		certificateService.getAllCertificates(false, sort),
+		BlogService.getLatestPublishedSummaries()
+	]);
+
+	const [[homeData, sectionOrderResult, aboutData, contactResult, skillsResult],
+		[experience, projects, education, achievements, certificates, blog]] =
+		await Promise.all([core, optional]);
+
 	if (!homeData) {
 		throw new Error('Home data not found');
 	}
@@ -49,40 +85,6 @@ export async function load() {
 	const visibleSections = (sectionOrderResult || [])
 		.filter((s) => s.is_visible)
 		.sort((a, b) => a.order_index - b.order_index);
-
-	// allSettled: one failing section must not 500 the whole homepage — it
-	// renders the same "failed to load" fallback the client loader used to show.
-	const [experience, projects, education, achievements, certificates, blog] =
-		await Promise.allSettled([
-			experienceService.getAllExperiences(),
-			projectService.getAllProjects(false, sort).then((items) =>
-				items.map((p) => ({ ...p, tech_stack: p.tech_stack || [], categories: p.categories || [] }))
-			),
-			educationService.getAllEducations(false, sort).then((items) =>
-				items.map((edu) => ({
-					...edu,
-					id: edu.id || '',
-					degree: edu.degree || null,
-					major: edu.major || null,
-					description: edu.description || null,
-					logo_url: edu.logo_url || null,
-					location: edu.location || null,
-					gpa: edu.gpa || null,
-					projects: edu.projects || [],
-					certificates: edu.certificates || []
-				}))
-			),
-			achievementService.getAllAchievements(false, sort).then((items) =>
-				items.map((ach) => ({
-					...ach,
-					id: ach.id || '',
-					slug: ach.slug || '',
-					image_hash: ach.image_hash || null
-				}))
-			),
-			certificateService.getAllCertificates(false, sort),
-			BlogService.getAllBlogs({ onlyPublished: true }).then((r) => r.blogs || [])
-		]);
 
 	const sections = {
 		experience: experience.status === 'fulfilled' ? experience.value : [],

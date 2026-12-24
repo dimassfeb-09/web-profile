@@ -5,6 +5,13 @@ import type { JSONContent } from '@tiptap/core';
 import { cached, revalidateTag } from '$lib/cache';
 
 export class BlogService {
+	static async getLatestPublishedSummaries() {
+		return cached("blogs_latest_summaries", () => BlogRepository.findLatestPublishedSummaries(), {
+			ttl: 3600,
+			tags: ["blog"]
+		});
+	}
+
 	/**
 	 * Recursive helper to extract all image URLs from Tiptap JSONContent
 	 */

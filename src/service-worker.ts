@@ -56,9 +56,9 @@ async function networkFirst(request: Request): Promise<Response> {
 
 worker.addEventListener('install', (event) => {
 	event.waitUntil(
-		openCache()
-			.then((cache) => cache.addAll(ASSETS))
-			.then(() => worker.skipWaiting()),
+		// Do not download every route chunk, icon and font on the first visit.
+		// Assets are cached as requested by the pages the visitor actually opens.
+		worker.skipWaiting(),
 	);
 });
 

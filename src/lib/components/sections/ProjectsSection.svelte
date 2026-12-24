@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { reveal } from '$lib/actions/reveal';
 	import ProjectCard from '../ui/ProjectCard.svelte';
-	import { getProxiedImageUrl } from '$lib/utils/image-url';
 	import { PROJECT_CATEGORIES } from '$lib/project-categories';
 
 	interface Project {
@@ -69,12 +68,6 @@
 	});
 </script>
 
-<svelte:head>
-	{#each projects.slice(0, 2).map((p) => getProxiedImageUrl(p.image_url, p.image_hash, 828)) as url}
-		<link rel="preload" as="image" href={url} fetchpriority="high" />
-	{/each}
-</svelte:head>
-
 <section id="projects" use:reveal class="py-16 sm:py-20 scroll-mt-24">
 	<div class="mb-10">
 		<h2 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-on-background">Projects</h2>
@@ -102,7 +95,7 @@
 		<p class="py-10 text-center text-sm text-slate-500 dark:text-on-surface-variant">No projects in this category yet.</p>
 	{:else}
 		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-			{#each filteredProjects as project, i (project.id || project.slug || project.title)}
+			{#each filteredProjects as project (project.id || project.slug || project.title)}
 				<ProjectCard
 					title={project.title}
 					description={project.description}
@@ -113,7 +106,6 @@
 					slug={project.slug}
 					techStack={project.tech_stack}
 					date={project.date}
-					priority={i < 2}
 				/>
 			{/each}
 		</div>

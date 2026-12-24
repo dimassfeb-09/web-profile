@@ -84,3 +84,51 @@ function toAvifUrl(url: string): string | null {
 
   return null;
 }
+
+// Shared client/server width allowlist for cached thumbnail variants.
+export const RESPONSIVE_IMAGE_WIDTHS = [320, 480, 640, 828, 1200] as const;
+
+/** Keep the database URL (including its original extension and query string). */
+export function versionedImageUrl(url: string | null | undefined, hash?: string | null): string {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url);
+    if (hash && parsed.protocol === 'https:' && parsed.hostname === SUPABASE_HOST) {
+      parsed.searchParams.set('v', hash);
+      return parsed.toString();
+    }
+  } catch {
+    // Relative paths and data URLs do not need a version query.
+  }
+  return url;
+}
+
+/** Only resize public Supabase raster images, never arbitrary external URLs. */
+export function isThumbnailSource(url: URL): boolean {
+  return url.protocol === 'https:' &&
+    url.hostname === SUPABASE_HOST &&
+    !url.port && !url.username && !url.password && !url.hash &&
+    /^\/storage\/v1\/object\/public\/(projects|achievements|certificates)\/.+\.(avif|webp|png|jpe?g)$/i.test(url.pathname) &&
+    url.searchParams.getAll('v').length <= 1 &&
+    [...url.searchParams].every(([key, value]) => key === 'v' && /^[a-zA-Z0-9_-]{1,64}$/.test(value));
+}
+
+
+export function getResponsiveImage(
+  url: string | null | undefined,
+  hash?: string | null
+): { src: string; srcset: string } | null {
+  const source = versionedImageUrl(url, hash);
+  try {
+    const parsed = new URL(source);
+    if (!isThumbnailSource(parsed)) return null;
+    const variant = (width: number) =>
+      `/api/image-proxy?url=${encodeURIComponent(source)}&w=${width}`;
+    return {
+      src: variant(640),
+      srcset: RESPONSIVE_IMAGE_WIDTHS.map((width) => `${variant(width)} ${width}w`).join(', ')
+    };
+  } catch {
+    return null;
+  }
+}

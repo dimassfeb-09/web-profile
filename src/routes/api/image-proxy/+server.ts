@@ -1,6 +1,8 @@
 import type { RequestHandler } from './$types';
 import { createHash } from 'node:crypto';
 import { json } from '@sveltejs/kit';
+import { isThumbnailSource } from '$lib/utils/image-url';
+import { isThumbnailWidth, resizeThumbnail } from '$lib/server/thumbnail';
 
 const CACHE_MAX_AGE = 60 * 60 * 24 * 7; // 7 hari dalam detik
 const ALLOWED_HOSTS = new Set(['atgnqunmelvquqdwkmnq.supabase.co', 'lh3.googleusercontent.com']);
@@ -17,7 +19,7 @@ function parseAllowedUrl(raw: string): URL | null {
 	}
 }
 
-async function fetchImage(start: URL): Promise<Response> {
+async function fetchImage(start: URL, thumbnail = false): Promise<Response> {
 	let current = start;
 	for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
 		const response = await fetch(current, {
@@ -27,7 +29,7 @@ async function fetchImage(start: URL): Promise<Response> {
 		if (response.status >= 300 && response.status < 400) {
 			const location = response.headers.get('location');
 			const next = location ? parseAllowedUrl(new URL(location, current).toString()) : null;
-			if (!next) throw new Error('Redirect to disallowed URL');
+			if (!next || (thumbnail && !isThumbnailSource(next))) throw new Error('Redirect to disallowed URL');
 			current = next;
 			continue;
 		}
@@ -74,13 +76,21 @@ export const GET: RequestHandler = async ({ request, url }) => {
 		return json({ error: 'Domain not allowed' }, { status: 403 });
 	}
 
+	const rawWidth = url.searchParams.get('w');
+	const width = rawWidth === null ? null : Number(rawWidth);
+	if (width !== null && (String(width) !== rawWidth || !isThumbnailWidth(width) || !isThumbnailSource(parsed) ||
+		url.searchParams.getAll('url').length !== 1 || url.searchParams.getAll('w').length !== 1 ||
+		[...url.searchParams.keys()].some((key) => key !== 'url' && key !== 'w'))) {
+		return json({ error: 'Unsupported thumbnail source or width' }, { status: 400 });
+	}
+
 	try {
-		const imageResponse = await fetchImage(parsed);
+		const imageResponse = await fetchImage(parsed, width !== null);
 		if (!imageResponse.ok) {
 			return json({ error: 'Image not found' }, { status: 404 });
 		}
 
-		const contentType = (imageResponse.headers.get('content-type') ?? '')
+		let contentType = (imageResponse.headers.get('content-type') ?? '')
 			.split(';')[0]
 			.trim()
 			.toLowerCase();
@@ -88,9 +98,17 @@ export const GET: RequestHandler = async ({ request, url }) => {
 			return json({ error: 'Upstream is not an image' }, { status: 502 });
 		}
 
-		const imageBuffer = await readCapped(imageResponse);
+		let imageBuffer = await readCapped(imageResponse);
 		if (!imageBuffer) {
 			return json({ error: 'Image too large' }, { status: 413 });
+		}
+
+		if (width !== null) {
+			if (!['image/avif', 'image/webp', 'image/png', 'image/jpeg'].includes(contentType)) {
+				return json({ error: 'Unsupported thumbnail format' }, { status: 415 });
+			}
+			imageBuffer = await resizeThumbnail(imageBuffer, width);
+			contentType = 'image/webp';
 		}
 
 		const etag = `"${createHash('sha256').update(imageBuffer).digest('hex').slice(0, 16)}"`;

@@ -14,7 +14,20 @@ export interface BlogData {
   rank?: number;
 }
 
+export type BlogSummary = Pick<BlogData, "id" | "title" | "slug" | "excerpt" | "published_at">;
+
 export class BlogRepository {
+  static async findLatestPublishedSummaries(): Promise<BlogSummary[]> {
+    const { rows } = await pool.query(`
+      SELECT id, title, slug, excerpt, published_at
+      FROM blogs
+      WHERE is_published = true
+      ORDER BY published_at DESC, id DESC
+      LIMIT 3
+    `);
+    return rows;
+  }
+
   static async findAll(options: { 
     onlyPublished?: boolean; 
     cursor?: Date | string | null; 

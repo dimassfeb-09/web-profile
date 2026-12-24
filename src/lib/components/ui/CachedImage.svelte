@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { preloadImage, isImageCached, markCached } from '$lib/imageCache';
-	import { getProxiedImageUrl } from '$lib/utils/image-url';
-	import Shimmer from './skeletons/Shimmer.svelte';
+	import { getProxiedImageUrl, getResponsiveImage, versionedImageUrl } from '$lib/utils/image-url';
 
 	let {
 		src,
@@ -12,7 +10,8 @@
 		priority = false,
 		fallback = '/images/project-placeholder.jpeg',
 		width,
-		height
+		height,
+		sizes
 	}: {
 		src: string | null | undefined;
 		hash?: string | null;
@@ -23,147 +22,45 @@
 		fallback?: string;
 		width?: number;
 		height?: number;
+		/** Opt in to responsive CDN thumbnails; omit for full-resolution previews. */
+		sizes?: string;
 	} = $props();
 
-	const optWidth = $derived(width ?? (priority ? 828 : 640));
+	const original = $derived(versionedImageUrl(src, hash) || fallback);
+	const responsive = $derived(sizes ? getResponsiveImage(src, hash) : null);
+	const preferred = $derived(
+		responsive?.src || (sizes ? original : getProxiedImageUrl(src, hash, width ?? (priority ? 828 : 640))) || fallback
+	);
 
-	// AVIF URL (primary) — getProxiedImageUrl now returns AVIF when available
-	const avifUrl = $derived(getProxiedImageUrl(src, hash, optWidth) || fallback);
-
-	// Original URL (fallback for browsers without AVIF support)
-	const originalUrl = $derived(getOriginalUrl(src) || fallback);
-
-	// sync cache check on first render — if already decoded in this SPA session, no skeleton at all
-	// svelte-ignore state_referenced_locally
-	let current = $state(avifUrl);
-	// svelte-ignore state_referenced_locally
-	let loaded = $state(isImageCached(avifUrl));
-	// svelte-ignore state_referenced_locally
-	let everLoaded = $state(isImageCached(avifUrl));
-
-	// generation guard — kalau src ganti cepat, hasil preload lama diabaikan
-	let seq = 0;
-
-	$effect(() => {
-		const url = avifUrl;
-		const orig = originalUrl;
-		const fb = fallback;
-		const mySeq = ++seq;
-
-		// cache hit → instant, tanpa skeleton walau discroll / remount
-		if (isImageCached(url)) {
-			current = url;
-			loaded = true;
-			everLoaded = true;
-			return;
-		}
-
-		// belum pernah load di session ini → skeleton hanya di sini
-		// jangan set loaded=false kalau url sama & sudah pernah loaded (scroll remount)
-		if (current !== url) {
-			current = url;
-			loaded = false;
-		} else if (everLoaded) {
-			// url sama tapi remount — tetap tampil tanpa skeleton
-			loaded = true;
-			return;
-		} else {
-			loaded = false;
-		}
-
-		preloadImage(url)
-			.then(() => {
-				if (mySeq !== seq) return;
-				loaded = true;
-				everLoaded = true;
-			})
-			.catch(() => {
-				if (mySeq !== seq) return;
-				// AVIF failed, try original format (sekali aja)
-				if (orig !== url) {
-					current = orig;
-					if (isImageCached(orig)) {
-						loaded = true;
-						everLoaded = true;
-						return;
-					}
-					loaded = false;
-					preloadImage(orig)
-						.then(() => {
-							if (mySeq !== seq) return;
-							loaded = true;
-							everLoaded = true;
-						})
-						.catch(() => {
-							if (mySeq !== seq) return;
-							current = fb;
-							loaded = true;
-							everLoaded = true;
-						});
-				} else {
-					current = fb;
-					loaded = true;
-					everLoaded = true;
-				}
-			});
-	});
-
-	function onLoad() {
-		markCached(current);
-		loaded = true;
-		everLoaded = true;
-	}
+	let failedSource = $state('');
+	let errorStage = $state(0);
+	const stage = $derived(failedSource === preferred ? errorStage : 0);
+	const current = $derived(stage === 0 ? preferred : stage === 1 ? original : fallback);
 
 	function onError() {
-		// If AVIF failed, try original format
-		if (current === avifUrl && originalUrl !== avifUrl) {
-			current = originalUrl;
-			// kalau original sudah cached, langsung tampil
-			if (isImageCached(originalUrl)) {
-				loaded = true;
-				everLoaded = true;
-			}
-		} else if (current !== fallback) {
-			current = fallback;
-			loaded = true;
-			everLoaded = true;
-		}
-	}
-
-	/**
-	 * Get the original format URL (without AVIF conversion).
-	 * Used as fallback for browsers that don't support AVIF.
-	 */
-	function getOriginalUrl(url: string | null | undefined): string {
-		if (!url) return '';
-		if (url.startsWith('/') || url.startsWith('data:')) return url;
-
-		// If it's an AVIF URL, convert back to original
-		if (url.endsWith('.avif')) {
-			return url.replace(/\.avif$/, '.webp');
-		}
-
-		return url;
+		// A missing optimizer variant or AVIF counterpart must not break the card.
+		// Clearing srcset on fallback prevents the browser choosing the failed variant again.
+		const nextStage = stage === 0 && preferred !== original ? 1 : 2;
+		failedSource = preferred;
+		errorStage = nextStage;
 	}
 </script>
 
-{#if !loaded}
-	<div class="absolute inset-0 w-full h-full" aria-hidden="true">
-		<Shimmer class="w-full h-full rounded-none" />
-	</div>
-{/if}
-<img
-	src={current}
-	{alt}
-	{width}
-	{height}
-	class={klass}
-	loading={priority ? 'eager' : loading}
-	decoding="async"
-	fetchpriority={priority ? 'high' : 'auto'}
-	onload={onLoad}
-	onerror={onError}
-	style:opacity={loaded ? '1' : '0'}
-	class:transition-opacity={everLoaded ? false : true}
-	class:duration-300={!everLoaded}
- />
+<!-- The browser owns fetching/decoding and HTTP caching. Do not instantiate a
+     second Image() on hydration: that bypasses native lazy loading and can
+     download the full-size file even when srcset selects a smaller candidate. -->
+{#key preferred}
+	<img
+		src={current}
+		srcset={stage === 0 ? responsive?.srcset : undefined}
+		sizes={stage === 0 && responsive ? sizes : undefined}
+		{alt}
+		{width}
+		{height}
+		class={klass}
+		loading={priority ? 'eager' : loading}
+		decoding="async"
+		fetchpriority={priority ? 'high' : 'auto'}
+		onerror={current !== fallback ? onError : undefined}
+	/>
+{/key}

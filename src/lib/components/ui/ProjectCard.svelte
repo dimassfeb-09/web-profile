@@ -88,6 +88,9 @@
 					alt={`${title} project by Dimas Febriyanto`}
 					class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
 					priority={priority}
+					width={640}
+					height={360}
+					sizes="(min-width: 1280px) 400px, (min-width: 768px) 46vw, calc(100vw - 48px)"
 				/>
 			</a>
 		{:else}
@@ -97,6 +100,9 @@
 				alt={`${title} project by Dimas Febriyanto`}
 				class="h-full w-full object-cover"
 				priority={priority}
+				width={640}
+				height={360}
+				sizes="(min-width: 1280px) 400px, (min-width: 768px) 46vw, calc(100vw - 48px)"
 			/>
 		{/if}
 	</div>

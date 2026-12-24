@@ -97,3 +97,17 @@ means revoke that prefix.
   the rough edge here. The other nine domains take plain fields.
 - `about`, `contact` and `blog` have no zod schema in the admin API, so MCP does not add
   one either; pass the fields the service expects.
+
+### Performance notes
+
+- Public homepage content is still server-rendered and uses the existing 1-hour
+  ISR configuration. Independent section queries start concurrently; the blog
+  teaser query returns only the latest three published summaries (no article bodies).
+- Public cards use native lazy loading and responsive WebP thumbnails through the existing image proxy
+  (320–1200px at quality 75); the first hero card is high priority. The database
+  and Supabase originals are unchanged, so detail/preview images retain their
+  original source. If resizing fails, the image falls back to its original URL.
+- Thumbnail generation runs on cache misses and uses server compute; monitor
+  function usage and CDN cache hits after deploying. The service worker caches
+  resources on demand rather than preloading every route. Offline access depends
+  on previously visited/cached resources, not an eager download of every route.

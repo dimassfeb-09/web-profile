@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { reveal } from '$lib/actions/reveal';
 	import { ArrowRight, Calendar } from 'lucide-svelte';
-	import type { BlogData } from '$lib/server/repositories/blog.repository';
+	import type { BlogSummary } from '$lib/server/repositories/blog.repository';
 
-	let { blogs }: { blogs: BlogData[] } = $props();
+	let { blogs }: { blogs: BlogSummary[] } = $props();
 
 	const displayedBlogs = $derived(blogs.slice(0, 3));
 </script>

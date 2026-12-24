@@ -63,7 +63,9 @@
 								hash={cert.image_hash}
 								alt={`${cert.title} certificate from ${cert.issuer}`}
 								class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-								fallback="/placeholder.jpg"
+								width={640}
+								height={400}
+								sizes="(min-width: 1280px) 400px, (min-width: 768px) 46vw, calc(100vw - 48px)"
 							/>
 							<span class="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/60 px-2.5 py-1 font-label text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
 								<ZoomIn class="h-3 w-3" />
