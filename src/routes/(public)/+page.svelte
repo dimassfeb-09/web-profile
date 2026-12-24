@@ -14,32 +14,45 @@
 
 	let { data }: PageProps = $props();
 
-	const BASE_URL = 'https://www.dimassfeb.com';
+	import { HOME_URL, PERSON_ID, WEBSITE_ID, DEFAULT_OG_IMAGE } from '$lib/seo';
 
-	const webPageSchema = {
+	const title = $derived('Dimas Febriyanto — ' + data.homeData.subheadline);
+	const description = $derived(data.homeData.description.trim() || 'Portfolio of Dimas Febriyanto, Full-Stack Developer and Mobile Engineer.');
+	const sameAs = $derived([data.footerData?.linkedin_url, data.footerData?.github_url]
+		.filter((url): url is string => Boolean(url && url.startsWith('https://'))));
+	const profileSchema = $derived({
 		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		'@id': `${BASE_URL}/#webpage`,
-		url: BASE_URL,
-		name: 'Dimas Febriyanto - Full-Stack & Mobile Developer Portfolio',
-		description:
-			'Dimas Febriyanto is a Full-Stack Developer and Mobile Engineer from Indonesia specializing in Golang, Laravel, Flutter, React.js, and backend development.',
-		isPartOf: { '@id': `${BASE_URL}/#website` },
-		about: { '@id': `${BASE_URL}/#person` },
-		primaryImageOfPage: {
-			'@type': 'ImageObject',
-			url: `${BASE_URL}/og-image.png`,
-			width: 1200,
-			height: 630
-		},
-		datePublished: '2024-01-01T00:00:00+07:00',
-		dateModified: new Date().toISOString(),
-		inLanguage: 'id',
-		potentialAction: {
-			'@type': 'ReadAction',
-			target: BASE_URL
-		}
-	};
+		'@graph': [
+			{
+				'@type': 'ProfilePage',
+				'@id': HOME_URL + '#webpage',
+				url: HOME_URL,
+				name: title,
+				description,
+				isPartOf: { '@id': WEBSITE_ID },
+				mainEntity: { '@id': PERSON_ID },
+				inLanguage: 'en'
+			},
+			{
+				'@type': 'Person',
+				'@id': PERSON_ID,
+				name: 'Dimas Febriyanto',
+				alternateName: 'dimassfeb',
+				url: HOME_URL,
+				jobTitle: data.homeData.subheadline,
+				description,
+				sameAs
+			},
+			{
+				'@type': 'WebSite',
+				'@id': WEBSITE_ID,
+				url: HOME_URL,
+				name: 'Dimas Febriyanto',
+				alternateName: 'dimassfeb',
+				author: { '@id': PERSON_ID }
+			}
+		]
+	});
 
 	// SSR homepage: all sections arrive in `data.sections` from +page.server.ts,
 	// so the initial HTML already contains the full content — no client-side
@@ -49,25 +62,25 @@
 </script>
 
 <svelte:head>
-	<title>Dimas Febriyanto - Full-Stack & Mobile Developer</title>
-	<meta name="description" content="Dimas Febriyanto is a Full-Stack Developer and Mobile Engineer from Indonesia specializing in Golang, Laravel, Flutter, React.js, and backend development." />
-	<link rel="canonical" href={BASE_URL} />
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={HOME_URL} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={BASE_URL} />
-	<meta property="og:title" content="Dimas Febriyanto - Full-Stack & Mobile Developer" />
-	<meta property="og:description" content="Dimas Febriyanto is a Full-Stack Developer and Mobile Engineer from Indonesia specializing in Golang, Laravel, Flutter, React.js, and backend development." />
+	<meta property="og:url" content={HOME_URL} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
 	<meta property="og:site_name" content="Dimas Febriyanto" />
-	<meta property="og:image" content="{BASE_URL}/og-image.png" />
+	<meta property="og:image" content={DEFAULT_OG_IMAGE} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Dimas Febriyanto - Full-Stack & Mobile Developer Portfolio" />
+	<meta property="og:image:alt" content="Dimas Febriyanto — Developer Portfolio" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Dimas Febriyanto - Full-Stack & Mobile Developer" />
-	<meta name="twitter:description" content="Dimas Febriyanto is a Full-Stack Developer and Mobile Engineer from Indonesia specializing in Golang, Laravel, Flutter, React.js, and backend development." />
-	<meta name="twitter:image" content="{BASE_URL}/og-image.png" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
 </svelte:head>
 
-<JsonLd schema={webPageSchema} />
+<JsonLd schema={profileSchema} />
 
 <main class="mx-auto max-w-7xl px-6 py-12 sm:px-8 lg:px-12 flex flex-col gap-20 sm:gap-24 lg:gap-32 pb-20">
 	<HeroSection data={data.homeData} achievements={data.sections.achievements as any} />

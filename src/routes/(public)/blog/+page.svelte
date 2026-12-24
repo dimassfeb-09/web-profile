@@ -2,10 +2,13 @@
 	import type { PageProps } from './$types';
 	import BlogScrollArea from '$lib/components/blog/BlogScrollArea.svelte';
 	import JsonLd from '$lib/components/common/JsonLd.svelte';
+	import { SITE_URL, blogPagePath } from '$lib/seo';
 	import BackButton from '$lib/components/common/BackButton.svelte';
 
 	let { data }: PageProps = $props();
 
+	const canonical = $derived(SITE_URL + blogPagePath(data.page));
+	const title = $derived(`Blog & Insights${data.page > 1 ? ` — Page ${data.page}` : ''} | Dimas Febriyanto`);
 	const blogSchema = {
 		'@context': 'https://schema.org',
 		'@type': 'Blog',
@@ -23,15 +26,15 @@
 </script>
 
 <svelte:head>
-	<title>Blog & Insights | Dimas Febriyanto — Software Engineer</title>
+	<title>{title}</title>
 	<meta
 		name="description"
 		content="Articles about Flutter, Golang, mobile development, and backend engineering by Dimas Febriyanto — Fullstack & Mobile Developer from Bekasi, Indonesia."
 	/>
-	<link rel="canonical" href="https://www.dimassfeb.com/blog" />
+	<link rel="canonical" href={canonical} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://www.dimassfeb.com/blog" />
-	<meta property="og:title" content="Blog & Insights | Dimas Febriyanto — Software Engineer" />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:title" content={title} />
 	<meta
 		property="og:description"
 		content="Articles about Flutter, Golang, mobile development, and backend engineering by Dimas Febriyanto."
@@ -42,7 +45,7 @@
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="Blog & Insights — Dimas Febriyanto" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Blog & Insights | Dimas Febriyanto" />
+	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content="Articles about Flutter, Golang, mobile development, and backend engineering by Dimas Febriyanto." />
 	<meta name="twitter:image" content="https://www.dimassfeb.com/og-image.png" />
 </svelte:head>
@@ -63,12 +66,18 @@
 	</div>
 
 	{#if data.blogs.length > 0}
-		<BlogScrollArea
-			initialBlogs={data.blogs}
-			initialNextCursor={data.nextCursor}
-			initialHasMore={data.hasMore}
-			batchSize={data.limit}
-		/>
+		<BlogScrollArea blogs={data.blogs} />
+		{#if data.page > 1 || data.hasMore}
+			<nav aria-label="Blog pagination" class="mt-12 flex items-center justify-center gap-6 text-sm font-semibold">
+				{#if data.page > 1}
+					<a class="rounded-lg border border-outline-variant px-4 py-3 text-primary" href={blogPagePath(data.page - 1)} rel="prev">Previous page</a>
+				{/if}
+				<span aria-current="page">Page {data.page}</span>
+				{#if data.hasMore}
+					<a class="rounded-lg border border-outline-variant px-4 py-3 text-primary" href={blogPagePath(data.page + 1)} rel="next">Next page</a>
+				{/if}
+			</nav>
+		{/if}
 	{:else}
 		<div class="text-center py-40 bg-surface-container-low rounded-[3rem] border border-dashed border-outline-variant/20">
 			<p class="font-body text-on-surface-variant italic">No stories published yet. Stay tuned!</p>

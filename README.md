@@ -111,3 +111,11 @@ means revoke that prefix.
   function usage and CDN cache hits after deploying. The service worker caches
   resources on demand rather than preloading every route. Offline access depends
   on previously visited/cached resources, not an eager download of every route.
+
+### Search and AI discovery
+
+- The canonical site is `https://www.dimassfeb.com/`. Each public page emits its own title, description, canonical and sharing metadata. Homepage ProfilePage, Person and WebSite JSON-LD use the visible hero and public profile links; blog details reference the same author identity.
+- `/robots.txt` allows public Google, Bing, OpenAI Search, Perplexity and Claude search crawlers, including public image thumbnails. Admin, other API and MCP crawling is restricted; sensitive responses remain authenticated and no-store. Search crawler access is distinct from AI model training, whose existing wildcard policy is unchanged.
+- `/sitemap.xml` returns current public canonical slugs without fetching full articles, includes reliable last-modified dates only, and returns 503 on DB failure rather than a partial successful map.
+- Blog archives use server-rendered numbered pages with crawlable previous/next links. No user-agent-dependent pagination.
+- In Google Search Console and Bing Webmaster Tools, submit `https://www.dimassfeb.com/sitemap.xml`, inspect representative URLs for indexing, and monitor crawl/report errors. Confirm verified crawler requests are not stopped by the hosting firewall; never trust a user-agent header alone. Google AI features rely on normal indexing, not special AI markup. Indexing and citation are not guaranteed.

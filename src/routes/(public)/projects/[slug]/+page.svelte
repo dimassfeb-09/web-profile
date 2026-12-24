@@ -7,13 +7,13 @@
 	import GallerySection from '$lib/components/projects/gallery/GallerySection.svelte';
 	import ProjectTracker from '$lib/components/projects/ProjectTracker.svelte';
 	import CachedImage from '$lib/components/ui/CachedImage.svelte';
-	import { getCachedImageUrl } from '$lib/utils/image-url';
+	import { absoluteImage, detailUrl, PERSON_ID } from '$lib/seo';
 
 	let { data }: PageProps = $props();
 	const project = $derived(data.project);
 	const externalLinks = $derived(Object.entries(project.external_links || {}) as [string, string][]);
 
-	const canonicalUrl = $derived(`https://www.dimassfeb.com/projects/${project.slug}`);
+	const canonicalUrl = $derived(detailUrl('projects', project.slug || ''));
 
 	const formatDate = (d: string | Date | null) => {
 		if (!d) return '';
@@ -22,13 +22,14 @@
 
 	const schema = $derived({
 		'@context': 'https://schema.org',
-		'@type': 'SoftwareApplication',
+		'@type': 'CreativeWork',
+		'@id': canonicalUrl + '#project',
+		creator: { '@type': 'Person', '@id': PERSON_ID, name: 'Dimas Febriyanto' },
 		name: project.title,
 		description: project.description,
 		url: canonicalUrl,
-		image: getCachedImageUrl(project.image_url, project.image_hash, 1200) || 'https://www.dimassfeb.com/og-image.png',
-		applicationCategory: 'WebApplication',
-		operatingSystem: 'Any',
+		image: absoluteImage(project.image_url),
+		keywords: project.tech_stack || [],
 	});
 
 	const getStatusColor = (status: string | undefined) => {
@@ -47,12 +48,12 @@
 	<meta property="og:title" content="{project.title} | Dimas Febriyanto — Portfolio" />
 	<meta property="og:description" content="{project.description} — Project by Dimas Febriyanto, Fullstack & Mobile Developer." />
 	<meta property="og:site_name" content="Dimas Febriyanto" />
-	<meta property="og:image" content={getCachedImageUrl(project.image_url, project.image_hash, 1200) || 'https://www.dimassfeb.com/og-image.png'} />
+	<meta property="og:image" content={absoluteImage(project.image_url)} />
 	<meta property="og:image:alt" content="{project.title} — Project by Dimas Febriyanto" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="{project.title} | Dimas Febriyanto — Portfolio" />
 	<meta name="twitter:description" content="{project.description} — Project by Dimas Febriyanto." />
-	<meta name="twitter:image" content={getCachedImageUrl(project.image_url, project.image_hash, 1200) || 'https://www.dimassfeb.com/og-image.png'} />
+	<meta name="twitter:image" content={absoluteImage(project.image_url)} />
 </svelte:head>
 
 <JsonLd schema={schema} />

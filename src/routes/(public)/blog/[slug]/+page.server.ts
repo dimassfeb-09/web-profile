@@ -10,7 +10,7 @@ function firstImageSrc(content: JSONContent): string | null {
 	while (stack.length) {
 		const node = stack.pop()!;
 		if (node.type === 'image' && typeof node.attrs?.src === 'string') return node.attrs.src;
-		if (node.content) stack.push(...node.content);
+		if (node.content) stack.push(...[...node.content].reverse());
 	}
 	return null;
 }

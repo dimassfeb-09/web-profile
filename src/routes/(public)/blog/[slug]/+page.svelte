@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '$lib/styles/highlight-theme.css';
+	import { absoluteImage, detailUrl, DEFAULT_OG_IMAGE } from '$lib/seo';
 	import type { PageProps } from './$types';
 	import { Calendar, Clock, ArrowLeft } from 'lucide-svelte';
 	import TiptapHTML from '$lib/components/shared/TiptapHTML.svelte';
@@ -14,9 +15,9 @@
 	let { data }: PageProps = $props();
 	const blog = $derived(data.blog);
 
-	const canonicalUrl = $derived(`https://www.dimassfeb.com/blog/${blog.slug}`);
+	const canonicalUrl = $derived(detailUrl('blog', blog.slug));
 	const publishedTime = $derived(blog.published_at ? new Date(blog.published_at).toISOString() : undefined);
-	const ogImage = $derived(data.ogImage ?? 'https://www.dimassfeb.com/og-image.png');
+	const ogImage = $derived(absoluteImage(data.ogImage));
 
 	const blogPostingSchema = $derived({
 		'@context': 'https://schema.org',
@@ -33,7 +34,7 @@
 				: undefined,
 		author: { '@type': 'Person', '@id': 'https://www.dimassfeb.com/#person', name: 'Dimas Febriyanto', url: 'https://www.dimassfeb.com' },
 		publisher: { '@type': 'Person', '@id': 'https://www.dimassfeb.com/#person', name: 'Dimas Febriyanto', url: 'https://www.dimassfeb.com' },
-		image: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+		image: ogImage,
 		mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
 		isPartOf: { '@type': 'Blog', '@id': 'https://www.dimassfeb.com/blog#blog' },
 		inLanguage: 'id-ID',
@@ -51,8 +52,10 @@
 	<meta property="og:description" content={blog.excerpt ?? `Read "${blog.title}" by Dimas Febriyanto — Fullstack & Mobile Developer specializing in Golang and Flutter.`} />
 	<meta property="og:site_name" content="Dimas Febriyanto" />
 	<meta property="og:image" content={ogImage} />
-	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
+	{#if ogImage === DEFAULT_OG_IMAGE}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	{/if}
 	<meta property="og:image:alt" content="{blog.title} — Article by Dimas Febriyanto" />
 	{#if publishedTime}<meta property="article:published_time" content={publishedTime} />{/if}
 	<meta name="twitter:card" content="summary_large_image" />
@@ -129,13 +132,11 @@
 		<div
 			class="bg-surface-container-low rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start border border-outline-variant/10 mt-12"
 		>
-			<div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden flex-shrink-0 border-4 border-surface shadow-lg bg-surface-container-high relative">
-				<img src="/profile-photo.jpg" alt="Dimas Febriyanto - Fullstack Developer" class="w-full h-full object-cover" />
-			</div>
+
 			<div class="flex flex-col text-center sm:text-left">
 				<h3 class="font-headline text-xl font-bold text-on-surface mb-2">Dimas Febriyanto</h3>
 				<p class="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed mb-4">
-					Fullstack & Mobile Developer specializing in Golang & Flutter. Aktif sebagai Junior Mobile Developer di Sagara Technology & asisten lab di Universitas Gunadarma. Passionate about building scalable algorithms & high-impact applications.
+					Dimas Febriyanto — Full-Stack Developer and Mobile Engineer. Explore his portfolio for current experience, projects, and professional background.
 				</p>
 				<a
 					href="/"

@@ -76,6 +76,7 @@ describe('handle: session validation', () => {
 		const { response, resolve } = run('/admin/login');
 		const res = await response;
 		expect(res.status).toBe(200);
+		expect(res.headers.get('x-robots-tag')).toBe('noindex');
 		expect(resolve).toHaveBeenCalled();
 	});
 

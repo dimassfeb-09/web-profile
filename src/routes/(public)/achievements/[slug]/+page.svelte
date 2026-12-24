@@ -5,12 +5,12 @@
 	import BackButton from '$lib/components/common/BackButton.svelte';
 	import JsonLd from '$lib/components/common/JsonLd.svelte';
 	import CachedImage from '$lib/components/ui/CachedImage.svelte';
-	import { getCachedImageUrl } from '$lib/utils/image-url';
+	import { absoluteImage, detailUrl, PERSON_ID } from '$lib/seo';
 
 	let { data }: PageProps = $props();
 	const achievement = $derived(data.achievement);
 
-	const canonicalUrl = $derived(`https://www.dimassfeb.com/achievements/${achievement.slug}`);
+	const canonicalUrl = $derived(detailUrl('achievements', achievement.slug || ''));
 
 	const formatDate = (d: string | Date | null) => {
 		if (!d) return '';
@@ -19,15 +19,13 @@
 
 	const schema = $derived({
 		'@context': 'https://schema.org',
-		'@type': 'Event',
+		'@type': 'CreativeWork',
+		'@id': canonicalUrl + '#achievement',
 		name: achievement.title,
 		description: achievement.description,
-		startDate: achievement.date ? new Date(achievement.date).toISOString() : undefined,
-		organizer: achievement.event_organizer
-			? { '@type': 'Organization', name: achievement.event_organizer }
-			: undefined,
+		about: { '@type': 'Person', '@id': PERSON_ID, name: 'Dimas Febriyanto' },
 		url: canonicalUrl,
-		image: getCachedImageUrl(achievement.image_url, achievement.image_hash, 1200) || 'https://www.dimassfeb.com/og-image.png',
+		image: absoluteImage(achievement.image_url),
 	});
 </script>
 
@@ -40,12 +38,12 @@
 	<meta property="og:title" content="{achievement.title} | Dimas Febriyanto — Achievement" />
 	<meta property="og:description" content="{achievement.description} — Achievement by Dimas Febriyanto." />
 	<meta property="og:site_name" content="Dimas Febriyanto" />
-	<meta property="og:image" content={getCachedImageUrl(achievement.image_url, achievement.image_hash, 1200) || 'https://www.dimassfeb.com/og-image.png'} />
+	<meta property="og:image" content={absoluteImage(achievement.image_url)} />
 	<meta property="og:image:alt" content="{achievement.title} — Achievement by Dimas Febriyanto" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="{achievement.title} | Dimas Febriyanto" />
 	<meta name="twitter:description" content="{achievement.description} — Achievement by Dimas Febriyanto." />
-	<meta name="twitter:image" content={getCachedImageUrl(achievement.image_url, achievement.image_hash, 1200) || 'https://www.dimassfeb.com/og-image.png'} />
+	<meta name="twitter:image" content={absoluteImage(achievement.image_url)} />
 </svelte:head>
 
 <JsonLd schema={schema} />

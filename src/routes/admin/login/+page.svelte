@@ -67,6 +67,7 @@
 
 <svelte:head>
 	<title>Admin sign in | Dimas Febriyanto</title>
+	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
 <div class="min-h-svh flex flex-col bg-surface-container-low text-on-surface">

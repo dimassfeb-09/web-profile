@@ -35,6 +35,9 @@ function withSecurityHeaders(response: Response, path: string): Response {
 	for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
 		response.headers.set(key, value);
 	}
+	if (path.startsWith('/admin') || (path.startsWith('/api/') && path !== '/api/image-proxy') || path === '/mcp') {
+		response.headers.set('X-Robots-Tag', 'noindex');
+	}
 	if (isSensitivePath(path)) {
 		// Admin/auth/analytics/MCP responses must never land in a shared or
 		// service-worker cache.
@@ -151,6 +154,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 		return redirectResponse('/admin/dashboard', path);
 	}
 
-	const response = await resolve(event);
+	const response = await resolve(event, {
+		// Blog articles are written in Indonesian; site navigation remains English.
+		transformPageChunk: ({ html }) => /^\/blog\/[^/]+$/.test(path)
+			? html.replace('<html lang="en">', '<html lang="id">')
+			: html
+	});
+	if (response.headers.get('content-type')?.includes('text/html') && response.status === 200 && !path.startsWith('/admin')) {
+		response.headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+	}
+	if (response.status >= 400) response.headers.set('X-Robots-Tag', 'noindex');
 	return withSecurityHeaders(response, path);
 };

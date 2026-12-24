@@ -1,11 +1,17 @@
 import { BlogService } from '$lib/server/services/blog.service';
+import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ request }) => {
-	const userAgent = request.headers.get('user-agent') || '';
-	const isMobile = /mobile|android|iphone|ipad/i.test(userAgent);
-	const limit = isMobile ? 6 : 9;
+const PAGE_SIZE = 12;
 
-	const { blogs, nextCursor, hasMore } = await BlogService.getAllBlogs({ onlyPublished: true, limit });
-	return { blogs, nextCursor, hasMore, limit };
+export const load: PageServerLoad = async ({ url }) => {
+	const raw = url.searchParams.get('page');
+	if (raw !== null && (!/^[1-9]\d*$/.test(raw) || Number(raw) > 5000)) error(404, 'Page not found');
+	const page = Number(raw ?? 1);
+	if (raw === '1') redirect(301, '/blog');
+
+	const rows = await BlogService.getPublishedPage(page, PAGE_SIZE);
+	if (page > 1 && !rows.length) error(404, 'Page not found');
+
+	return { blogs: rows.slice(0, PAGE_SIZE), page, hasMore: rows.length > PAGE_SIZE };
 };
