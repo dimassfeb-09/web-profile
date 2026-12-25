@@ -119,3 +119,22 @@ means revoke that prefix.
 - `/sitemap.xml` returns current public canonical slugs without fetching full articles, includes reliable last-modified dates only, and returns 503 on DB failure rather than a partial successful map.
 - Blog archives use server-rendered numbered pages with crawlable previous/next links. No user-agent-dependent pagination.
 - In Google Search Console and Bing Webmaster Tools, submit `https://www.dimassfeb.com/sitemap.xml`, inspect representative URLs for indexing, and monitor crawl/report errors. Confirm verified crawler requests are not stopped by the hosting firewall; never trust a user-agent header alone. Google AI features rely on normal indexing, not special AI markup. Indexing and citation are not guaranteed.
+
+## Security hardening and deployment checks
+
+- Admin JWTs are backed by an active-session record in Upstash Redis. Sessions
+  expire after 24 hours and logout revokes the record. Configure the existing
+  Upstash URL/token in production. Redis failures block protected routes.
+  Deploying this change invalidates legacy cookies, so admins must log in again.
+- Ensure existing admin accounts have the explicit `admin` role and a unique
+  password. The development seed no longer inserts a known dummy account.
+- MCP remote image re-hosting connects directly to a DNS-vetted public address,
+  validates each redirect, uses a standard HTTP(S) port and caps streamed data
+  at 5 MB. Keep the total network deadline below the serverless timeout.
+- Mixed public/private blog API responses use `no-store`. Public page SSR and
+  the explicitly public section API retain their previous cache behavior.
+- Run `db/security-audit.sql` in the intended Supabase project to inspect RLS,
+  effective grants, policies, bucket visibility and the existence of the demo
+  account. Review whether the application's DATABASE_URL role depends on any
+  existing grants before changing them. Public media buckets can be intentional.
+  No RLS policy or production data changes are included in this patch.

@@ -20,7 +20,7 @@ const LoginSchema = z.object({
 	password: z.string().min(1).max(256)
 });
 
-// Public seed hash (db/seed.sql). Compared against when the email does not
+// Fixed dummy bcrypt hash. Compared against when the email does not
 // exist so unknown-email and wrong-password take the same bcrypt time.
 const DUMMY_HASH = '$2b$10$7Wi.BoMbQPP95K.JUJNQ9.trAw7O7uEJlNkHaX6KmPvGxsjlSYQDm';
 
@@ -65,7 +65,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 		const admin = await AdminRepository.findByEmail(email);
 		const isPasswordValid = await bcrypt.compare(password, admin?.password ?? DUMMY_HASH);
 
-		if (!admin || !isPasswordValid) {
+		if (!admin || admin.role !== 'admin' || !isPasswordValid) {
 			return json({ status: 401, message: 'Invalid credentials' }, { status: 401 });
 		}
 
@@ -79,7 +79,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 		await login(cookies, {
 			id: String(admin.id),
 			email: admin.email,
-			role: admin.role ?? 'admin'
+			role: admin.role
 		});
 
 		return json({ status: 200, message: 'Login successful' });

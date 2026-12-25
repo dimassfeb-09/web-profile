@@ -98,6 +98,15 @@ describe('POST /api/auth/login', () => {
 		expect(buckets).toEqual(expect.arrayContaining(['loginIp', 'loginIpEmail', 'loginEmail']));
 	});
 
+	it('rejects a valid password for a non-admin role', async () => {
+		repo.findByEmail.mockResolvedValue({
+			id: 8, email: 'viewer@example.invalid',
+			password: await bcrypt.hash('correct-password', 4), role: 'viewer'
+		});
+		expect((await call({ email: 'viewer@example.invalid', password: 'correct-password' })).status).toBe(401);
+		expect(loginMock).not.toHaveBeenCalled();
+	});
+
 	it('logs in and resets the failure budgets on success', async () => {
 		repo.findByEmail.mockResolvedValue({
 			id: 7,

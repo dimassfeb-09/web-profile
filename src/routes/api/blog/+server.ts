@@ -7,10 +7,17 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 	try {
 		const session = await getSession(cookies);
 		const onlyPublished = session ? url.searchParams.get('published') === 'true' : true;
-		const cursor = url.searchParams.get('cursor');
+		const rawCursor = url.searchParams.get('cursor');
+		let cursor: string | null = null;
+		if (rawCursor !== null) {
+			if (rawCursor.length > 40 || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2}))?$/.test(rawCursor) || !Number.isFinite(Date.parse(rawCursor))) {
+				return json({ status: 400, message: 'Invalid cursor' }, { status: 400 });
+			}
+			cursor = new Date(rawCursor).toISOString();
+		}
 		const limit = Math.min(50, Math.max(1, Math.floor(Number(url.searchParams.get('limit'))) || 9));
 
-		const result = await BlogService.getAllBlogs({ onlyPublished, cursor, limit });
+		const result = await BlogService.getAllBlogs({ onlyPublished, cursor, limit, bypassCache: !onlyPublished });
 		return json({ status: 200, message: 'Success', data: result });
 	} catch (error) {
 		console.error('Error in GET /api/blog:', error);

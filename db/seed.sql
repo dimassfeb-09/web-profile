@@ -2,8 +2,7 @@
 -- Run after db/schema.sql
 BEGIN;
 
--- Admins
-INSERT INTO admins (email, password, role) VALUES ('admin@example.com', '$2b$10$7Wi.BoMbQPP95K.JUJNQ9.trAw7O7uEJlNkHaX6KmPvGxsjlSYQDm', 'admin') ON CONFLICT (email) DO NOTHING;
+-- Admin accounts are provisioned separately with unique credentials.
 
 -- Home section
 INSERT INTO home_section (badge_text, headline, subheadline, description, cv_url) VALUES ('Hello, I am Dimas', 'Full-Stack Developer & AI Enthusiast', 'Building modern web products with great UX', 'I design and build scalable web applications, from frontend interfaces to backend APIs and databases.', 'https://example.com/cv.pdf');

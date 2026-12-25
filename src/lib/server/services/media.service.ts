@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import sharp from 'sharp';
 import { SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL } from '$app/env/private';
 import { ALLOWED_BUCKETS, validateUploadFile, isValidBucket } from '$lib/upload';
+import { fetchRemoteImage } from '$lib/server/remote-image';
 
 const AVIF_QUALITY = 65;
 const AVIF_EFFORT = 2;
@@ -105,20 +106,7 @@ export class MediaService {
 		bucket: string
 	): Promise<{ url: string; hash: string; format: string }> {
 		if (!isValidBucket(bucket)) throw new Error(`Invalid bucket "${bucket}". Valid: ${ALLOWED_BUCKETS.join(', ')}.`);
-		let parsed: URL;
-		try {
-			parsed = new URL(imageUrl);
-		} catch {
-			throw new Error('Invalid image_url');
-		}
-		if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('image_url must be http or https');
-
-		const res = await fetch(imageUrl);
-		if (!res.ok) throw new Error(`Failed to fetch image_url: ${res.status} ${res.statusText}`);
-
-		const contentType = res.headers.get('content-type')?.split(';')[0].trim() || 'image/jpeg';
-		const arrayBuffer = await res.arrayBuffer();
-		const buffer = new Uint8Array(arrayBuffer);
+		const { buffer, contentType } = await fetchRemoteImage(imageUrl);
 
 		// Reuse the same validation as multipart uploads (mime allowlist, 5MB, magic bytes)
 		const validationError = validateUploadFile(buffer, contentType, buffer.length);

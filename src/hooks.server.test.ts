@@ -149,3 +149,27 @@ describe('handle: rate limiting and canonical host', () => {
 		expect(post.status).toBe(308);
 	});
 });
+
+describe('sensitive blog responses and session outages', () => {
+	beforeEach(() => { vi.clearAllMocks(); limitMock.mockResolvedValue(allowed); });
+	it('sets no-store on blog API and preserves cache policy of public section endpoint', async () => {
+		for (const path of ['/api/blog', '/api/blog/example', '/api/blog/render']) {
+			expect((await run(path).response).headers.get('cache-control')).toBe('no-store');
+		}
+		expect((await run('/api/section/blog').response).headers.get('cache-control')).toBeNull();
+	});
+	it('does not clear an active cookie when the session store is unavailable', async () => {
+		const error = new Error('service unavailable');
+		error.name = 'SessionStoreUnavailable';
+		decryptMock.mockRejectedValue(error);
+		const { response, cookies, resolve } = run('/admin/dashboard', { cookie: 'valid-token' });
+		expect((await response).status).toBe(503);
+		expect(cookies.delete).not.toHaveBeenCalled();
+		expect(resolve).not.toHaveBeenCalled();
+	});
+	it('allows logout handler to revoke a session without a preliminary store lookup', async () => {
+		const { response } = run('/api/auth/logout', { cookie: 'valid-token', method: 'POST' });
+		await response;
+		expect(decryptMock).not.toHaveBeenCalled();
+	});
+});

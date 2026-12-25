@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { cached, revalidateTag } from '$lib/cache';
+import { cached, revalidateTag, MAX_CACHE_ENTRIES, MAX_CACHE_BYTES } from '$lib/cache';
 
 describe('cached', () => {
 	it('caches the result and reuses it within TTL', async () => {
@@ -26,5 +26,28 @@ describe('cached', () => {
 		revalidateTag('posts');
 		await cached('c', fn, { tags: ['other'] });
 		expect(fn).toHaveBeenCalledTimes(1);
+	});
+});
+describe('bounded cache', () => {
+	it('evicts least recently used entries under the entry limit', async () => {
+		const initial = vi.fn().mockResolvedValue('old');
+		await cached('lru-initial', initial);
+		for (let i = 0; i < MAX_CACHE_ENTRIES; i++) await cached(`lru-${i}`, async () => i);
+		await cached('lru-initial', initial);
+		expect(initial).toHaveBeenCalledTimes(2);
+	});
+	it('skips oversized individual values', async () => {
+		const compute = vi.fn().mockResolvedValue('x'.repeat(1024 * 1024 + 1));
+		await cached('oversized', compute);
+		await cached('oversized', compute);
+		expect(compute).toHaveBeenCalledTimes(2);
+	});
+	it('evicts entries before exceeding the serialized payload budget', async () => {
+		const first = vi.fn().mockResolvedValue('x'.repeat(512 * 1024));
+		await cached('byte-initial', first);
+		const count = Math.ceil(MAX_CACHE_BYTES / (512 * 1024));
+		for (let i = 0; i < count; i++) await cached(`byte-${i}`, async () => 'y'.repeat(512 * 1024));
+		await cached('byte-initial', first);
+		expect(first).toHaveBeenCalledTimes(2);
 	});
 });

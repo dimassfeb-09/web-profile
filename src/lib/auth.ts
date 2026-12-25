@@ -1,6 +1,8 @@
 import { dev } from '$app/env';
 import { JWT_SECRET } from '$app/env/private';
 import { SignJWT, jwtVerify } from 'jose';
+import { randomUUID } from 'node:crypto';
+import { registerSession, isSessionActive, revokeSession } from '$lib/server/session-store';
 import type { Cookies } from '@sveltejs/kit';
 
 export const COOKIE_NAME = 'admin-token';
@@ -32,26 +34,37 @@ function getSecret(): Uint8Array {
 }
 
 export async function encrypt(payload: AuthPayload) {
-	return await new SignJWT(payload)
+	const sessionId = randomUUID();
+	const token = await new SignJWT(payload)
 		.setProtectedHeader({ alg: 'HS256' })
 		.setIssuer(ISSUER)
 		.setAudience(AUDIENCE)
 		.setSubject(payload.id)
 		.setIssuedAt()
+		.setJti(sessionId)
 		.setExpirationTime(`${SESSION_SECONDS}s`)
 		.sign(getSecret());
+	await registerSession(sessionId, SESSION_SECONDS);
+	return token;
 }
 
-export async function decrypt(input: string): Promise<AuthPayload> {
+async function verifyToken(input: string): Promise<AuthPayload & { jti: string }> {
 	const { payload } = await jwtVerify(input, getSecret(), {
 		algorithms: ['HS256'],
 		issuer: ISSUER,
-		audience: AUDIENCE
+		audience: AUDIENCE,
+		requiredClaims: ['exp', 'iat', 'sub', 'jti']
 	});
-	const auth = payload as unknown as AuthPayload;
-	if (!auth.id || !auth.email || (auth.role !== undefined && auth.role !== 'admin')) {
+	const auth = payload as unknown as AuthPayload & { jti: string };
+	if (!auth.id || !auth.email || auth.role !== 'admin' || !auth.jti || payload.sub !== auth.id) {
 		throw new Error('Invalid session payload');
 	}
+	return auth;
+}
+
+export async function decrypt(input: string): Promise<AuthPayload> {
+	const auth = await verifyToken(input);
+	if (!await isSessionActive(auth.jti)) throw new Error('Session expired or revoked');
 	return auth;
 }
 
@@ -69,6 +82,14 @@ export async function login(cookies: Cookies, payload: AuthPayload) {
 }
 
 export async function logout(cookies: Cookies) {
+	const token = cookies.get(COOKIE_NAME);
+	if (token) {
+		// Configuration errors must not silently report a successful revocation.
+		getSecret();
+		// Verify the signature but skip the active-session lookup: revocation is idempotent.
+		const auth = await verifyToken(token).catch(() => null);
+		if (auth) await revokeSession(auth.jti);
+	}
 	cookies.delete(COOKIE_NAME, baseCookieOptions);
 }
 

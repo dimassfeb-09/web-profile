@@ -16,6 +16,7 @@ const isSensitivePath = (path: string) =>
 	path.startsWith('/admin') ||
 	path.startsWith('/api/admin') ||
 	path.startsWith('/api/auth') ||
+	path === '/api/blog' || path.startsWith('/api/blog/') ||
 	path === '/api/analytics' ||
 	path === '/mcp';
 
@@ -127,11 +128,14 @@ export const handle: Handle = async ({ event, resolve }) => {
 	// --- Session validation ---
 	let sessionValid = false;
 	let cookieInvalid = false;
-	if (cookie) {
+	if (cookie && (isProtectedPage(path) || isProtectedApi(path) || path === LOGIN_PATH)) {
 		try {
 			await decrypt(cookie);
 			sessionValid = true;
-		} catch {
+		} catch (error) {
+			if (error instanceof Error && error.name === 'SessionStoreUnavailable') {
+				return withSecurityHeaders(new Response('Session service unavailable', { status: 503 }), path);
+			}
 			cookieInvalid = true;
 			// Drop the dead cookie so the browser stops presenting it.
 			event.cookies.delete(COOKIE_NAME, { path: '/' });

@@ -22,16 +22,20 @@
 	];
 
 	let isMobileMenuOpen = $state(false);
+	let logoutError = $state('');
 
 	const isActive = (href: string) => page.url.pathname === href;
 	const isLoginPage = $derived(page.url.pathname === '/admin/login');
 
 	async function handleLogout() {
 		try {
-			await fetch('/api/auth/logout', { method: 'POST' });
-			goto('/admin/login');
+			logoutError = '';
+			const result = await fetch('/api/auth/logout', { method: 'POST' });
+			if (!result.ok) throw new Error('Unable to revoke session');
+			await goto('/admin/login');
 		} catch (err) {
 			console.error('Logout failed:', err);
+			logoutError = 'Logout failed. Please try again.';
 		}
 	}
 </script>
@@ -98,6 +102,9 @@
 
 		<!-- Main content -->
 		<main class="grow flex flex-col min-h-screen min-w-0 bg-surface">
+			{#if logoutError}
+				<p role="alert" class="px-6 py-3 text-sm text-red-600">{logoutError}</p>
+			{/if}
 			<header class="h-20 lg:h-24 px-6 md:px-10 flex items-center justify-between bg-surface/80 backdrop-blur-md sticky top-0 z-30 border-b border-outline-variant/5">
 				<div class="md:hidden">
 					<button
